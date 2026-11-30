@@ -243,6 +243,16 @@ export const PROPERTY = {
      * porte à jour — mieux vaut y renvoyer que les recopier ici.
      */
     sherpa: "https://www.sherpa.net/magasins/albiez-montrond",
+    /**
+     * Webcam du haut des Échaux (webcam-hd). L'image se rafraîchit seule : c'est le
+     * moyen le plus sûr de voir l'enneigement du jour, plutôt qu'un chiffre recopié.
+     */
+    webcam: "https://app.webcam-hd.com/albiez/haut-echaux",
+    /**
+     * Groupe Facebook « Albiez ... vos plus beaux clichés ! » — habitants et habitués y
+     * publient l'état de la neige et des sentiers bien avant les bulletins officiels.
+     */
+    facebookGroup: "https://www.facebook.com/groups/283454530351173",
     /** Fromagerie coopérative de la vallée des Arves — Beaufort AOP. */
     cheeseCoop: "https://www.beaufortdesarves.com/",
     /** Échange de maisons, proposé hors saison. */

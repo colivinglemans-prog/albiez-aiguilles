@@ -42,6 +42,13 @@ import {
 type ContentLoader = () => Promise<{ default: React.ComponentType }>;
 
 const CONTENT: Record<string, Record<Locale, ContentLoader>> = {
+  "neige-albiez-avant-ouverture-2026": {
+    fr: () => import("@/lib/blog/content/fr/neige-albiez-avant-ouverture-2026"),
+    en: () => import("@/lib/blog/content/en/neige-albiez-avant-ouverture-2026"),
+    de: () => import("@/lib/blog/content/de/neige-albiez-avant-ouverture-2026"),
+    es: () => import("@/lib/blog/content/es/neige-albiez-avant-ouverture-2026"),
+    it: () => import("@/lib/blog/content/it/neige-albiez-avant-ouverture-2026"),
+  },
   "quelle-semaine-skier-albiez": {
     fr: () => import("@/lib/blog/content/fr/quelle-semaine-skier-albiez"),
     en: () => import("@/lib/blog/content/en/quelle-semaine-skier-albiez"),

@@ -84,6 +84,93 @@ export interface BlogPostMeta {
  */
 export const BLOG_POSTS: BlogPostMeta[] = [
   {
+    slug: "neige-albiez-avant-ouverture-2026",
+    stage: "preparer",
+    date: "2026-11-30",
+    // Photo d'Alain Bonnet, post du 29 novembre 2026 dans le groupe Facebook « Albiez ...
+    // vos plus beaux clichés ! ». Pas de licence à citer, seulement l'auteur.
+    // Le village et le front de neige du Mollard vus d'en haut ; le chalet de l'appartement
+    // est dans l'image.
+    image: "blog/village-albiez-neige-novembre-2026-alain-bonnet.jpg",
+    imageCredit: {
+      author: "Alain Bonnet",
+      sourceUrl: "https://www.facebook.com/groups/283454530351173/posts/1394513085911973/",
+    },
+    season: "hiver",
+    locales: {
+      fr: {
+        title: "Neige à Albiez : premières traces à trois semaines de l'ouverture",
+        description:
+          "Fin novembre 2026 à Albiez-Montrond : 60 cm de neige au sommet des pistes et une première sortie en raquettes jusqu'à 2 100 m. Point sur la neige avant l'ouverture.",
+        excerpt:
+          "60 cm au sommet des pistes fin novembre, une première boucle en raquettes jusqu'aux Aplanes : la saison se prépare.",
+        keywords: [
+          "neige Albiez",
+          "enneigement Albiez-Montrond",
+          "ouverture station Albiez 2026",
+          "raquettes Aplanes",
+          "webcam Albiez",
+        ],
+      },
+      en: {
+        title: "Snow in Albiez: first tracks three weeks before opening",
+        description:
+          "Late November 2026 in Albiez-Montrond: 60 cm of snow at the top of the slopes and a first snowshoe outing up to 2,100 m. A snow update before opening day.",
+        excerpt:
+          "60 cm at the top of the slopes in late November, a first snowshoe loop up to les Aplanes: the season is getting ready.",
+        keywords: [
+          "snow Albiez",
+          "Albiez-Montrond snow conditions",
+          "Albiez ski resort opening 2026",
+          "snowshoeing Aplanes",
+          "Albiez webcam",
+        ],
+      },
+      de: {
+        title: "Schnee in Albiez: erste Spuren drei Wochen vor der Öffnung",
+        description:
+          "Ende November 2026 in Albiez-Montrond: 60 cm Schnee oben an den Pisten und eine erste Schneeschuhtour bis auf 2.100 m. Schneebericht vor der Saisonöffnung.",
+        excerpt:
+          "60 cm oben an den Pisten Ende November, eine erste Schneeschuhrunde zu den Aplanes: Die Saison bereitet sich vor.",
+        keywords: [
+          "Schnee Albiez",
+          "Schneelage Albiez-Montrond",
+          "Saisonöffnung Albiez 2026",
+          "Schneeschuhwandern Aplanes",
+          "Webcam Albiez",
+        ],
+      },
+      es: {
+        title: "Nieve en Albiez: primeras huellas a tres semanas de la apertura",
+        description:
+          "Finales de noviembre de 2026 en Albiez-Montrond: 60 cm de nieve en lo alto de las pistas y una primera salida con raquetas hasta 2 100 m. La nieve antes de la apertura.",
+        excerpt:
+          "60 cm en lo alto de las pistas a finales de noviembre, una primera vuelta con raquetas hasta les Aplanes: la temporada se prepara.",
+        keywords: [
+          "nieve Albiez",
+          "estado de la nieve Albiez-Montrond",
+          "apertura estación Albiez 2026",
+          "raquetas Aplanes",
+          "webcam Albiez",
+        ],
+      },
+      it: {
+        title: "Neve ad Albiez: prime tracce a tre settimane dall'apertura",
+        description:
+          "Fine novembre 2026 ad Albiez-Montrond: 60 cm di neve in cima alle piste e una prima uscita con le ciaspole fino a 2 100 m. Il punto sulla neve prima dell'apertura.",
+        excerpt:
+          "60 cm in cima alle piste a fine novembre, un primo giro con le ciaspole fino agli Aplanes: la stagione si prepara.",
+        keywords: [
+          "neve Albiez",
+          "innevamento Albiez-Montrond",
+          "apertura stazione Albiez 2026",
+          "ciaspole Aplanes",
+          "webcam Albiez",
+        ],
+      },
+    },
+  },
+  {
     slug: "raquettes-albiez",
     stage: "sur-place",
     date: "2026-11-18",
