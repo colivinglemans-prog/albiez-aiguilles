@@ -49,7 +49,8 @@ describe("checkHeartbeat (Albiez)", () => {
   it("ntfy en panne : l'état n'est pas écrit, l'alerte repart à l'appel suivant", async () => {
     const s = memory();
     await allBeat(s, T);
-    await recordHeartbeat(s, HEARTBEAT_PREFIX, "price-grid", "ok", plus(-120));
+    // Toutes les 6 h, 7 h de marge : 8 h sans passage, c'est en retard.
+    await recordHeartbeat(s, HEARTBEAT_PREFIX, "price-grid", "ok", plus(-8 * 60));
     const failing = vi.fn(async () => {
       throw new Error("ntfy 500");
     });

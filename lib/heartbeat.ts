@@ -32,8 +32,9 @@ const DAY_PLUS_TWO_HOURS = 26 * 60;
 export const EXPECTED_CRONS = [
   // Toutes les 10 min (:00, :10…).
   { name: "messages-voyageurs", maxAgeMinutes: 30 },
-  // Toutes les 20 min (:03, :23, :43).
-  { name: "price-grid", maxAgeMinutes: 90 },
+  // Toutes les 6 h (:03 à 0, 6, 12 et 18 h, heure de Paris) depuis le 01/12/2026 : pas encore de
+  // réservation directe, la sobriété du CPU Vercel passe avant la fraîcheur. Une heure de marge.
+  { name: "price-grid", maxAgeMinutes: 7 * 60 },
   // 6 h 30 heure de Paris.
   { name: "indexing", maxAgeMinutes: DAY_PLUS_TWO_HOURS },
   // Lundi 11 h (et le 1er du mois) : les refresh tokens Beds24 meurent à 30 jours sans usage.

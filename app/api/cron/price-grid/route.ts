@@ -8,7 +8,7 @@ import { computePriceGrid, PRICE_GRID_COMPOSITION, PRICE_GRID_KEY } from "@/lib/
 import { beat } from "@/lib/heartbeat";
 
 /**
- * Calcul de la grille de la page « Tarifs », **toutes les 20 min** (:03, :23, :43) par cron-job.org, avec
+ * Calcul de la grille de la page « Tarifs », **toutes les 6 h** (:03 à 0, 6, 12 et 18 h, depuis le 01/12/2026) par cron-job.org, avec
  * l'en-tête `Authorization: Bearer $CRON_SECRET`. Elle est rangée dans Upstash
  * (`albiez:price-grid`) ; la page ne fait que la lire. Un échec garde la grille précédente,
  * suspend les essais 15 min et alerte au 2e relevé KO (`@sejour/socle/lib/price-grid-job`).

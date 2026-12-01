@@ -1977,7 +1977,7 @@ La page affiche le **prix exact des semaines à venir**, en HTML lisible sans Ja
 Origine : lors des tests du 19/11/2026, ChatGPT et Gemini trouvaient bien le site, mais répondaient « tarif non publié ». Ils ne lisent ni le calendrier (JavaScript), ni `llms.txt`, ni l'API de devis. Plan : `curried-mapping-stallman` (plan de la session) (lot 1).
 
 - **Architecture : le calcul ne passe jamais par une page visitée.**
-  - Le cron `app/api/cron/price-grid` tourne **toutes les heures via cron-job.org**, avec `Authorization: Bearer $CRON_SECRET` et `maxDuration = 60` (plafond Hobby ; voir la fiche cron-job.org ci-dessous).
+  - Le cron `app/api/cron/price-grid` tourne **toutes les 6 h via cron-job.org**, avec `Authorization: Bearer $CRON_SECRET` et `maxDuration = 60` (plafond Hobby ; voir la fiche cron-job.org ci-dessous).
   - Il calcule la grille (`computePriceGrid`, `lib/tarifs.ts`), puis la range dans Upstash sous `albiez:price-grid`, au format `{ grid, generatedAt, composition }`, via `@sejour/socle/lib/price-grid-job`.
   - Si le calcul échoue :
     - **la grille précédente reste** en place ;
@@ -1987,7 +1987,9 @@ Origine : lors des tests du 19/11/2026, ChatGPT et Gemini trouvaient bien le sit
 - **La page se contente de lire Upstash** (`revalidate = 300`). C'est la seule page du site qui déclare un `revalidate`, et ce choix est assumé : une grille neuve paraît au plus 5 minutes après son calcul, et aucune lecture Beds24 n'est faite au build.
   - Rien de rangé, ou autre composition : la page renvoie au calendrier, sans jamais d'erreur.
   - Grille de plus de 24 h : les lignes passées sont retirées, et le JSON-LD n'est pas émis.
-- **Fiche cron-job.org** : toutes les 20 min (:03, :23, :43, depuis le 21/11/2026), en-tête `Authorization: Bearer <CRON_SECRET>`, **délai de
+- **Fiche cron-job.org** : toutes les 6 h (:03 à 0, 6, 12 et 18 h, heure de Paris, depuis le 01/12/2026 ; toutes
+  les 20 min du 21/11 au 30/11, ce qui a mené le quota de CPU actif Vercel des deux sites à 97 % : pas encore de
+  réservation directe, la fraîcheur passe après la sobriété), en-tête `Authorization: Bearer <CRON_SECRET>`, **délai de
   30 s** (valeur par défaut de cron-job.org) — d'où `timeBudgetMs` ≈ 18 s (22 s jusqu'au 21/11/2026, passages de 24-26 s mesurés) : le calcul s'arrête avant,
   la grille de travail est rangée à chaque passage, la grille servie remplacée une fois complète (socle v3.37.0) ; elle se complète en 2 ou 3 passages
   (`incomplete`). Au 3e `incomplete` de suite, ou sans succès depuis 24 h, c'est un relevé KO
