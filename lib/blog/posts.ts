@@ -84,6 +84,82 @@ export interface BlogPostMeta {
  */
 export const BLOG_POSTS: BlogPostMeta[] = [
   {
+    slug: "semaine-ski-racontee-par-julia",
+    stage: "sur-place",
+    date: "2026-12-04",
+    // Écrit par Julia, 12 ans, la fille de l'hôte. Couverture : le cours ESF, son sujet
+    // principal — aucune photo d'elle.
+    image: "activites-hiver/02-ecole-de-ski-esf.jpg",
+    season: "hiver",
+    locales: {
+      fr: {
+        title: "Ma semaine de ski à Albiez, par moi (et pas par mes parents)",
+        description:
+          "Julia, 12 ans, raconte sa semaine de ski à Albiez-Montrond : l'ESF en 3e étoile, le télésiège, la crêpe au Kinder, la luge et la soirée crêpes devant Le Grinch.",
+        excerpt:
+          "Les vacances au ski vues par une enfant : l'ESF, le télésiège, les crêpes, la luge… et la dispute du rideau.",
+        keywords: [
+          "ski en famille Albiez",
+          "ESF Albiez enfants",
+          "vacances au ski avec enfants",
+          "Albiez-Montrond hiver",
+        ],
+      },
+      en: {
+        title: "My ski week in Albiez, by me (and not by my parents)",
+        description:
+          "Julia, aged 12, tells the story of her ski week in Albiez-Montrond: ski school in 3rd star, the chairlift, a Kinder crêpe, sledging and a crêpe night in front of The Grinch.",
+        excerpt:
+          "A ski holiday seen through a child's eyes: ski school, the chairlift, crêpes, sledging… and the curtain war.",
+        keywords: [
+          "family ski holiday Albiez",
+          "ski school Albiez kids",
+          "ski holiday with children France",
+          "Albiez-Montrond winter",
+        ],
+      },
+      de: {
+        title: "Meine Skiwoche in Albiez, von mir (und nicht von meinen Eltern)",
+        description:
+          "Julia, 12 Jahre, erzählt von ihrer Skiwoche in Albiez-Montrond: Skischule im 3. Stern, der Sessellift, ein Kinder-Crêpe, Schlittenfahren und ein Crêpe-Abend vor dem Grinch.",
+        excerpt:
+          "Skiurlaub mit Kinderaugen: Skischule, Sessellift, Crêpes, Schlitten … und der Streit um den Vorhang.",
+        keywords: [
+          "Skiurlaub mit Familie Albiez",
+          "Skischule Albiez Kinder",
+          "Skiurlaub mit Kindern Frankreich",
+          "Albiez-Montrond Winter",
+        ],
+      },
+      es: {
+        title: "Mi semana de esquí en Albiez, por mí (y no por mis padres)",
+        description:
+          "Julia, 12 años, cuenta su semana de esquí en Albiez-Montrond: la escuela de esquí en 3.ª estrella, el telesilla, una crepe de Kinder, el trineo y una noche de crepes viendo El Grinch.",
+        excerpt:
+          "Las vacaciones de esquí vistas por una niña: la escuela de esquí, el telesilla, las crepes, el trineo… y la pelea por la cortina.",
+        keywords: [
+          "esquí en familia Albiez",
+          "escuela de esquí Albiez niños",
+          "vacaciones de esquí con niños Francia",
+          "Albiez-Montrond invierno",
+        ],
+      },
+      it: {
+        title: "La mia settimana bianca ad Albiez, da me (non dai miei genitori)",
+        description:
+          "Julia, 12 anni, racconta la sua settimana bianca ad Albiez-Montrond: la scuola di sci in 3ª stella, la seggiovia, una crêpe al Kinder, lo slittino e una serata crêpe davanti al Grinch.",
+        excerpt:
+          "La settimana bianca vista da una bambina: scuola di sci, seggiovia, crêpe, slittino… e la lite per la tenda.",
+        keywords: [
+          "settimana bianca in famiglia Albiez",
+          "scuola di sci Albiez bambini",
+          "sci con bambini Francia",
+          "Albiez-Montrond inverno",
+        ],
+      },
+    },
+  },
+  {
     slug: "neige-albiez-avant-ouverture-2026",
     stage: "preparer",
     date: "2026-11-30",
