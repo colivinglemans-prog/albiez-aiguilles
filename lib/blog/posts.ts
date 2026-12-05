@@ -89,11 +89,12 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     date: "2026-12-04",
     // Écrit par Julia, 12 ans, la fille de l'hôte — aucune photo d'elle. Couverture choisie
     // par Julia : les pistes du Mollard, le mont Emy et les Aiguilles d'Arves, photo du site
-    // de la station, reprise avec l'accord de l'hôte (2026-12-05).
+    // officiel de la station (page domaine skiable), reprise avec l'accord de l'hôte
+    // (2026-12-05).
     image: "blog/albiez-pistes-mont-emy-aiguilles-d-arves.jpg",
     imageCredit: {
-      author: "Office de tourisme d'Albiez-Montrond",
-      sourceUrl: "https://www.explore-maurienne.com/stations-villages/albiez-montrond/",
+      author: "Station d'Albiez-Montrond",
+      sourceUrl: "https://www.station-albiez.com/fr/domaine-skiable",
     },
     season: "hiver",
     locales: {
