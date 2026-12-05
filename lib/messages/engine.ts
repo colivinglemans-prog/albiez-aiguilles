@@ -67,6 +67,12 @@ const RECENT_DAYS = 3;
 /** Plafond d'envois par passage du cron : au-delà, rien ne part (un pic est un bug). */
 export const CAP = 5;
 
+/**
+ * Lien d'avis Google de la fiche (« Partager le lien d'avis » du Business Profile, 2026-12-05) :
+ * ouvre directement le formulaire d'avis, contrairement à `PROPERTY.googleMaps` qui ouvre la carte.
+ */
+const GOOGLE_REVIEW_URL = "https://g.page/r/CeibKYHcyivUEBI/review";
+
 const IDS = TEMPLATES.map((t) => t.id);
 
 /** Modes effectifs. L'interrupteur général donne des modes tous `off` — c'est ce que voit le moteur. */
@@ -159,6 +165,7 @@ async function variables(b: Row, t: MessageTemplate): Promise<Vars> {
     telephone: formatPhone(PROPERTY.contact.phone),
     whatsapp: PROPERTY.contact.whatsapp,
     adresse: PROPERTY.address.full,
+    avisGoogle: GOOGLE_REVIEW_URL,
     ...stayVars(b),
   };
   if (t.variables.includes("code")) vars.code = process.env.ALBIEZ_CODE_BOITE_A_CLES?.trim() || undefined;
@@ -172,6 +179,8 @@ async function variables(b: Row, t: MessageTemplate): Promise<Vars> {
       if (b.channel === "Airbnb") vars.viaAirbnb = "1";
     }
   }
+  // Réservation directe : pas de plateforme où laisser un avis, la demande ne parle que de Google.
+  if (t.optionalVariables?.includes("direct") && b.channel === "Direct") vars.direct = "1";
   if (t.optionalVariables?.includes("pneus") && overlapsTyreSeason(b.arrival, b.departure)) vars.pneus = "1";
   if (t.optionalVariables?.includes("tardif") && isLateBooking(b, LATE_BOOKING_HOURS)) vars.tardif = "1";
   // Une nuit : le départ (message de confort) saute, ses consignes de clés passent dans le code.

@@ -614,16 +614,16 @@ Alexandre`,
 const depart: MessageTemplate = {
   id: "depart",
   label: "Veille du départ (consignes et avis)",
-  version: 3,
+  version: 4,
   // 14h, comme le message programmé Airbnb qu'il remplace (relevé le 2026-11-08).
   trigger: { anchor: "departure", offsetDays: -1, at: "14:00" },
   late: { mode: "skip", graceHours: 8 },
   // Sur une nuit, la veille du départ est le jour d'arrivée : le code vient de partir, on n'ajoute rien.
   conditions: { quietHours: 12 },
   onAnchorChange: "ignore",
-  variables: [],
-  optionalVariables: ["prenom"],
-  previewVisible: ["prenom"],
+  variables: ["avisGoogle"],
+  optionalVariables: ["prenom", "direct"],
+  previewVisible: ["prenom", "avisGoogle", "direct"],
   subject: {
     fr: "Quelques indications pour votre départ",
     en: "A few notes for your departure",
@@ -646,7 +646,9 @@ Avant de refermer la porte :
 
 Remettez un trousseau dans la boîte à clés en brouillant le code, et laissez le second bien en évidence sur la table.
 
-Nous espérons que votre séjour s'est bien passé. Votre avis sur la plateforme où vous avez réservé nous aide beaucoup, et vos idées d'amélioration sont les bienvenues.
+Nous espérons que votre séjour s'est bien passé. {{#direct}}Votre avis nous aide beaucoup, et il ne prend qu'une minute sur Google :{{/direct}}{{^direct}}Votre avis sur la plateforme où vous avez réservé nous aide beaucoup. Vous pouvez aussi en laisser un sur Google :{{/direct}}
+{{avisGoogle}}
+Vos idées d'amélioration sont aussi les bienvenues.
 
 Encore merci, et à bientôt peut-être,
 Alexandre`,
@@ -664,7 +666,9 @@ Before you close the door:
 
 Put one set of keys back in the key box, scrambling the code, and leave the other clearly visible on the table.
 
-We hope you enjoyed your stay. A review on the platform where you booked helps us a lot, and your ideas for improvement are welcome.
+We hope you enjoyed your stay. {{#direct}}Your review helps us a lot, and it only takes a minute on Google:{{/direct}}{{^direct}}A review on the platform where you booked helps us a lot. You can also leave one on Google:{{/direct}}
+{{avisGoogle}}
+Your ideas for improvement are welcome too.
 
 Thank you again, and perhaps see you soon,
 Alexandre`,
@@ -682,7 +686,9 @@ Bevor Sie die Tür schließen:
 
 Legen Sie einen Schlüsselbund in den Schlüsselkasten zurück, verstellen Sie den Code, und lassen Sie den zweiten gut sichtbar auf dem Tisch.
 
-Wir hoffen, Sie hatten einen schönen Aufenthalt. Eine Bewertung auf der Plattform, auf der Sie gebucht haben, hilft uns sehr, und Ihre Verbesserungsvorschläge sind willkommen.
+Wir hoffen, Sie hatten einen schönen Aufenthalt. {{#direct}}Ihre Bewertung hilft uns sehr, und auf Google dauert sie nur eine Minute:{{/direct}}{{^direct}}Eine Bewertung auf der Plattform, auf der Sie gebucht haben, hilft uns sehr. Sie können auch eine auf Google hinterlassen:{{/direct}}
+{{avisGoogle}}
+Auch Ihre Verbesserungsvorschläge sind willkommen.
 
 Nochmals vielen Dank, und vielleicht bis bald,
 Alexandre`,
@@ -700,7 +706,9 @@ Antes de cerrar la puerta:
 
 Deje un juego de llaves en la caja de llaves, cambiando el código, y el otro bien visible sobre la mesa.
 
-Esperamos que haya disfrutado de su estancia. Su opinión en la plataforma donde reservó nos ayuda mucho, y sus ideas de mejora son bienvenidas.
+Esperamos que haya disfrutado de su estancia. {{#direct}}Su opinión nos ayuda mucho, y en Google solo le llevará un minuto:{{/direct}}{{^direct}}Su opinión en la plataforma donde reservó nos ayuda mucho. También puede dejar una en Google:{{/direct}}
+{{avisGoogle}}
+Sus ideas de mejora también son bienvenidas.
 
 Muchas gracias de nuevo, y quizá hasta pronto,
 Alexandre`,
@@ -718,7 +726,9 @@ Prima di chiudere la porta:
 
 Rimettete un mazzo di chiavi nella cassetta cambiando il codice, e lasciate l'altro ben in vista sul tavolo.
 
-Speriamo che il soggiorno vi sia piaciuto. Una recensione sulla piattaforma dove avete prenotato ci aiuta molto, e le vostre idee di miglioramento sono benvenute.
+Speriamo che il soggiorno vi sia piaciuto. {{#direct}}La vostra recensione ci aiuta molto, e su Google richiede solo un minuto:{{/direct}}{{^direct}}Una recensione sulla piattaforma dove avete prenotato ci aiuta molto. Potete lasciarne una anche su Google:{{/direct}}
+{{avisGoogle}}
+Anche le vostre idee di miglioramento sono benvenute.
 
 Grazie ancora, e forse a presto,
 Alexandre`,

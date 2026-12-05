@@ -35,6 +35,7 @@ describe("messages voyageurs d'Albiez", () => {
       nuits: "7",
       adultes: "4",
       enfants: "2",
+      avisGoogle: "https://g.page/r/exemple/review",
     };
     for (const t of TEMPLATES) {
       for (const locale of LOCALES) {
@@ -44,6 +45,19 @@ describe("messages voyageurs d'Albiez", () => {
           if (!prenom) expect(r.text).not.toMatch(/^\S+ ,/);
         }
       }
+    }
+  });
+
+  it("la veille du départ : Google seul en direct, la plateforme puis Google ailleurs (2026-12-05)", () => {
+    const t = TEMPLATES.find((x) => x.id === "depart")!;
+    const base = { avisGoogle: "https://g.page/r/exemple/review" };
+    for (const locale of LOCALES) {
+      const direct = renderMessage(t, { channel: "Direct", locale }, { ...base, direct: "1" }).text;
+      const ota = renderMessage(t, { channel: "Airbnb", locale }, base).text;
+      expect(direct).toContain(base.avisGoogle);
+      expect(ota).toContain(base.avisGoogle);
+      expect(direct).not.toMatch(/plateforme|platform|Plattform|plataforma|piattaforma/);
+      expect(ota).toMatch(/plateforme|platform|Plattform|plataforma|piattaforma/);
     }
   });
 
