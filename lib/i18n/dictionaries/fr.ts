@@ -299,7 +299,7 @@ export const fr: Dictionary = {
     bedsCount: (n) => `${n} couchages`,
     bathroomsCount: (n) => `${n} salle de bains`,
     bathroom:
-      "Salle de bains avec baignoire et sèche-serviettes, toilettes séparées.",
+      "Salle de bains avec baignoire et douchette, sèche-serviettes, toilettes séparées.",
     balcony:
       "Balcon exposé sud-est avec vue panoramique sur les Aiguilles d'Arves.",
     amenitiesTitle: "Les équipements",
@@ -329,7 +329,7 @@ export const fr: Dictionary = {
         title: "Confort",
         items: [
           "Balcon sud-est",
-          "Salle de bains avec baignoire",
+          "Salle de bains avec baignoire et douchette",
           "Sèche-serviettes",
           "Toilettes séparées",
           "Casier à skis sur le palier",
@@ -602,7 +602,7 @@ export const fr: Dictionary = {
       "salle-de-bains": {
         title: "Salle de bains",
         amenities: [
-          "Baignoire",
+          "Baignoire avec douchette",
           "Eau chaude",
           "Sèche-serviettes",
           "Étendoir à linge",

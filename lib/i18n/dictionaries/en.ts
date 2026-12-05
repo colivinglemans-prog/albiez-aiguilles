@@ -290,7 +290,7 @@ export const en: Dictionary = {
     roomsSummary: "1 bedroom + mountain alcove",
     bedsCount: (n) => `${n} beds`,
     bathroomsCount: (n) => `${n} bathroom`,
-    bathroom: "Bathroom with bathtub and heated towel rail, separate toilet.",
+    bathroom: "Bathroom with bathtub and hand shower, heated towel rail, separate toilet.",
     balcony:
       "South-east facing balcony with a panoramic view of the Aiguilles d'Arves.",
     amenitiesTitle: "Amenities",
@@ -320,7 +320,7 @@ export const en: Dictionary = {
         title: "Comfort",
         items: [
           "South-east balcony",
-          "Bathroom with bathtub",
+          "Bathroom with bathtub and hand shower",
           "Heated towel rail",
           "Separate toilet",
           "Ski locker on the landing",
@@ -584,7 +584,7 @@ export const en: Dictionary = {
       "salle-de-bains": {
         title: "Bathroom",
         amenities: [
-          "Bathtub",
+          "Bathtub with hand shower",
           "Hot water",
           "Heated towel rail",
           "Drying rack",

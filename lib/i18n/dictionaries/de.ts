@@ -300,7 +300,7 @@ export const de: Dictionary = {
     // « Badezimmer » est invariable en allemand : le nombre suffit à marquer le pluriel.
     bathroomsCount: (n) => `${n} Badezimmer`,
     bathroom:
-      "Badezimmer mit Badewanne und Handtuchheizkörper, separates WC.",
+      "Badezimmer mit Badewanne und Handbrause, Handtuchheizkörper, separates WC.",
     balcony:
       "Nach Südosten ausgerichteter Balkon mit Panoramablick auf die Aiguilles d'Arves.",
     amenitiesTitle: "Die Ausstattung",
@@ -330,7 +330,7 @@ export const de: Dictionary = {
         title: "Komfort",
         items: [
           "Südostbalkon",
-          "Badezimmer mit Badewanne",
+          "Badezimmer mit Badewanne und Handbrause",
           "Handtuchheizkörper",
           "Separates WC",
           "Skischrank auf dem Treppenabsatz",
@@ -606,7 +606,7 @@ export const de: Dictionary = {
       "salle-de-bains": {
         title: "Badezimmer",
         amenities: [
-          "Badewanne",
+          "Badewanne mit Handbrause",
           "Warmwasser",
           "Handtuchheizkörper",
           "Wäscheständer",

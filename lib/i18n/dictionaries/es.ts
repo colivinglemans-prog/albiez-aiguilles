@@ -299,7 +299,7 @@ export const es: Dictionary = {
     bedsCount: (n) => `${n} plazas`,
     // L'espagnol pluralise dès zéro : « 0 baños », « 1 baño ».
     bathroomsCount: (n) => (n !== 1 ? `${n} baños` : "1 baño"),
-    bathroom: "Baño con bañera y toallero eléctrico, aseo independiente.",
+    bathroom: "Baño con bañera y ducha de mano, toallero eléctrico, aseo independiente.",
     balcony:
       "Balcón orientado al sureste con vista panorámica de las Aiguilles d'Arves.",
     amenitiesTitle: "El equipamiento",
@@ -329,7 +329,7 @@ export const es: Dictionary = {
         title: "Confort",
         items: [
           "Balcón al sureste",
-          "Baño con bañera",
+          "Baño con bañera y ducha de mano",
           "Toallero eléctrico",
           "Aseo independiente",
           "Guardaesquís en el rellano",
@@ -605,7 +605,7 @@ export const es: Dictionary = {
       "salle-de-bains": {
         title: "Baño",
         amenities: [
-          "Bañera",
+          "Bañera con ducha de mano",
           "Agua caliente",
           "Toallero eléctrico",
           "Tendedero",

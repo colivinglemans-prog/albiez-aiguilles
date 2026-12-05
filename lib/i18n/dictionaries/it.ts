@@ -299,7 +299,7 @@ export const it: Dictionary = {
     bedsCount: (n) => `${n} posti letto`,
     // L'italien pluralise dès zéro : « 0 bagni », « 1 bagno ».
     bathroomsCount: (n) => (n !== 1 ? `${n} bagni` : "1 bagno"),
-    bathroom: "Bagno con vasca e scaldasalviette, WC separato.",
+    bathroom: "Bagno con vasca e doccino, scaldasalviette, WC separato.",
     balcony:
       "Balcone esposto a sud-est con vista panoramica sulle Aiguilles d'Arves.",
     amenitiesTitle: "Le dotazioni",
@@ -329,7 +329,7 @@ export const it: Dictionary = {
         title: "Comfort",
         items: [
           "Balcone a sud-est",
-          "Bagno con vasca",
+          "Bagno con vasca e doccino",
           "Scaldasalviette",
           "WC separato",
           "Deposito sci sul pianerottolo",
@@ -605,7 +605,7 @@ export const it: Dictionary = {
       "salle-de-bains": {
         title: "Bagno",
         amenities: [
-          "Vasca",
+          "Vasca con doccino",
           "Acqua calda",
           "Scaldasalviette",
           "Stendibiancheria",

@@ -114,7 +114,7 @@ const FACTS_FR: Omit<PropertyFacts, "pages"> = {
   capacity: { max: PROPERTY.capacity.max, recommended: PROPERTY.capacity.min, note: "Pensé pour 4, jusqu'à 6 ; même prix de 1 à 4 personnes. 1 chambre (lit 160), coin montagne (2 lits superposés 80), canapé gigogne (2 × 80)" },
   checkIn: "À partir de 16 h, arrivée autonome (boîte à clés), contact sur place",
   checkOut: "Avant 10 h",
-  includes: ["Ménage de fin de séjour (hors cuisine et vaisselle)", "Taxe de séjour", "Casier à skis sur le palier", "Kit bébé sur demande", "Salle de bain avec baignoire, WC séparés", "Jeux, jouets et livres pour les enfants"],
+  includes: ["Ménage de fin de séjour (hors cuisine et vaisselle)", "Taxe de séjour", "Casier à skis sur le palier", "Kit bébé sur demande", "Salle de bain avec baignoire et douchette, WC séparés", "Jeux, jouets et livres pour les enfants"],
   rules: [
     "Séjours professionnels uniquement hors saison (ni pendant l'ouverture du domaine skiable, ni en juillet-août) : devis à contact@albiez-aiguilles.fr",
     "Couettes et oreillers fournis ; draps et serviettes en option",
@@ -131,7 +131,7 @@ const FACTS_EN: Omit<PropertyFacts, "pages"> = {
   capacity: { max: PROPERTY.capacity.max, recommended: PROPERTY.capacity.min, note: "Designed for 4, up to 6; same price from 1 to 4 guests. 1 bedroom (160 bed), mountain nook (2 bunk beds 80), trundle sofa (2 × 80)" },
   checkIn: "From 4 pm, self check-in (key box), on-site contact",
   checkOut: "Before 10 am",
-  includes: ["End-of-stay cleaning (except kitchen and dishes)", "Tourist tax", "Ski locker on the landing", "Baby kit on request", "Bathroom with bathtub, separate toilet", "Games, toys and books for children"],
+  includes: ["End-of-stay cleaning (except kitchen and dishes)", "Tourist tax", "Ski locker on the landing", "Baby kit on request", "Bathroom with bathtub and hand shower, separate toilet", "Games, toys and books for children"],
   rules: [
     "Work stays off-season only (not while the ski area is open, nor in July-August): quote at contact@albiez-aiguilles.fr",
     "Duvets and pillows provided; sheets and towels optional",
