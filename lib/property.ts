@@ -235,6 +235,8 @@ export const PROPERTY = {
   links: {
     googleMaps: "https://maps.app.goo.gl/mQnt1JRWTJ92JePW9",
     airbnb: "https://www.airbnb.fr/rooms/12328987",
+    /** Annonce Booking.com (donnée par l'hôte le 2026-12-06). Lue par le JSON-LD (`sameAs`). */
+    booking: "https://www.booking.com/hotel/fr/appart-chalet-avec-vue-a-300-m-des-pistes.html",
     /** Profil hôte, commun à toutes les annonces. */
     airbnbProfile: "https://www.airbnb.fr/users/profile/1465428634658451220",
     resort: "https://www.station-albiez.com/fr/",
