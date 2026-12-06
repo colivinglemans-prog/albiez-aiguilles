@@ -60,7 +60,7 @@ export default function Article() {
       <p>
         La línea S33 de Cars Région une la estación de autobuses de Saint-Jean-de-Maurienne,
         que enlaza con los trenes, y Albiez-Montrond. Atraviesa el pueblo y sube al Mollard.
-        Bájese en la parada <strong>Le Col du Mollard</strong>: está a 250 m del apartamento.
+        Bájese en la parada <strong>Le Col du Mollard</strong>: está a 250 m <Link href="/es">del apartamento</Link>.
       </p>
       <p>
         Es un <strong>transporte a demanda</strong>: el autobús solo circula si alguien lo ha

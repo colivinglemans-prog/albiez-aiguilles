@@ -62,7 +62,7 @@ export default function Article() {
         The S33 line run by Cars Région links the Saint-Jean-de-Maurienne bus station, where
         it connects with the trains, to Albiez-Montrond. It crosses the village, then climbs
         to the Mollard. Get off at the <strong>Le Col du Mollard</strong> stop: it is 250 m
-        from the apartment.
+        from <Link href="/en">the apartment</Link>.
       </p>
       <p>
         It is an <strong>on-demand service</strong>: the bus only runs if someone has booked

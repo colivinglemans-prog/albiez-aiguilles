@@ -72,7 +72,7 @@ export default function Article() {
         La ligne S33 des Cars Région relie la gare routière de Saint-Jean-de-Maurienne, point de
         correspondance avec les trains, à Albiez-Montrond. Elle traverse le village puis
         monte au Mollard. Descendez à l&apos;arrêt <strong>Le Col du Mollard</strong> : il est
-        à 250 m de l&apos;appartement.
+        à 250 m de <Link href="/fr">l&apos;appartement</Link>.
       </p>
       <p>
         C&apos;est un <strong>transport à la demande</strong> : le car ne circule que si
