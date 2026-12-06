@@ -75,7 +75,7 @@ export default function Article() {
 
       <h2>L'intérêt quand on loge à Albiez</h2>
       <p>
-        L'appartement est équipé d'un <strong>appareil à raclette, d'un caquelon à fondue,
+        <Link href="/fr">L'appartement</Link> est équipé d'un <strong>appareil à raclette, d'un caquelon à fondue,
         d'une pierrade et d'un appareil à crêpes</strong>. Autrement dit, tout ce qu'il faut
         pour transformer un achat à la coopérative en dîner le soir même — et c'est
         nettement meilleur qu'un sachet de grande surface.

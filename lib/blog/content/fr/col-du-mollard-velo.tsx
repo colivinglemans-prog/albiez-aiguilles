@@ -93,7 +93,7 @@ export default function Article() {
 
       <h2>Loger au sommet</h2>
       <p>
-        Loger au Mollard change la logique d'un séjour vélo : on descend d'abord, et la
+        <Link href="/fr/ete">Loger au Mollard</Link> change la logique d'un séjour vélo : on descend d'abord, et la
         dernière difficulté de la journée est celle qui ramène chez soi. Le balcon, lui,
         sèche un maillot en une heure.
       </p>

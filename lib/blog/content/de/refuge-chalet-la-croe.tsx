@@ -80,6 +80,9 @@ export default function Article() {
         </Link>{" "}
         beschrieben.
       </p>
+      <p>
+        Die Routen ab Le Mollard erreichen Sie von <Link href="/de/sommer">unserer Wohnung</Link> aus zu Fuß.
+      </p>
     </>
   );
 }

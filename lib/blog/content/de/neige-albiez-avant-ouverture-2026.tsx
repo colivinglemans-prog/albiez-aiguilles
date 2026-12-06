@@ -99,6 +99,9 @@ export default function Article() {
         </Link>
         .
       </p>
+      <p>
+        Die noch freien Termine dieses Winters stehen im <Link href="/de/ski#reserver">Buchungskalender der Wohnung</Link>.
+      </p>
     </>
   );
 }

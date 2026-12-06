@@ -97,6 +97,9 @@ export default function Article() {
         </Link>
         .
       </p>
+      <p>
+        Le date ancora libere quest'inverno sono nel <Link href="/it/sci#reserver">calendario dell'appartamento</Link>.
+      </p>
     </>
   );
 }

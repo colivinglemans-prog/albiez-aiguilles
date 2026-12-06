@@ -82,6 +82,9 @@ export default function Article() {
         L'ufficio del turismo al Chef-lieu mette a disposizione mappe e itinerari per bici
         da strada, gravel e mountain bike, con o senza assistenza elettrica.
       </p>
+      <p>
+        Per un soggiorno estivo, <Link href="/it/estate">l'appartamento</Link> è al Mollard, a 350 m dal lago.
+      </p>
     </>
   );
 }

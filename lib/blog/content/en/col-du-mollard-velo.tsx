@@ -90,7 +90,7 @@ export default function Article() {
 
       <h2>Staying at the summit</h2>
       <p>
-        Staying in the Mollard reverses the logic of a cycling trip: you descend first, and
+        <Link href="/en/summer">Staying in the Mollard</Link> reverses the logic of a cycling trip: you descend first, and
         the last climb of the day is the one that takes you home. The balcony, for its part,
         dries a jersey in an hour.
       </p>

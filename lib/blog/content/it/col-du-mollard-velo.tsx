@@ -86,7 +86,7 @@ export default function Article() {
 
       <h2>Alloggiare in cima</h2>
       <p>
-        Alloggiare a Le Mollard cambia la logica di un soggiorno in bici: prima si scende, e l'ultima difficoltà
+        <Link href="/it/estate">Alloggiare a Le Mollard</Link> cambia la logica di un soggiorno in bici: prima si scende, e l'ultima difficoltà
         della giornata è quella che riporta a casa. Il balcone, poi, asciuga una maglia in un'ora.
       </p>
       <p>

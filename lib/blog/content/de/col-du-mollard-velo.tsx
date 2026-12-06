@@ -88,7 +88,7 @@ export default function Article() {
 
       <h2>Am Scheitelpunkt wohnen</h2>
       <p>
-        In Le Mollard zu wohnen ändert die Logik eines Radurlaubs: man fährt zuerst hinunter, und die letzte
+        <Link href="/de/sommer">In Le Mollard zu wohnen</Link> ändert die Logik eines Radurlaubs: man fährt zuerst hinunter, und die letzte
         Schwierigkeit des Tages ist die, die nach Hause führt. Der Balkon trocknet ein Trikot in einer Stunde.
       </p>
       <p>

@@ -101,6 +101,9 @@ export default function Article() {
         </Link>
         .
       </p>
+      <p>
+        Les dates encore libres cet hiver sont dans le <Link href="/fr/ski#reserver">calendrier de l'appartement</Link>.
+      </p>
     </>
   );
 }

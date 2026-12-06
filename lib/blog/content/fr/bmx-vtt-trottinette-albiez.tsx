@@ -83,6 +83,9 @@ export default function Article() {
         L'office de tourisme du Chef-lieu met à disposition des cartes et itinéraires pour
         le vélo de route, le gravel et le VTT, avec ou sans assistance électrique.
       </p>
+      <p>
+        Pour un séjour d'été, <Link href="/fr/ete">l'appartement</Link> est au Mollard, à 350 m du lac.
+      </p>
     </>
   );
 }

@@ -12,8 +12,7 @@ export default function Article() {
 
       <h2>Die Falle des Treffpunkts</h2>
       <p>
-        Die ESF von Albiez bündelt ihre Kurse an zwei Sektoren. Wenn Sie in Le Mollard wohnen – das ist bei unserer
-        Wohnung der Fall, 250 m vom Pistenzugang –, müssen Sie bei der Buchung unbedingt den{" "}
+        Die ESF von Albiez bündelt ihre Kurse an zwei Sektoren. Wenn Sie in Le Mollard wohnen – das ist bei <Link href="/de/ski">unserer Wohnung</Link> der Fall, 250 m vom Pistenzugang –, müssen Sie bei der Buchung unbedingt den{" "}
         <strong>Treffpunkt ESF Mollard</strong> auswählen. Sich zu vertun heißt, jeden Morgen mit einer Autofahrt zu
         beginnen, mit Kindern in Skischuhen. Die Sorte Fehler, die eine Woche kostet.
       </p>

@@ -74,7 +74,7 @@ export default function Article() {
       <p>
         Fresh Moulin Valentin bread is delivered daily to the{" "}
         <Link href="/en/guide/faire-ses-courses-a-albiez">Sambuis Dufreney grocery</Link>,
-        and the Sherpa on the snow front — 250 m from the apartment — has a bread counter.
+        and the Sherpa on the snow front — 250 m from <Link href="/en">the apartment</Link> — has a bread counter.
         You can quite happily spend a week without taking the car out.
       </p>
     </>

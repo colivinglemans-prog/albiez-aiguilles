@@ -68,6 +68,9 @@ export default function Article() {
         snowshoeing and cross-country skiing. The hire shops are listed in our article on{" "}
         <Link href="/en/guide/louer-ses-skis-a-albiez">ski hire in Albiez-Montrond</Link>.
       </p>
+      <p>
+        As for where to stay, <Link href="/en/ski">the apartment</Link> is at the Mollard, 250 m from the snow front.
+      </p>
     </>
   );
 }

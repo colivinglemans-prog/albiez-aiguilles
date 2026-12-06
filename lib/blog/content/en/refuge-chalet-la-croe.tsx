@@ -77,6 +77,9 @@ export default function Article() {
         </Link>
         .
       </p>
+      <p>
+        Those starting from the Mollard are within walking distance of <Link href="/en/summer">our apartment</Link>.
+      </p>
     </>
   );
 }

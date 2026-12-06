@@ -12,8 +12,7 @@ export default function Article() {
 
       <h2>La trampa del punto de encuentro</h2>
       <p>
-        La ESF de Albiez reúne sus clases en dos sectores. Si se aloja en Le Mollard — es el caso de nuestro
-        apartamento, a 250 m del acceso a pistas — hay que seleccionar obligatoriamente el{" "}
+        La ESF de Albiez reúne sus clases en dos sectores. Si se aloja en Le Mollard — es el caso de <Link href="/es/esqui">nuestro apartamento</Link>, a 250 m del acceso a pistas — hay que seleccionar obligatoriamente el{" "}
         <strong>encuentro ESF Mollard</strong> al reservar. Equivocarse significa empezar cada mañana con un trayecto
         en coche con niños en botas de esquí. El tipo de error que cuesta una semana.
       </p>

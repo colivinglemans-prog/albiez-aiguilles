@@ -1,3 +1,4 @@
+import Link from "next/link";
 /*
  * Artikel von Julia, 12 Jahre, Tochter des Gastgebers, mit Hilfe von Claude (2026-12-04).
  * Aus dem Französischen übersetzt, im Ton eines Kindes (daher „ihr“ statt „Sie“).
@@ -63,7 +64,7 @@ export default function Article() {
 
       <h2>Am Abend: das Zimmer, der Vorhang und der Grinch</h2>
       <p>
-        Ich liebe mein Zimmer, wie immer. Es erinnert mich an ganz viel, weil ich jedes Jahr
+        Ich liebe <Link href="/de/ski#appartement">mein Zimmer</Link>, wie immer. Es erinnert mich an ganz viel, weil ich jedes Jahr
         dort schlafe. Aber es gibt ein Problem: <strong>den Vorhang</strong>. Jeden Abend will
         mein Bruder ihn aufmachen und ich will ihn zumachen. Also haben wir ihn in die Mitte
         gezogen. Und dann haben wir uns wieder gestritten, ob er <strong>wirklich</strong> in

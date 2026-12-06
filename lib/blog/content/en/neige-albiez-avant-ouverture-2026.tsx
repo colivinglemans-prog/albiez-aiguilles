@@ -92,6 +92,9 @@ export default function Article() {
         </Link>
         .
       </p>
+      <p>
+        This winter's remaining free dates are shown in <Link href="/en/ski#reserver">the apartment's booking calendar</Link>.
+      </p>
     </>
   );
 }

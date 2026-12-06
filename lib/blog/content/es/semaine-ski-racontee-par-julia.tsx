@@ -1,3 +1,4 @@
+import Link from "next/link";
 /*
  * Artículo escrito por Julia, 12 años, hija del anfitrión, con la ayuda de Claude (2026-12-04).
  * Traducido del francés con su voz de niña (de ahí el «vosotros»). Los juegos de palabras
@@ -61,7 +62,7 @@ export default function Article() {
 
       <h2>Por la noche: la habitación, la cortina y el Grinch</h2>
       <p>
-        Me encanta mi habitación, como siempre. Me trae un montón de recuerdos, porque duermo
+        Me encanta <Link href="/es/esqui#appartement">mi habitación</Link>, como siempre. Me trae un montón de recuerdos, porque duermo
         allí todos los años. Pero hay un problema: <strong>la cortina</strong>. Todas las
         noches, mi hermano quiere abrirla y yo quiero cerrarla. Así que la dejamos en el medio.
         Y luego volvimos a discutir para saber si estaba <strong>de verdad</strong> en el

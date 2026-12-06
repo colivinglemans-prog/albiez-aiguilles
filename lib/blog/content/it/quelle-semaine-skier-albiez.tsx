@@ -64,7 +64,7 @@ export default function Article() {
       <p>
         In stagione invernale l'appartamento si affitta da sabato a sabato. Le date esatte
         sono indicate nel{" "}
-        <Link href="/it#reserver">calendario di prenotazione</Link>, che applica le regole
+        <Link href="/it/sci#reserver">calendario di prenotazione</Link>, che applica le regole
         data per data.
       </p>
       <p>Arrivo dalle 16:00, partenza entro le 10:00.</p>
@@ -283,7 +283,7 @@ export default function Article() {
       <h2>Trovare date libere</h2>
       <p>
         La cosa più semplice: aprire il{" "}
-        <Link href="/it#reserver">calendario di prenotazione del sito</Link>. Mostra le notti
+        <Link href="/it/sci#reserver">calendario di prenotazione del sito</Link>. Mostra le notti
         libere e il prezzo reale di ogni soggiorno, pulizie e tassa di soggiorno comprese, e
         rifiuta le date che non rispettano le regole qui sopra.
       </p>
@@ -298,7 +298,7 @@ export default function Article() {
       <div className="facts">
         <p>
           <strong>Prenotare</strong>:{" "}
-          <Link href="/it#reserver">calendario e prezzi in tempo reale</Link>, prenotazione
+          <Link href="/it/sci#reserver">calendario e prezzi in tempo reale</Link>, prenotazione
           diretta
           <br />
           <strong>Stagione 2026-2027</strong>: comprensorio aperto dal 19 dicembre 2026 al 21

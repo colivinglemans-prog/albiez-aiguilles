@@ -82,6 +82,9 @@ export default function Article() {
         La oficina de turismo del Chef-lieu facilita mapas e itinerarios para carretera,
         gravel y BTT, con o sin asistencia eléctrica.
       </p>
+      <p>
+        Para una estancia de verano, <Link href="/es/verano">el apartamento</Link> está en el Mollard, a 350 m del lago.
+      </p>
     </>
   );
 }

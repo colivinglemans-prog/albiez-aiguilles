@@ -63,7 +63,7 @@ export default function Article() {
       <p>
         In der Wintersaison wird die Wohnung von Samstag bis Samstag vermietet. Die genauen
         Termine zeigt der{" "}
-        <Link href="/de#reserver">Buchungskalender</Link>, der die Regeln Datum für Datum
+        <Link href="/de/ski#reserver">Buchungskalender</Link>, der die Regeln Datum für Datum
         anwendet.
       </p>
       <p>Anreise ab 16 Uhr, Abreise vor 10 Uhr.</p>
@@ -285,7 +285,7 @@ export default function Article() {
       <h2>Freie Termine finden</h2>
       <p>
         Am einfachsten: den{" "}
-        <Link href="/de#reserver">Buchungskalender der Website</Link> öffnen. Er zeigt die
+        <Link href="/de/ski#reserver">Buchungskalender der Website</Link> öffnen. Er zeigt die
         freien Nächte und den tatsächlichen Preis jedes Aufenthalts, Reinigung und Kurtaxe
         inklusive, und lehnt Termine ab, die die obigen Regeln nicht einhalten.
       </p>
@@ -300,7 +300,7 @@ export default function Article() {
       <div className="facts">
         <p>
           <strong>Buchen</strong>:{" "}
-          <Link href="/de#reserver">Kalender und Preise in Echtzeit</Link>, Direktbuchung
+          <Link href="/de/ski#reserver">Kalender und Preise in Echtzeit</Link>, Direktbuchung
           <br />
           <strong>Saison 2026-2027</strong>: Skigebiet geöffnet vom 19. Dezember 2026 bis
           21. März 2027

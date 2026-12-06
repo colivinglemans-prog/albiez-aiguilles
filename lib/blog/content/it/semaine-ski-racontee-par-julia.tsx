@@ -1,3 +1,4 @@
+import Link from "next/link";
 /*
  * Articolo scritto da Julia, 12 anni, figlia dell'host, con l'aiuto di Claude (2026-12-04).
  * Tradotto dal francese con la sua voce di bambina (da qui il «voi»). I giochi di parole
@@ -62,7 +63,7 @@ export default function Article() {
 
       <h2>La sera: la camera, la tenda e il Grinch</h2>
       <p>
-        Adoro la mia camera, come sempre. Mi ricorda un sacco di cose, perché ci dormo tutti
+        Adoro <Link href="/it/sci#appartement">la mia camera</Link>, come sempre. Mi ricorda un sacco di cose, perché ci dormo tutti
         gli anni. Ma c'è un problema: <strong>la tenda</strong>. Ogni sera mio fratello la vuole
         aperta e io chiusa. Allora l'abbiamo messa a metà. E poi abbiamo litigato di nuovo per
         decidere se era <strong>davvero</strong> a metà.

@@ -87,7 +87,7 @@ export default function Article() {
 
       <h2>Alojarse en la cima</h2>
       <p>
-        Alojarse en Le Mollard cambia la lógica de una estancia ciclista: primero se baja, y la última dificultad
+        <Link href="/es/verano">Alojarse en Le Mollard</Link> cambia la lógica de una estancia ciclista: primero se baja, y la última dificultad
         del día es la que lleva de vuelta a casa. El balcón, por su parte, seca un maillot en una hora.
       </p>
       <p>

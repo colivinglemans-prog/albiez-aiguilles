@@ -71,7 +71,7 @@ export default function Article() {
 
       <h2>Why it matters when you are staying in Albiez</h2>
       <p>
-        The apartment comes with a <strong>raclette grill, a fondue set, a pierrade stone
+        <Link href="/en">The apartment</Link> comes with a <strong>raclette grill, a fondue set, a pierrade stone
         and a crêpe maker</strong>. In other words, everything needed to turn a trip to the
         cooperative into that evening's dinner — and it is a long way better than a
         supermarket pack.

@@ -15,7 +15,7 @@ export default function Article() {
       <h2>The meeting-point trap</h2>
       <p>
         The Albiez ski school gathers its lessons in two sectors. If you are staying in the
-        Mollard — which is the case for our apartment, 250 m from the snow front — you must
+        Mollard — which is the case for <Link href="/en/ski">our apartment</Link>, 250 m from the snow front — you must
         select the <strong>ESF Mollard meeting point</strong> when booking. Getting it wrong
         means starting every morning with a car journey with children in ski boots. The kind
         of mistake that costs a week.

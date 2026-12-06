@@ -65,7 +65,7 @@ export default function Article() {
 
       <h2>L'interesse quando si alloggia ad Albiez</h2>
       <p>
-        L'appartamento è dotato di <strong>apparecchio per raclette, caquelon per fonduta, pietra ollare e apparecchio
+        <Link href="/it">L'appartamento</Link> è dotato di <strong>apparecchio per raclette, caquelon per fonduta, pietra ollare e apparecchio
         per crêpe</strong>. In altre parole, tutto il necessario per trasformare un acquisto alla cooperativa nella cena
         della stessa sera — e il risultato è decisamente migliore di una bustina da supermercato.
       </p>

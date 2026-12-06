@@ -64,7 +64,7 @@ export default function Article() {
       <p>
         En temporada de invierno, el apartamento se alquila de sábado a sábado. Las fechas
         exactas aparecen en el{" "}
-        <Link href="/es#reserver">calendario de reservas</Link>, que aplica las reglas fecha
+        <Link href="/es/esqui#reserver">calendario de reservas</Link>, que aplica las reglas fecha
         por fecha.
       </p>
       <p>Llegada a partir de las 16 h, salida antes de las 10 h.</p>
@@ -292,7 +292,7 @@ export default function Article() {
       <h2>Encontrar fechas libres</h2>
       <p>
         Lo más sencillo: abrir el{" "}
-        <Link href="/es#reserver">calendario de reservas del sitio</Link>. Muestra las
+        <Link href="/es/esqui#reserver">calendario de reservas del sitio</Link>. Muestra las
         noches libres y el precio real de cada estancia, limpieza y tasa turística
         incluidas, y rechaza las fechas que no respetan las reglas anteriores.
       </p>
@@ -306,7 +306,7 @@ export default function Article() {
       <div className="facts">
         <p>
           <strong>Reservar</strong>:{" "}
-          <Link href="/es#reserver">calendario y precios en tiempo real</Link>, reserva
+          <Link href="/es/esqui#reserver">calendario y precios en tiempo real</Link>, reserva
           directa
           <br />
           <strong>Temporada 2026-2027</strong>: dominio abierto del 19 de diciembre de 2026

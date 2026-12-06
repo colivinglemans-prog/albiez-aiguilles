@@ -79,7 +79,7 @@ export default function Article() {
         <Link href="/de/guide/faire-ses-courses-a-albiez">
           Lebensmittelladen Sambuis Dufreney
         </Link>{" "}
-        geliefert, und der Sherpa am Pistenzugang – 250 m von der Wohnung – führt ebenfalls
+        geliefert, und der Sherpa am Pistenzugang – 250 m von <Link href="/de">der Wohnung</Link> – führt ebenfalls
         Brot. Man kann also durchaus eine Woche verbringen, ohne ins Auto zu steigen.
       </p>
     </>

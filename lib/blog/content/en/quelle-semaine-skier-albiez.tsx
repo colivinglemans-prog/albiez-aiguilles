@@ -64,7 +64,7 @@ export default function Article() {
       <p>
         In the winter season, the apartment is rented from Saturday to Saturday. The exact
         dates are shown on the{" "}
-        <Link href="/en#reserver">booking calendar</Link>, which applies the rules date by
+        <Link href="/en/ski#reserver">booking calendar</Link>, which applies the rules date by
         date.
       </p>
       <p>Check-in from 4 pm, check-out before 10 am.</p>
@@ -286,7 +286,7 @@ export default function Article() {
       <h2>Finding free dates</h2>
       <p>
         The simplest way: open the{" "}
-        <Link href="/en#reserver">site's booking calendar</Link>. It shows the free nights
+        <Link href="/en/ski#reserver">site's booking calendar</Link>. It shows the free nights
         and the real price of each stay, cleaning and tourist tax included, and refuses
         dates that do not follow the rules above.
       </p>
@@ -300,7 +300,7 @@ export default function Article() {
       <div className="facts">
         <p>
           <strong>Book</strong>:{" "}
-          <Link href="/en#reserver">real-time calendar and prices</Link>, direct booking
+          <Link href="/en/ski#reserver">real-time calendar and prices</Link>, direct booking
           <br />
           <strong>2026-2027 season</strong>: ski area open from 19 December 2026 to 21
           March 2027

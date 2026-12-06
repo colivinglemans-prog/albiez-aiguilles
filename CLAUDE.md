@@ -1783,10 +1783,21 @@ Il vit dans `property.ts` et le dictionnaire ne fournit que son libellé.
 
 ## Le guide (blog)
 
-`/{locale}/guide` — 21 articles dans les cinq langues sur Albiez-Montrond et ses environs :
+`/{locale}/guide` — 38 articles dans les cinq langues sur Albiez-Montrond et ses environs :
 randonnées balisées, domaine skiable, loueurs, ESF, commerces, fromagerie coopérative, lac,
 col du Mollard, refuge, activités d'été, plus les **articles d'événement** (Celti'Cimes, la
-Marmotte, les grands cols) et une excursion à Turin. Soit 105 pages d'article.
+Marmotte, les grands cols) et une excursion à Turin. Soit 190 pages d'article.
+
+**Liens vers les pages qui vendent** (2026-12-06, socle v4.1.0) : chaque article renvoie **au
+moins une fois, au plus deux** dans son corps vers l'accueil (`/{l}`), la page de sa saison
+(`/{l}/ski`, `/{l}/ete` et leurs slugs localisés) ou `#reserver` sur la page de sa saison —
+jamais `#reserver` de l'accueil pour un article d'hiver ou d'été. Le lien porte sur un groupe
+nominal (« l'appartement », « notre appartement », « Loger au Mollard ») ou sur une courte
+phrase de fin, avec des ancres **variées** : pas la même expression mot-clé sur 38 pages.
+`tests/blog-links.test.ts` (`@sejour/socle/testing/blog-links`) l'impose et contrôle aussi
+chaque `href` interne : article publié, page et ancre connues, préfixe de la langue du
+fichier, jamais `/tarifs`, `/guide-arrivee` ni `/sejour-longue-duree`. Un nouvel article qui
+oublie ce lien fait échouer `npm test`.
 
 | Fichier | Rôle |
 |---------|------|

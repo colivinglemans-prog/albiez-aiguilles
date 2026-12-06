@@ -67,7 +67,7 @@ export default function Article() {
 
       <h2>Der Vorteil, wenn man in Albiez wohnt</h2>
       <p>
-        Die Wohnung ist mit einem <strong>Raclette-Gerät, einem Fondue-Caquelon, einer Pierrade und einem
+        <Link href="/de">Die Wohnung</Link> ist mit einem <strong>Raclette-Gerät, einem Fondue-Caquelon, einer Pierrade und einem
         Crêpes-Gerät</strong> ausgestattet. Anders gesagt: alles, was nötig ist, um einen Einkauf bei der
         Genossenschaft am selben Abend in ein Abendessen zu verwandeln – und das ist deutlich besser als eine
         Supermarktpackung.

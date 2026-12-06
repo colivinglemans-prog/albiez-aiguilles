@@ -1,3 +1,4 @@
+import Link from "next/link";
 /*
  * Article written by Julia, aged 12, the host's daughter, with help from Claude (2026-12-04).
  * Translated from the French, keeping her voice. The French puns are explained, not replaced.
@@ -59,7 +60,7 @@ export default function Article() {
 
       <h2>In the evening: the bedroom, the curtain and the Grinch</h2>
       <p>
-        I love my bedroom, as always. It brings back loads of memories, because I sleep there
+        I love <Link href="/en/ski#appartement">my bedroom</Link>, as always. It brings back loads of memories, because I sleep there
         every year. But there's a problem: <strong>the curtain</strong>. Every evening my
         brother wants it open and I want it closed. So we put it in the middle. And then we
         argued again about whether it was <strong>really</strong> in the middle.

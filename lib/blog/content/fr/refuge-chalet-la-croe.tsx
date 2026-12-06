@@ -79,6 +79,9 @@ export default function Article() {
         </Link>
         .
       </p>
+      <p>
+        Ceux qui partent du Mollard sont accessibles à pied depuis <Link href="/fr/ete">notre appartement</Link>.
+      </p>
     </>
   );
 }

@@ -70,7 +70,7 @@ export default function Article() {
       <p>
         En saison d'hiver, l'appartement se loue du samedi au samedi. Les dates exactes
         s'affichent sur le{" "}
-        <Link href="/fr#reserver">calendrier de réservation</Link>, qui applique les règles
+        <Link href="/fr/ski#reserver">calendrier de réservation</Link>, qui applique les règles
         date par date.
       </p>
       <p>Arrivée à partir de 16 h, départ avant 10 h.</p>
@@ -290,7 +290,7 @@ export default function Article() {
       <h2>Trouver des dates libres</h2>
       <p>
         Le plus simple : ouvrir le{" "}
-        <Link href="/fr#reserver">calendrier de réservation du site</Link>. Il affiche les
+        <Link href="/fr/ski#reserver">calendrier de réservation du site</Link>. Il affiche les
         nuits libres et le prix réel de chaque séjour, ménage et taxe de séjour compris, et
         refuse les dates qui ne respectent pas les règles ci-dessus.
       </p>
@@ -305,7 +305,7 @@ export default function Article() {
       <div className="facts">
         <p>
           <strong>Réserver</strong> :{" "}
-          <Link href="/fr#reserver">calendrier et prix en temps réel</Link>, réservation
+          <Link href="/fr/ski#reserver">calendrier et prix en temps réel</Link>, réservation
           directe
           <br />
           <strong>Saison 2026-2027</strong> : domaine ouvert du 19 décembre 2026 au 21 mars

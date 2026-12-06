@@ -78,7 +78,7 @@ export default function Article() {
         <Link href="/fr/guide/faire-ses-courses-a-albiez">
           épicerie Sambuis Dufreney
         </Link>
-        , et le Sherpa du front de neige — à 250 m du logement — fait dépôt de pain. On
+        , et le Sherpa du front de neige — à 250 m <Link href="/fr">du logement</Link> — fait dépôt de pain. On
         peut donc parfaitement passer une semaine sans prendre la voiture.
       </p>
     </>

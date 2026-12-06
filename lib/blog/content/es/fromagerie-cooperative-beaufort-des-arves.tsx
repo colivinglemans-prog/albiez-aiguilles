@@ -66,7 +66,7 @@ export default function Article() {
 
       <h2>El interés cuando uno se aloja en Albiez</h2>
       <p>
-        El apartamento está equipado con <strong>raclette, caquelon de fondue, piedra de asar y crepera</strong>. Es
+        <Link href="/es">El apartamento</Link> está equipado con <strong>raclette, caquelon de fondue, piedra de asar y crepera</strong>. Es
         decir, todo lo necesario para transformar una compra en la cooperativa en la cena de esa misma noche — y es
         claramente mejor que una bolsa de supermercado.
       </p>

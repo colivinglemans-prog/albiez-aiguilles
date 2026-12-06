@@ -15,7 +15,7 @@ export default function Article() {
       <h2>Le piège du point de rendez-vous</h2>
       <p>
         L'ESF d'Albiez rassemble ses cours sur deux secteurs. Si vous logez au Mollard —
-        c'est le cas de notre appartement, à 250 m du front de neige — il faut
+        c'est le cas de <Link href="/fr/ski">notre appartement</Link>, à 250 m du front de neige — il faut
         impérativement sélectionner le <strong>rassemblement ESF Mollard</strong> lors de
         la réservation. Se tromper, c'est commencer chaque matin par un trajet en voiture
         avec des enfants en chaussures de ski. Le genre d'erreur qui coûte une semaine.

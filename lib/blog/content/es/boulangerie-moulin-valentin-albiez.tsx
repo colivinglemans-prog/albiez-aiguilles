@@ -77,7 +77,7 @@ export default function Article() {
         <Link href="/es/guide/faire-ses-courses-a-albiez">
           tienda Sambuis Dufreney
         </Link>
-        , y el Sherpa del acceso a pistas — a 250 m del alojamiento — también vende pan. Se
+        , y el Sherpa del acceso a pistas — a 250 m <Link href="/es">del alojamiento</Link> — también vende pan. Se
         puede pasar perfectamente una semana sin coger el coche.
       </p>
     </>

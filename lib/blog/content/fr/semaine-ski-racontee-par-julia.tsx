@@ -1,3 +1,4 @@
+import Link from "next/link";
 /*
  * Article écrit par Julia, 12 ans, la fille de l'hôte, avec l'aide de Claude (2026-12-04).
  * Ses mots et ses souvenirs : on corrige l'orthographe, jamais le ton. Les faits sont vrais,
@@ -62,7 +63,7 @@ export default function Article() {
 
       <h2>Le soir : la chambre, le rideau et le Grinch</h2>
       <p>
-        J'adore ma chambre, comme d'habitude. Elle me rappelle plein de souvenirs, puisque j'y
+        J'adore <Link href="/fr/ski#appartement">ma chambre</Link>, comme d'habitude. Elle me rappelle plein de souvenirs, puisque j'y
         dors tous les ans. Mais il y a un problème : <strong>le rideau</strong>. Tous les soirs,
         mon frère veut l'ouvrir et moi, je veux le fermer. Alors on l'a mis au milieu. Et
         ensuite on s'est re-disputés pour savoir s'il était <strong>vraiment</strong> au

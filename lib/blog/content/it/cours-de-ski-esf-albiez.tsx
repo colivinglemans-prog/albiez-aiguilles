@@ -12,8 +12,7 @@ export default function Article() {
 
       <h2>La trappola del punto di ritrovo</h2>
       <p>
-        La ESF di Albiez raduna i suoi corsi su due settori. Se alloggiate a Le Mollard — è il caso del nostro
-        appartamento, a 250 m dall'accesso alle piste — bisogna assolutamente selezionare il{" "}
+        La ESF di Albiez raduna i suoi corsi su due settori. Se alloggiate a Le Mollard — è il caso del <Link href="/it/sci">nostro appartamento</Link>, a 250 m dall'accesso alle piste — bisogna assolutamente selezionare il{" "}
         <strong>ritrovo ESF Mollard</strong> al momento della prenotazione. Sbagliare significa iniziare ogni mattina
         con un tragitto in auto con i bambini negli scarponi da sci. Il tipo di errore che costa una settimana.
       </p>

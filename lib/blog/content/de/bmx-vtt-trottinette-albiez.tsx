@@ -82,6 +82,9 @@ export default function Article() {
         Das Tourismusbüro im Chef-lieu stellt Karten und Routen für Rennrad, Gravel und
         Mountainbike bereit, mit oder ohne elektrische Unterstützung.
       </p>
+      <p>
+        Für einen Sommeraufenthalt liegt <Link href="/de/sommer">unsere Wohnung</Link> am Mollard, 350 m vom See.
+      </p>
     </>
   );
 }

@@ -100,6 +100,9 @@ export default function Article() {
         </Link>
         .
       </p>
+      <p>
+        Las fechas que quedan libres este invierno aparecen en el <Link href="/es/esqui#reserver">calendario de reservas del apartamento</Link>.
+      </p>
     </>
   );
 }

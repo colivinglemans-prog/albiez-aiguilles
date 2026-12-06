@@ -76,7 +76,7 @@ export default function Article() {
         <Link href="/it/guide/faire-ses-courses-a-albiez">
           alimentari Sambuis Dufreney
         </Link>
-        , e lo Sherpa dell'accesso alle piste — a 250 m dall'alloggio — funge da rivendita di
+        , e lo Sherpa dell'accesso alle piste — a 250 m <Link href="/it">dall'alloggio</Link> — funge da rivendita di
         pane. Si può quindi passare una settimana senza prendere l'auto.
       </p>
     </>

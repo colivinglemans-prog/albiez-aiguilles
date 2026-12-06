@@ -75,6 +75,9 @@ export default function Article() {
         </Link>
         .
       </p>
+      <p>
+        Zum Übernachten: <Link href="/de/ski">Die Wohnung</Link> liegt am Mollard, 250 m vom Pistenzugang.
+      </p>
     </>
   );
 }

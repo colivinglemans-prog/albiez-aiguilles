@@ -82,6 +82,9 @@ export default function Article() {
         The tourist office in the Chef-lieu provides maps and routes for road cycling,
         gravel and mountain biking, with or without electric assistance.
       </p>
+      <p>
+        For a summer stay, <Link href="/en/summer">the apartment</Link> is at the Mollard, 350 m from the lake.
+      </p>
     </>
   );
 }
