@@ -128,6 +128,11 @@ export function apartmentJsonLd(
     // Les annonces du même logement sur les plateformes (adresse canonique `rooms/…` pour
     // Airbnb, celle vers laquelle redirige le lien court `airbnb.fr/h/albiez-vue`).
     sameAs: [PROPERTY.links.airbnb, PROPERTY.links.booking],
+    // Gamme de prix choisie par l'hôte (2026-12-06) : un symbole, jamais obsolète quand la
+    // grille bouge, plutôt qu'une fourchette chiffrée.
+    priceRange: "€€",
+    // Langues de l'hôte, affichées dans la section « Votre hôte » (« Français, English »).
+    knowsLanguage: ["fr", "en"],
     description,
     url: `${SITE_URL}/${locale}`,
     ...(imagePath ? { image: `${SITE_URL}${imagePath}` } : {}),
