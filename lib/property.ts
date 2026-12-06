@@ -50,6 +50,26 @@ export const PROPERTY = {
     full: "Chemin du Châtel, 73300 Albiez-Montrond, France",
   },
 
+  /**
+   * Coordonnées du chalet, à 5 décimales (≈ 1 m), relevées le 2026-12-06 sur l'épingle
+   * Google Maps de l'hôte (code plus 8FQ8685M+HM) et recoupées avec `links.googleMaps`.
+   * Le chemin du Châtel n'a pas de numéro : c'est ce point qui situe le logement pour
+   * les moteurs (JSON-LD `geo`).
+   */
+  geo: {
+    latitude: 45.20891,
+    longitude: 6.33419,
+  },
+
+  /**
+   * Heures annoncées (site, `llms.txt`, API des IA) : arrivée à partir de 16 h, départ
+   * avant 10 h. Format `HH:MM:SS` de schema.org (`checkinTime` / `checkoutTime`).
+   */
+  hours: {
+    checkIn: "16:00:00",
+    checkOut: "10:00:00",
+  },
+
   /** Surface loi Carrez, en m². */
   areaM2: 33,
 
