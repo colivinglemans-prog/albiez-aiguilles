@@ -1451,11 +1451,11 @@ compilation » plus bas).
 | `/fr/ski`, `/en/ski`, `/de/ski`, `/es/esqui`, `/it/sci` | Page saison hiver |
 | `/fr/ete`, `/en/summer`, `/de/sommer`, `/es/verano`, `/it/estate` | Page saison été |
 | `/{locale}/guide` | Index du guide (blog éditorial) |
-| `/{locale}/guide/<slug>` | Article du guide — 35 slugs, communs aux cinq langues |
+| `/{locale}/guide/<slug>` | Article du guide — 38 slugs, communs aux cinq langues |
 | `/{locale}/mentions-legales` | Mentions légales (`noindex`) |
 | `/{locale}/guide-arrivee` | Guide d'arrivée — **page cachée** (voir plus bas) |
 
-Le build génère **195 pages indexables** (5 × [accueil + 2 saisons + index + 35 articles])
+Le build génère **210 pages indexables** (5 × [accueil + 2 saisons + index + 38 articles])
 plus 10 pages en `noindex`.
 
 Les slugs de saison sont **localisés** : le mot de l'URL pèse dans le référencement et les
@@ -1494,7 +1494,7 @@ Le contrat d'exhaustivité est ce qui rend l'ajout d'une langue tenable. `Dictio
 (`lib/i18n/types.ts`) est une **interface écrite à la main**, et non un `typeof fr` : le
 compilateur signale chaque clé manquante. Les tables sont typées `Record<Locale, …>`, donc
 élargir `Locale` rend rouge tout ce qui doit être complété — `SEASON_SLUGS`,
-`dictionaries`, les 35 entrées de `BLOG_POSTS`, la table `CONTENT` des articles.
+`dictionaries`, les 38 entrées de `BLOG_POSTS`, la table `CONTENT` des articles.
 `npx tsc --noEmit` sert de liste de tâches ; l'objectif est zéro erreur.
 
 Quatre maps du dictionnaire étaient typées `Record<string, …>`, où une clé manquante ne
@@ -1901,11 +1901,17 @@ CC BY-SA depuis Wikimedia Commons.
 `license` et `licenseUrl` sont **optionnels**, pour un second cas : la photo d'un
 organisateur reprise avec son accord, quand il s'agit de son propre événement et que nous
 n'y étions pas. La légende ne nomme alors que l'auteur, avec le lien vers la publication
-d'origine — il n'y a pas de texte de licence à citer. Un seul article l'utilise : le
+d'origine — il n'y a pas de texte de licence à citer. Exemple : le
 cross triathlon des Aiguilles d'Arves, photo Albiez Animation (post Facebook de
 l'organisateur). Un visuel d'organisateur reste l'exception, jamais la solution de
 facilité : pas d'affiche, pas de visuel de presse, et l'accord de l'auteur avant de
 publier.
+
+**Exception décidée par l'hôte (2026-12-06)** : la couverture de « Venir à Albiez-Montrond »
+est une photo de la nouvelle gare de Saint-Jean-de-Maurienne-Arvan prise sur le site
+d'Altibus, créditée « Altibus » sans accord écrit préalable, parce que l'article promeut leur
+ligne S33. Une photo de l'hôte la remplacera dès qu'il en aura une. Ce n'est pas un
+précédent : la règle ci-dessus vaut toujours pour les autres visuels.
 
 `react/no-unescaped-entities` est **désactivé sur `lib/blog/content/**`** (voir
 `eslint.config.mjs`) : la règle vise les `>` et `}` tapés par accident, et sur de la prose
@@ -2164,8 +2170,9 @@ photos de couverture. Une photo très claire ou très chargée convient.
       fait. **Ne pas ajouter de balise `google-site-verification`** dans le layout : la
       validation par DNS la rend inutile, contrairement à Barbusse qui en porte deux. Reste à
       soumettre `sitemap.xml` dans Indexation → Sitemaps (105 URLs, HTTP 200 vérifié).
-- [ ] **Guide** — 35 articles en ligne dans les cinq langues. Restent à vérifier avant la
-      haute saison : les horaires des commerces et du centre équestre, et l'horaire exact de
+- [ ] **Guide** — 38 articles en ligne dans les cinq langues. Restent à vérifier avant la
+      haute saison : les horaires des commerces et du centre équestre, les horaires d'hiver
+      de la navette S33 (non publiés au 06/12/2026, article « Venir à Albiez-Montrond »), et l'horaire exact de
       l'Albiez C'Show, qui changent chaque année — **et dans les cinq langues à la fois**.
       Dix articles ont une couverture dédiée dans `public/images/blog/` ; les sept autres
       empruntent encore au dossier `activites-*` (randonnées, ESF, domaine skiable, famille,

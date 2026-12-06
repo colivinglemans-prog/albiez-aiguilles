@@ -84,6 +84,81 @@ export interface BlogPostMeta {
  */
 export const BLOG_POSTS: BlogPostMeta[] = [
   {
+    slug: "venir-a-albiez-montrond",
+    stage: "preparer",
+    date: "2026-12-06",
+    image: "blog/gare-saint-jean-de-maurienne-arvan.jpg",
+    // Photo d'Altibus, reprise avec son crédit : l'article promeut leur ligne S33 (décision de
+    // l'hôte, 2026-12-06).
+    imageCredit: {
+      author: "Altibus",
+      sourceUrl: "https://www.altibus.com/",
+    },
+    season: null,
+    locales: {
+      fr: {
+        title: "Venir à Albiez-Montrond : voiture, TGV, navette S33 et taxi",
+        description: "Albiez-Montrond en voiture par l'A43, ou sans voiture : TGV jusqu'à Saint-Jean-de-Maurienne, puis navette S33 ou taxi. Sur place, tout se fait à pied.",
+        excerpt: "La route depuis Lyon, Genève ou Paris, le TGV jusqu'à Saint-Jean-de-Maurienne, la navette S33 à réserver 48 h avant, le taxi, et une semaine sans voiture une fois là-haut.",
+        keywords: [
+          "venir à Albiez-Montrond",
+          "navette S33 Albiez",
+          "train Saint-Jean-de-Maurienne Albiez",
+          "taxi gare Saint-Jean-de-Maurienne",
+          "accès Albiez-Montrond"
+        ]
+      },
+      en: {
+        title: "Getting to Albiez-Montrond: car, TGV, S33 shuttle bus and taxi",
+        description: "Albiez-Montrond by car via the A43, or without a car: TGV to Saint-Jean-de-Maurienne, then the S33 shuttle or a taxi. Once here, you can walk everywhere.",
+        excerpt: "The drive from Lyon, Geneva or Paris, the TGV to Saint-Jean-de-Maurienne, the S33 shuttle to book 48 hours ahead, taxis, and a car-free week once you are up here.",
+        keywords: [
+          "how to get to Albiez-Montrond",
+          "Albiez-Montrond by train",
+          "S33 shuttle bus Albiez",
+          "Saint-Jean-de-Maurienne station to Albiez",
+          "nearest train station to Albiez-Montrond"
+        ]
+      },
+      de: {
+        title: "Anreise nach Albiez-Montrond: Auto, TGV, Shuttlebus S33, Taxi",
+        description: "Albiez-Montrond mit dem Auto über die A43 oder ohne Auto: TGV bis Saint-Jean-de-Maurienne, dann Shuttlebus S33 oder Taxi. Vor Ort geht alles zu Fuß.",
+        excerpt: "Die Fahrt ab Lyon, Genf oder Paris, der TGV bis Saint-Jean-de-Maurienne, der Shuttlebus S33, 48 Stunden vorher zu buchen, das Taxi und eine Woche ohne Auto vor Ort.",
+        keywords: [
+          "Anreise Albiez-Montrond",
+          "Albiez-Montrond mit dem Zug",
+          "Shuttlebus S33 Albiez",
+          "Bahnhof Saint-Jean-de-Maurienne Albiez",
+          "Albiez-Montrond ohne Auto"
+        ]
+      },
+      es: {
+        title: "Cómo llegar a Albiez-Montrond: coche, TGV, autobús S33 y taxi",
+        description: "Albiez-Montrond en coche por la A43, o sin coche: TGV hasta Saint-Jean-de-Maurienne y luego el autobús S33 o un taxi. Una vez aquí, todo se hace a pie.",
+        excerpt: "La carretera desde Lyon, Ginebra o París, el TGV hasta Saint-Jean-de-Maurienne, el autobús S33 que se reserva con 48 horas de antelación, el taxi y una semana sin coche aquí arriba.",
+        keywords: [
+          "cómo llegar a Albiez-Montrond",
+          "Albiez-Montrond en tren",
+          "autobús S33 Albiez",
+          "estación Saint-Jean-de-Maurienne Albiez",
+          "Albiez-Montrond sin coche"
+        ]
+      },
+      it: {
+        title: "Come arrivare ad Albiez-Montrond: auto, TGV, navetta S33, taxi",
+        description: "Albiez-Montrond in auto dall'A43, o senz'auto: TGV fino a Saint-Jean-de-Maurienne, poi la navetta S33 o un taxi. Una volta arrivati, tutto si fa a piedi.",
+        excerpt: "La strada da Lione, Ginevra o Parigi, il TGV fino a Saint-Jean-de-Maurienne, la navetta S33 da prenotare 48 ore prima, il taxi e una settimana senz'auto quassù.",
+        keywords: [
+          "come arrivare ad Albiez-Montrond",
+          "Albiez-Montrond in treno",
+          "navetta S33 Albiez",
+          "stazione Saint-Jean-de-Maurienne Albiez",
+          "Albiez-Montrond senza auto"
+        ]
+      },
+    },
+  },
+  {
     slug: "semaine-ski-racontee-par-julia",
     stage: "sur-place",
     date: "2026-12-04",
