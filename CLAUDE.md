@@ -1722,7 +1722,9 @@ raclette et fondue, arrivée autonome (boîte à clés), kit bébé **sur demand
 figurer dans `llms.txt` ; **jamais de Wi-Fi**. Le lien avec la fiche Google Business Profile
 de l'hôte (« Chalet du Hameau des Aiguilles ») passe par `alternateName`
 (`PROPERTY.businessProfileName`) et `hasMap` (`PROPERTY.links.googleMaps`) : on ne recopie pas
-un nom dans l'autre, Google interdisant les mots-clés dans le nom d'une fiche.
+un nom dans l'autre, Google interdisant les mots-clés dans le nom d'une fiche. `sameAs` liste
+les annonces Airbnb (`rooms/12328987`) et Booking.com (`PROPERTY.links`). Pas de `priceRange`
+(décision de l'hôte du 2026-12-06 : les prix varient trop pour une fourchette juste).
 
 **`VacationRental` écarté (décision du 2026-12-06).** Une suggestion de l'IA de Google
 proposait ce type. Le balisage `VacationRental` de Google est réservé aux sites reliés à un

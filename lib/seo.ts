@@ -125,6 +125,9 @@ export function apartmentJsonLd(
     // ne pas promettre le chalet entier).
     alternateName: PROPERTY.businessProfileName,
     hasMap: PROPERTY.links.googleMaps,
+    // Les annonces du même logement sur les plateformes (adresse canonique `rooms/…` pour
+    // Airbnb, celle vers laquelle redirige le lien court `airbnb.fr/h/albiez-vue`).
+    sameAs: [PROPERTY.links.airbnb, PROPERTY.links.booking],
     description,
     url: `${SITE_URL}/${locale}`,
     ...(imagePath ? { image: `${SITE_URL}${imagePath}` } : {}),
