@@ -1715,6 +1715,19 @@ elle-même pour l'affichage des étoiles. Le balisage est désormais valide, mai
 étoiles ne sont pas garanties pour autant — la valeur du bloc est d'abord d'être lisible
 par les autres moteurs et agrégateurs.
 
+Le bloc porte aussi, depuis le 2026-12-06, `geo` (`PROPERTY.geo`, 5 décimales : le chemin
+du Châtel n'a pas de numéro), `checkinTime` / `checkoutTime` (`PROPERTY.hours`, 16 h / 10 h)
+et `petsAllowed: false`, ainsi que quatre équipements de plus : vue sur les Aiguilles d'Arves,
+raclette et fondue, arrivée autonome (boîte à clés), kit bébé **sur demande**. Chacun doit
+figurer dans `llms.txt` ; **jamais de Wi-Fi**.
+
+**`VacationRental` écarté (décision du 2026-12-06).** Une suggestion de l'IA de Google
+proposait ce type. Le balisage `VacationRental` de Google est réservé aux sites reliés à un
+responsable de compte technique Google et à Hotel Center : pour nous, il n'activerait rien.
+Il ferait en revanche contrôler par la Search Console des champs obligatoires (8 photos
+typées, `identifier`, avis datés du séjour en France), d'où des avertissements sans aucun
+gain. Le double type `["Apartment", "LodgingBusiness"]` reste.
+
 Chaque avis porte une **`period`** — `hiver` (déc-mars), `ete` (juil-août) ou
 `hors-saison` — à ne pas confondre avec `Season`, qui ne connaît que deux valeurs parce
 qu'il n'existe que deux pages de saison. Un séjour hors saison décrit une expérience

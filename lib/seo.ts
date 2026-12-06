@@ -152,11 +152,35 @@ export function apartmentJsonLd(
       addressRegion: PROPERTY.address.region,
       addressCountry: "FR",
     },
+    // Le chemin du Châtel n'a pas de numéro : les coordonnées situent le chalet.
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: PROPERTY.geo.latitude,
+      longitude: PROPERTY.geo.longitude,
+    },
+    checkinTime: PROPERTY.hours.checkIn,
+    checkoutTime: PROPERTY.hours.checkOut,
+    petsAllowed: PROPERTY.rules.pets,
+    // Noms en anglais, comme le vocabulaire de schema.org. Chaque équipement figure dans
+    // `llms.txt` ou sur la page. Jamais de Wi-Fi (règle de l'hôte : il n'est pas annoncé).
+    // Le kit bébé n'est prêté que sur demande : le nom le dit.
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Balcony", value: true },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: `Mountain view (${PROPERTY.balcony.view})`,
+        value: true,
+      },
       { "@type": "LocationFeatureSpecification", name: "Ski storage", value: true },
       { "@type": "LocationFeatureSpecification", name: "Dishwasher", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Raclette and fondue sets", value: true },
       { "@type": "LocationFeatureSpecification", name: "Free parking", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Self check-in (key box)", value: PROPERTY.access.keyBox },
+      {
+        "@type": "LocationFeatureSpecification",
+        name: "Baby kit on request (travel cot, high chair)",
+        value: PROPERTY.rules.babyKitOnRequest,
+      },
     ],
     // L'appartement est dans une résidence, elle-même dans la station : deux niveaux de
     // `containedInPlace`, pour que le nom de la résidence — celui que portent le h1 et les
