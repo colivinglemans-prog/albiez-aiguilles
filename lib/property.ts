@@ -33,6 +33,12 @@ export const SITE_URL = "https://www.albiez-aiguilles.fr";
 
 export const PROPERTY = {
   residence: "Le Hameau des Aiguilles",
+  /**
+   * Nom de la fiche Google Business Profile de l'hôte (confirmé le 2026-12-06), celle de
+   * `links.googleMaps`. Déclaré en `alternateName` dans le JSON-LD ; ne pas l'aligner sur
+   * `SITE_NAME` côté Google (mots-clés interdits dans le nom d'une fiche).
+   */
+  businessProfileName: "Chalet du Hameau des Aiguilles",
   /** Numéro porté par la porte et par le casier à skis — le même sur le palier. */
   unit: "B 122",
   floor: 2,
