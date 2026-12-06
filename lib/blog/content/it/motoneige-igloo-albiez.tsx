@@ -242,8 +242,8 @@ export default function Article() {
       </ul>
       <p>
         I più piccoli hanno anche i{" "}
-        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link> delle
-        Contamines, di giorno, e l'<Link href="/it/guide/albiez-c-show">Albiez C'Show</Link>{" "}
+        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link> di
+        La Toussuire, a 45 minuti, di giorno, e l'<Link href="/it/guide/albiez-c-show">Albiez C'Show</Link>{" "}
         del martedì sera durante le vacanze scolastiche, gratuito. Altre idee in{" "}
         <Link href="/it/guide/albiez-en-famille">Albiez in famiglia</Link>.
       </p>

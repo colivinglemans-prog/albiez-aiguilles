@@ -56,7 +56,7 @@ export default function Article() {
         artificiales al final. Suele ser el recuerdo que queda.
       </p>
       <p>
-        Los <Link href="/es/guide/chiens-de-traineau-albiez">trineos con perros</Link>, en cambio, se
+        Los <Link href="/es/guide/chiens-de-traineau-albiez">trineos con perros</Link>, en La Toussuire (45 min), se
         reservan con mucha antelación.
       </p>
 

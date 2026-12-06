@@ -244,8 +244,8 @@ export default function Article() {
       </ul>
       <p>
         Los más pequeños tienen también los{" "}
-        <Link href="/es/guide/chiens-de-traineau-albiez">trineos con perros</Link> de Les
-        Contamines, durante el día, y el{" "}
+        <Link href="/es/guide/chiens-de-traineau-albiez">trineos con perros</Link> de La
+        Toussuire, a 45 min, durante el día, y el{" "}
         <Link href="/es/guide/albiez-c-show">Albiez C'Show</Link> del martes por la tarde
         durante las vacaciones escolares, gratis. Más ideas en{" "}
         <Link href="/es/guide/albiez-en-famille">Albiez en familia</Link>.

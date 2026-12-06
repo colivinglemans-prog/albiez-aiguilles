@@ -109,10 +109,9 @@ export default function Article() {
         <li>
           <strong>La Grande Odyssée</strong>, a gennaio — la grande corsa alpina di cani da
           slitta. Le sue tappe mauriennesi sono in Alta Maurienne, ad Aussois, Bessans e Val
-          Cenis: <strong>un'ora e più</strong>. Per vedere cani da slitta senza dedicarci la
-          giornata, ce ne sono{" "}
-          <Link href="/it/guide/chiens-de-traineau-albiez">a Les Contamines</Link>, nel
-          comune.
+          Cenis: <strong>un'ora e più</strong>. Per un giro in slitta più vicino, contate 45
+          minuti fino a{" "}
+          <Link href="/it/guide/chiens-de-traineau-albiez">La Toussuire</Link>.
         </li>
       </ul>
 

@@ -50,7 +50,8 @@ export default function Article() {
       </p>
       <p>
         La misma lógica vale para las actividades con franja horaria, como los{" "}
-        <Link href="/es/guide/chiens-de-traineau-albiez">perros de trineo</Link>: se
+        <Link href="/es/guide/chiens-de-traineau-albiez">perros de trineo</Link> en La
+        Toussuire: se
         encajan alrededor de las clases, así que justo después.
       </p>
 

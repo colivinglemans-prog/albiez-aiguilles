@@ -56,8 +56,8 @@ export default function Article() {
         follow. It is usually the memory that sticks.
       </p>
       <p>
-        <Link href="/en/guide/chiens-de-traineau-albiez">Husky sledding</Link>, on the other
-        hand, needs booking well in advance.
+        <Link href="/en/guide/chiens-de-traineau-albiez">Dog sledding</Link>, at La Toussuire
+        (45 min away), needs booking well in advance.
       </p>
 
       <h2>Summer: swimming, ponies and bikes</h2>

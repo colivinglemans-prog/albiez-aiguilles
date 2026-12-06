@@ -49,10 +49,7 @@ export default function Article() {
       <h3>Le tour des Contamines, au Chef-lieu</h3>
       <p>
         Une boucle très plate autour de la butte des Contamines, au départ de la rue Froide,
-        en face du bar tabac Constantin. C'est la plus courte et la plus facile des trois.
-        L'itinéraire est partagé : on y croise l'hiver les{" "}
-        <Link href="/fr/guide/chiens-de-traineau-albiez">attelages de chiens de traîneau</Link>
-        , à qui l'on laisse la trace. Le Chef-lieu est plus bas que le Mollard : en début ou
+        en face du bar tabac Constantin. C'est la plus courte et la plus facile des trois. Le Chef-lieu est plus bas que le Mollard : en début ou
         en fin de saison, la neige peut y manquer.
       </p>
       <div className="facts">
@@ -192,8 +189,7 @@ export default function Article() {
           du village.
         </li>
         <li>
-          <strong>Partagez la trace</strong> : chiens de traîneau aux Contamines, skieurs
-          nordiques au Chalmieu.
+          <strong>Partagez la trace</strong> : skieurs nordiques au Chalmieu.
         </li>
         <li>
           Pour comprendre le risque d'avalanche, l'ESF propose une{" "}

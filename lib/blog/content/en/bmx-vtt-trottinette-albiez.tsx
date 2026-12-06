@@ -69,7 +69,7 @@ export default function Article() {
         <Link href="/en/guide/foret-du-rival">Rival forest</Link>, between 1,300 m and the
         Col du Mollard. Watch out for shared routes: the{" "}
         <Link href="/en/guide/randonnees-balisees-albiez">Contamines loop</Link> also takes
-        walkers and, in winter, husky teams.
+        walkers.
       </p>
 
       <h2>And road cycling</h2>

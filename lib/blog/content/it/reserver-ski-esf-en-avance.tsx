@@ -48,7 +48,8 @@ export default function Article() {
       </p>
       <p>
         Stessa logica per le attività a fasce orarie come i{" "}
-        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link>: si incastrano
+        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link> a La
+        Toussuire: si incastrano
         attorno alle lezioni, quindi subito dopo.
       </p>
 

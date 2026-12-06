@@ -37,8 +37,8 @@ export default function Article() {
         that circles the Contamines hillock.
       </p>
       <p>
-        Note that <strong>this is a shared route</strong>: you will meet bikes and, in
-        winter, husky teams. Stay alert and let them pass.
+        Note that <strong>this is a shared route</strong>: you will meet bikes.
+        Stay alert and let them pass.
       </p>
       <div className="facts">
         <p>

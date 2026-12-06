@@ -43,9 +43,7 @@ export default function Article() {
       <p>
         Un anello molto pianeggiante attorno alla collinetta delle Contamines, con partenza
         da rue Froide, di fronte al bar tabacchi Constantin. È il più breve e il più facile
-        dei tre. L'itinerario è condiviso: d'inverno vi si incrociano le{" "}
-        <Link href="/it/guide/chiens-de-traineau-albiez">mute di cani da slitta</Link>, a cui
-        si lascia la traccia. Il Chef-lieu è più in basso del Mollard: a inizio o fine
+        dei tre. Il Chef-lieu è più in basso del Mollard: a inizio o fine
         stagione la neve può mancare.
       </p>
       <div className="facts">
@@ -184,8 +182,7 @@ export default function Article() {
           paese.
         </li>
         <li>
-          <strong>Condividete la traccia</strong>: cani da slitta alle Contamines, fondisti
-          al Chalmieu.
+          <strong>Condividete la traccia</strong>: fondisti al Chalmieu.
         </li>
         <li>
           Per capire il rischio valanghe, l'ESF propone un'

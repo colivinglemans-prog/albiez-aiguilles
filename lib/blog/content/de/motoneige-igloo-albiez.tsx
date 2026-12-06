@@ -251,8 +251,8 @@ export default function Article() {
       </ul>
       <p>
         Für die Jüngsten gibt es außerdem die{" "}
-        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> in Les
-        Contamines, tagsüber, und die{" "}
+        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> in La
+        Toussuire, 45 Min. entfernt, tagsüber, und die{" "}
         <Link href="/de/guide/albiez-c-show">Albiez C'Show</Link> am Dienstagabend in den
         Schulferien, kostenlos. Weitere Ideen in{" "}
         <Link href="/de/guide/albiez-en-famille">Albiez mit der Familie</Link>.

@@ -57,8 +57,8 @@ export default function Article() {
         Abschluss. Das ist meist die Erinnerung, die bleibt.
       </p>
       <p>
-        Die <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> hingegen buchen sich
-        lange im Voraus.
+        Die <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> in La Toussuire
+        (45 Min.) hingegen bucht man lange im Voraus.
       </p>
 
       <h2>Im Sommer: Baden, Ponys und Rad</h2>

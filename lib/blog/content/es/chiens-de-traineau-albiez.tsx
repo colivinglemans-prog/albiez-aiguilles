@@ -4,79 +4,84 @@ export default function Article() {
   return (
     <>
       <p className="lead">
-        Es la actividad que se reserva demasiado tarde. Los paseos en trineo tirado por perros
-        de Albiez salen de la base de ocio de Les Contamines, en el Chef-lieu, y los
-        turnos se llenan mucho antes de la llegada de los veraneantes.
+        En Albiez-Montrond no hay trineos con perros. La actividad más cercana está en La
+        Toussuire, a unos 45 minutos en coche según la oficina de turismo, con el musher
+        White Forest. Como los turnos vuelan, conviene reservar antes de subir a la
+        estación.
       </p>
 
-      <h2>En qué consiste</h2>
+      <h2>¿Por qué no en Albiez?</h2>
       <p>
-        Sentado en un trineo, uno se deja llevar por un gran tiro de perros. El musher explica
-        cómo se organiza el trabajo de los animales — quién tira, quién guía, cómo se reparte
-        el esfuerzo el equipo — y la complicidad entre el hombre y los perros es la verdadera
-        sorpresa de la salida.
+        White Forest salía antes de la base de ocio de Les Contamines, en el Chef-lieu, y
+        algunas fichas antiguas todavía lo dicen. Hoy la oficina de turismo de la Maurienne
+        lo deja claro: la actividad no se ofrece en Albiez, sino en La Toussuire. Si
+        encuentra un anuncio de paseo con salida desde el Chef-lieu, está desactualizado.
       </p>
+
+      <h2>El bautismo en La Toussuire</h2>
       <p>
-        Dos formatos: <strong>media hora</strong> o <strong>una hora</strong>.
+        Usted se sienta en el trineo y el musher conduce el tiro de perros. Una breve
+        presentación de los animales y, después, un paseo por la meseta de la route des
+        Gorges.
       </p>
 
       <div className="facts">
         <p>
-          <strong>Salida</strong>: base de ocio de Les Contamines, centro de
-          Albiez-Montrond
+          <strong>Salida</strong>: meseta de la route des Gorges, La Toussuire (1800 m). Si
+          no hay nieve suficiente, la actividad sube al sector del Ouillon, hacia los 2000 m
           <br />
-          <strong>Periodo</strong>: del 17/12 al 01/04, todos los días, según las condiciones
-          de nieve
+          <strong>Temporada 2026-2027</strong>: del 12 de diciembre de 2026 al 9 de abril de
+          2027, según las condiciones de nieve
           <br />
-          <strong>Tarifas</strong>: desde 45 € adulto, 40 € niño
+          <strong>Duración</strong>: 5 minutos de presentación y 25 minutos de paseo
           <br />
-          <strong>Reserva</strong>: imprescindible —{" "}
-          <a href="tel:+33682759926">06 82 75 99 26</a>
+          <strong>Tarifa</strong>: 160 € por trineo, hasta 2 personas. Suplemento de 40 € por
+          niño de 2 a 10 años, o por una tercera persona
+          <br />
+          <strong>Reserva</strong>: obligatoria, en línea en{" "}
+          <a href="https://www.whiteforest.fr/" target="_blank" rel="noopener noreferrer">
+            whiteforest.fr
+          </a>
+          <br />
+          <strong>Pago in situ</strong>: cheque o efectivo
         </p>
       </div>
+      <p>
+        Tarifas y fechas tomadas de la ficha de la oficina de turismo de La Toussuire,
+        actualizada en noviembre de 2026. Compruébelas en el momento de reservar.
+      </p>
 
       <h2>Reserve en cuanto tenga las fechas</h2>
       <p>
-        Es el punto más importante de este artículo. La reserva es imprescindible, y conviene
-        hacerla <strong>cuanto antes</strong>. En una semana de vacaciones escolares, los
-        turnos disponibles se agotan en pocos días.
-      </p>
-      <p>
-        El reflejo útil: reservar el trineo al mismo tiempo que las{" "}
+        En vacaciones escolares, los turnos se llenan mucho antes de que lleguen los
+        turistas. El reflejo útil: reservar el trineo al mismo tiempo que las{" "}
         <Link href="/es/guide/cours-de-ski-esf-albiez">clases de esquí</Link> y el{" "}
         <Link href="/es/guide/louer-ses-skis-a-albiez">material</Link>, es decir, varias
         semanas antes de salir.
       </p>
-
-      <h2>Según la nieve</h2>
       <p>
-        La actividad depende de la nieve en el suelo, y no solo de la de las pistas: el centro
-        del pueblo está más bajo que Le Mollard. A principio o a final de temporada, prevea un
-        plan B: las{" "}
-        <Link href="/es/guide/randonnees-balisees-albiez">raquetas de nieve</Link>, la pista de
-        trineos del Mollard o el{" "}
-        <Link href="/es/guide/albiez-c-show">Albiez C'Show</Link> del martes por la tarde.
+        Al paseo hay que sumarle el trayecto de ida y vuelta: cuente media jornada. Encaja
+        bien en un día sin esquí, o por la tarde si solo esquía por la mañana.
       </p>
 
-      <h2>En el mismo itinerario</h2>
+      <h2>Para los más deportistas: conducir su propio tiro</h2>
       <p>
-        La <strong>vuelta de las Contamines</strong>, un circuito de 2,2 km que sale de la rue
-        Froide, es un itinerario compartido: allí se cruzan precisamente tiros de perros de
-        trineo y también bicicletas. Esté atento y déjeles la huella.
+        White Forest ofrece también una iniciación a la conducción de trineo: esta vez es
+        usted quien guía a los perros, acompañado por el musher. Las condiciones y las
+        tarifas están en la web del musher.
       </p>
 
-      <h2>Las otras actividades sin esquís</h2>
+      <h2>Sin salir de Albiez</h2>
       <p>
-        Albiez ofrece también moto de nieve y tardes en iglú (Skimium / Mustang Sports),
-        raquetas de nieve y esquí nórdico. El detalle de las tiendas de alquiler está en
-        nuestro artículo{" "}
-        <Link href="/es/guide/louer-ses-skis-a-albiez">
-          alquilar los esquís en Albiez-Montrond
-        </Link>
-        .
+        Si la carretera le hace dudar, Albiez tiene con qué llenar un día sin esquís: la{" "}
+        <Link href="/es/guide/motoneige-igloo-albiez">moto de nieve y las tardes en iglú</Link>,
+        las <Link href="/es/guide/raquettes-albiez">raquetas de nieve</Link>, la pista de
+        trineos del Mollard o el <Link href="/es/guide/albiez-c-show">Albiez C'Show</Link> del
+        martes por la tarde.
       </p>
       <p>
-        En cuanto al alojamiento, <Link href="/es/esqui">el apartamento</Link> está en el Mollard, a 250 m del acceso a pistas.
+        En cuanto al alojamiento, <Link href="/es/esqui">el apartamento</Link> está en el
+        Mollard, a 250 m del acceso a pistas.
       </p>
     </>
   );

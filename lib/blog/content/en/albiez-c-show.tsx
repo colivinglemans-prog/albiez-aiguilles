@@ -84,8 +84,8 @@ export default function Article() {
       <h2>The rest of the week</h2>
       <p>
         To round things out: the Mollard sledging run right beside the residence,{" "}
-        <Link href="/en/guide/chiens-de-traineau-albiez">husky sledding</Link> at the
-        Contamines, and the igloo evenings run by Mustang Sports.
+        <Link href="/en/guide/chiens-de-traineau-albiez">dog sledding</Link> at La
+        Toussuire, 45 min away, and the igloo evenings run by Mustang Sports.
       </p>
     </>
   );

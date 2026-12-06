@@ -111,10 +111,9 @@ export default function Article() {
         <li>
           <strong>La Grande Odyssée</strong>, en janvier — la grande course de chiens de
           traîneau des Alpes. Ses étapes mauriennaises sont en Haute-Maurienne, à Aussois,
-          Bessans et Val Cenis : <strong>une heure et plus</strong>. Pour voir des chiens de
-          traîneau sans y passer la journée, il y en a{" "}
-          <Link href="/fr/guide/chiens-de-traineau-albiez">aux Contamines</Link>, sur la
-          commune.
+          Bessans et Val Cenis : <strong>une heure et plus</strong>. Pour une balade en
+          traîneau plus près, comptez 45 min jusqu'à{" "}
+          <Link href="/fr/guide/chiens-de-traineau-albiez">La Toussuire</Link>.
         </li>
       </ul>
 

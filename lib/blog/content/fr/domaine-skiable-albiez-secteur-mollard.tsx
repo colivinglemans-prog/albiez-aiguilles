@@ -99,9 +99,10 @@ export default function Article() {
       <p>
         La <Link href="/fr/guide/albiez-en-famille">piste de luge du Mollard</Link> est
         juste à côté de la résidence, très bien exposée au soleil (l'enneigement n'y est
-        pas garanti). Pour le reste, la station propose raquettes, ski de fond,{" "}
-        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link>,
-        motoneige et soirées igloo.
+        pas garanti). Pour le reste, la station propose raquettes, ski de fond, motoneige
+        et soirées igloo. Les{" "}
+        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link> sont à
+        La Toussuire, à 45 min.
       </p>
 
       <p>

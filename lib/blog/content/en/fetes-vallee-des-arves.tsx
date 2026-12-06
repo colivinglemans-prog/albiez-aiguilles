@@ -106,10 +106,9 @@ export default function Article() {
         <li>
           <strong>La Grande Odyssée</strong>, in January — the great Alpine sled dog race.
           Its Maurienne stages are in the Haute-Maurienne, at Aussois, Bessans and Val
-          Cenis: <strong>an hour and more</strong>. To see sled dogs without giving up the
-          day, there are some{" "}
-          <Link href="/en/guide/chiens-de-traineau-albiez">at Les Contamines</Link>, in the
-          commune.
+          Cenis: <strong>an hour and more</strong>. For a sled ride closer by, allow 45 min
+          to drive to{" "}
+          <Link href="/en/guide/chiens-de-traineau-albiez">La Toussuire</Link>.
         </li>
       </ul>
 

@@ -48,7 +48,8 @@ export default function Article() {
       </p>
       <p>
         The same logic applies to activities with time slots, such as{" "}
-        <Link href="/en/guide/chiens-de-traineau-albiez">dog sledding</Link>: you fit them
+        <Link href="/en/guide/chiens-de-traineau-albiez">dog sledding</Link> at La
+        Toussuire: you fit them
         around the lessons, so straight after.
       </p>
 

@@ -43,9 +43,7 @@ export default function Article() {
       <p>
         A very flat loop around the Contamines hillock, starting from rue Froide, opposite
         the Constantin bar-tobacconist. It is the shortest and easiest of the three. The
-        trail is shared: in winter you will meet{" "}
-        <Link href="/en/guide/chiens-de-traineau-albiez">dog-sled teams</Link> on it, so let
-        them have the track. The Chef-lieu is lower than Le Mollard: early or late in
+        Chef-lieu is lower than Le Mollard: early or late in
         the season, snow can be short there.
       </p>
       <div className="facts">
@@ -179,8 +177,7 @@ export default function Article() {
           conditions, and go with a professional if you want to leave the village trails.
         </li>
         <li>
-          <strong>Share the track</strong>: dog sleds on the Contamines loop, Nordic skiers
-          at Le Chalmieu.
+          <strong>Share the track</strong>: Nordic skiers at Le Chalmieu.
         </li>
         <li>
           To understand avalanche risk, the ESF offers an{" "}

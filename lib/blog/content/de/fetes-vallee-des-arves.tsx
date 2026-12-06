@@ -107,10 +107,9 @@ export default function Article() {
         <li>
           <strong>La Grande Odyssée</strong>, im Januar — das große alpine
           Schlittenhunderennen. Seine Maurienne-Etappen liegen in der Haute-Maurienne, in
-          Aussois, Bessans und Val Cenis: <strong>eine Stunde und mehr</strong>. Wer
-          Schlittenhunde sehen will, ohne den Tag dafür herzugeben, findet welche{" "}
-          <Link href="/de/guide/chiens-de-traineau-albiez">in Les Contamines</Link>, in der
-          Gemeinde.
+          Aussois, Bessans und Val Cenis: <strong>eine Stunde und mehr</strong>. Für
+          eine Hundeschlittenfahrt in der Nähe rechnen Sie 45 Min. bis nach{" "}
+          <Link href="/de/guide/chiens-de-traineau-albiez">La Toussuire</Link>.
         </li>
       </ul>
 

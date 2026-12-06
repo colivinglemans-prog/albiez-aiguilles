@@ -83,7 +83,8 @@ export default function Article() {
       <h2>Der Rest der Woche</h2>
       <p>
         Zur Ergänzung: die Rodelbahn am Mollard direkt neben der Residenz, die{" "}
-        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> in Les Contamines
+        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> in La Toussuire,
+        45 Min. entfernt,
         und die Igluabende von Mustang Sports.
       </p>
     </>

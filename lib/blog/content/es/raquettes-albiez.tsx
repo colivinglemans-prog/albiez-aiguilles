@@ -43,9 +43,7 @@ export default function Article() {
       <p>
         Un circuito muy llano alrededor del cerro de las Contamines, con salida en la rue
         Froide, frente al bar estanco Constantin. Es el más corto y el más fácil de los
-        tres. El itinerario es compartido: en invierno se cruzan{" "}
-        <Link href="/es/guide/chiens-de-traineau-albiez">trineos tirados por perros</Link>, a
-        los que hay que dejar la huella. El Chef-lieu está más bajo que el Mollard: a
+        tres. El Chef-lieu está más bajo que el Mollard: a
         principio o a final de temporada puede faltar nieve.
       </p>
       <div className="facts">
@@ -186,8 +184,7 @@ export default function Article() {
           pueblo.
         </li>
         <li>
-          <strong>Comparta la huella</strong>: trineos de perros en las Contamines,
-          esquiadores de fondo en el Chalmieu.
+          <strong>Comparta la huella</strong>: esquiadores de fondo en el Chalmieu.
         </li>
         <li>
           Para entender el riesgo de aludes, la ESF propone una{" "}

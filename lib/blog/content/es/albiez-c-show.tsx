@@ -84,8 +84,8 @@ export default function Article() {
       <h2>El resto de la semana</h2>
       <p>
         Para completar: la pista de trineos del Mollard justo al lado de la residencia, los{" "}
-        <Link href="/es/guide/chiens-de-traineau-albiez">trineos con perros</Link> en Les
-        Contamines, y las tardes en iglú que propone Mustang Sports.
+        <Link href="/es/guide/chiens-de-traineau-albiez">trineos con perros</Link> en La
+        Toussuire, a 45 min, y las tardes en iglú que propone Mustang Sports.
       </p>
     </>
   );

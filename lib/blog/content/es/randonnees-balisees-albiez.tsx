@@ -34,8 +34,8 @@ export default function Article() {
         derecha, y siga el sendero que rodea el cerro de las Contamines.
       </p>
       <p>
-        Atención, <strong>el itinerario es compartido</strong>: se cruzan bicicletas y, en invierno, tiros de perros de
-        trineo. Esté atento y déjeles pasar.
+        Atención, <strong>el itinerario es compartido</strong>: se cruzan bicicletas.
+        Esté atento y déjeles pasar.
       </p>
       <div className="facts">
         <p>

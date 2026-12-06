@@ -84,8 +84,8 @@ export default function Article() {
       <h2>Le reste de la semaine</h2>
       <p>
         Pour compléter : la piste de luge du Mollard juste à côté de la résidence, les{" "}
-        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link> aux
-        Contamines, et les soirées igloo proposées par Mustang Sports.
+        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link> à La
+        Toussuire, à 45 min, et les soirées igloo proposées par Mustang Sports.
       </p>
     </>
   );

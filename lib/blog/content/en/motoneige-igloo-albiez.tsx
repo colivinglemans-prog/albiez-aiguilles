@@ -243,8 +243,8 @@ export default function Article() {
       </ul>
       <p>
         The youngest can also enjoy{" "}
-        <Link href="/en/guide/chiens-de-traineau-albiez">husky sledding</Link> at the
-        Contamines, during the day, and the{" "}
+        <Link href="/en/guide/chiens-de-traineau-albiez">dog sledding</Link> at La
+        Toussuire, 45 min away, during the day, and the{" "}
         <Link href="/en/guide/albiez-c-show">Albiez C'Show</Link> on Tuesday evenings during
         the school holidays, free. More ideas in{" "}
         <Link href="/en/guide/albiez-en-famille">Albiez with children</Link>.
@@ -265,7 +265,7 @@ export default function Article() {
       </p>
 
       <p>
-        See also: <Link href="/en/guide/chiens-de-traineau-albiez">husky sledding</Link>,{" "}
+        See also: <Link href="/en/guide/chiens-de-traineau-albiez">dog sledding</Link>,{" "}
         <Link href="/en/guide/sunset-ride-albiez-vtt-pistes">
           the Sunset Ride on e-mountain bikes down the pistes
         </Link>

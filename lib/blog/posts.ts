@@ -2612,73 +2612,73 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     season: "hiver",
     locales: {
       fr: {
-        title: "Balade en chiens de traîneau à Albiez-Montrond",
+        title: "Chiens de traîneau près d'Albiez : La Toussuire, à 45 min",
         description:
-          "Balades d'une demi-heure ou d'une heure au départ de la base de loisirs des Contamines, du 17/12 au 01/04. Tarifs, réservation et conseils pour ne pas rater le créneau.",
+          "Pas de chiens de traîneau à Albiez : White Forest part de La Toussuire, à 45 min. Balade de 30 min, 160 € le traîneau, du 12/12 au 09/04.",
         excerpt:
-          "45 € adulte, 40 € enfant, départ au Chef-lieu — et une réservation qui se prend bien avant d'arriver dans la station.",
+          "L'activité n'existe plus au Chef-lieu : on la fait à La Toussuire, avec White Forest. 160 € le traîneau pour deux, à réserver en ligne avant de monter.",
         keywords: [
           "chiens de traîneau Albiez",
+          "chiens de traîneau La Toussuire",
+          "White Forest musher",
           "traîneau à chiens Maurienne",
           "activité hiver Albiez-Montrond",
-          "musher Savoie",
-          "base de loisirs des Contamines",
         ],
       },
       en: {
-        title: "Husky sledding in Albiez-Montrond",
+        title: "Dog sledding near Albiez: La Toussuire, 45 min away",
         description:
-          "Half-hour and one-hour rides from the Contamines leisure area, from 17 December to 1 April. Prices, booking and how not to miss your slot.",
+          "No dog sledding in Albiez: White Forest sets off from La Toussuire, 45 min away. A 30-minute ride, €160 per sled, from 12 December to 9 April.",
         excerpt:
-          "€45 for adults, €40 for children, leaving from the village — and a booking you should make well before you arrive.",
+          "The activity no longer runs from the Chef-lieu: you do it at La Toussuire, with White Forest. €160 per sled for two, to book online before you head up.",
         keywords: [
-          "husky sledding Albiez",
+          "dog sledding Albiez",
+          "dog sledding La Toussuire",
+          "White Forest musher",
           "dog sledding Maurienne",
           "winter activity Albiez-Montrond",
-          "musher Savoie",
-          "Contamines leisure area",
         ],
       },
       de: {
-        title: "Hundeschlittenfahrt in Albiez-Montrond",
+        title: "Hundeschlitten bei Albiez: La Toussuire, 45 Min. entfernt",
         description:
-          "Halbstündige und einstündige Fahrten ab dem Freizeitgelände Les Contamines, vom 17. Dezember bis 1. April. Preise, Buchung und wie Sie Ihren Termin nicht verpassen.",
+          "Keine Hundeschlitten in Albiez: White Forest startet in La Toussuire, 45 Min. entfernt. Fahrt von 30 Min., 160 € pro Schlitten, 12.12. bis 09.04.",
         excerpt:
-          "45 € für Erwachsene, 40 € für Kinder, Start im Dorfkern – und eine Buchung, die Sie deutlich vor der Anreise vornehmen sollten.",
+          "Im Chef-lieu gibt es das Angebot nicht mehr: Man fährt nach La Toussuire, zu White Forest. 160 € pro Schlitten für zwei, online buchen, bevor Sie anreisen.",
         keywords: [
           "Hundeschlitten Albiez",
+          "Hundeschlitten La Toussuire",
+          "White Forest Musher",
           "Schlittenhunde Maurienne",
           "Winteraktivität Albiez-Montrond",
-          "Musher Savoyen",
-          "Freizeitgelände Les Contamines",
         ],
       },
       es: {
-        title: "Paseo en trineo tirado por perros en Albiez-Montrond",
+        title: "Trineos con perros cerca de Albiez: La Toussuire, a 45 min",
         description:
-          "Paseos de media hora o de una hora desde la base de ocio de Les Contamines, del 17 de diciembre al 1 de abril. Tarifas, reserva y consejos para no perder el turno.",
+          "No hay trineos con perros en Albiez: White Forest sale de La Toussuire, a 45 min. Paseo de 30 min, 160 € por trineo, del 12/12 al 09/04.",
         excerpt:
-          "45 € adulto, 40 € niño, salida en el centro del pueblo, y una reserva que conviene hacer mucho antes de llegar a la estación.",
+          "La actividad ya no se ofrece en el Chef-lieu: se hace en La Toussuire, con White Forest. 160 € el trineo para dos, reserva en línea antes de subir.",
         keywords: [
           "trineo con perros Albiez",
+          "trineo con perros La Toussuire",
+          "White Forest musher",
           "mushing Maurienne",
           "actividad invierno Albiez-Montrond",
-          "musher Saboya",
-          "base de ocio Les Contamines",
         ],
       },
       it: {
-        title: "Giro in slitta con i cani ad Albiez-Montrond",
+        title: "Cani da slitta vicino ad Albiez: La Toussuire, a 45 minuti",
         description:
-          "Giri di mezz'ora o di un'ora con partenza dalla base ricreativa delle Contamines, dal 17 dicembre al 1° aprile. Tariffe, prenotazione e consigli per non perdere lo slot.",
+          "Niente cani da slitta ad Albiez: White Forest parte da La Toussuire, a 45 minuti. Giro di 30 minuti, 160 € a slitta, dal 12/12 al 09/04.",
         excerpt:
-          "45 € adulti, 40 € bambini, partenza dal centro del paese, e una prenotazione da fare molto prima di arrivare in località.",
+          "L'attività non c'è più al Chef-lieu: si fa a La Toussuire, con White Forest. 160 € a slitta per due, da prenotare online prima di salire.",
         keywords: [
           "cani da slitta Albiez",
+          "cani da slitta La Toussuire",
+          "White Forest musher",
           "sleddog Maurienne",
           "attività inverno Albiez-Montrond",
-          "musher Savoia",
-          "base ricreativa Les Contamines",
         ],
       },
     },

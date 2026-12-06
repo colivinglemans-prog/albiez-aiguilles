@@ -213,8 +213,8 @@ export default function Article() {
       <p>
         With children, see also our guide{" "}
         <Link href="/en/guide/albiez-en-famille">Albiez with children</Link>. For paid
-        activities, <Link href="/en/guide/chiens-de-traineau-albiez">husky sledding</Link>{" "}
-        and <Link href="/en/guide/motoneige-igloo-albiez">snowmobiling</Link> should be
+        activities, <Link href="/en/guide/chiens-de-traineau-albiez">dog sledding</Link> at La
+        Toussuire and <Link href="/en/guide/motoneige-igloo-albiez">snowmobiling</Link> should be
         booked well in advance. And for the skiing itself, everything starts from{" "}
         <Link href="/en/ski">the winter page</Link>.
       </p>

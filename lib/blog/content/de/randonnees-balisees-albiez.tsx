@@ -34,7 +34,7 @@ export default function Article() {
         Kreuzung, dann rechts, und folgen Sie dem Pfad, der um den Hügel der Contamines führt.
       </p>
       <p>
-        Achtung, <strong>die Strecke wird geteilt</strong>: man begegnet Radfahrern und im Winter Hundegespannen.
+        Achtung, <strong>die Strecke wird geteilt</strong>: man begegnet Radfahrern.
         Bleiben Sie aufmerksam und lassen Sie sie passieren.
       </p>
       <div className="facts">

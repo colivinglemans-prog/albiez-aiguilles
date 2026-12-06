@@ -216,7 +216,7 @@ export default function Article() {
         Con dei bambini, vedete anche la nostra guida{" "}
         <Link href="/it/guide/albiez-en-famille">Albiez in famiglia</Link>. Per le attività a
         pagamento, i{" "}
-        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link> e la{" "}
+        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link> di La Toussuire e la{" "}
         <Link href="/it/guide/motoneige-igloo-albiez">motoslitta</Link> vanno prenotati con
         largo anticipo. E per lo sci vero e proprio, tutto parte dalla{" "}
         <Link href="/it/sci">pagina inverno dell'alloggio</Link>.

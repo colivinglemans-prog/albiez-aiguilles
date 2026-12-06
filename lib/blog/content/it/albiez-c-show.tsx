@@ -83,7 +83,8 @@ export default function Article() {
       <h2>Il resto della settimana</h2>
       <p>
         Per completare: la pista da slittino del Mollard proprio accanto alla residenza, i{" "}
-        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link> alle Contamines, e le
+        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link> a La
+        Toussuire, a 45 minuti, e le
         serate igloo proposte da Mustang Sports.
       </p>
     </>

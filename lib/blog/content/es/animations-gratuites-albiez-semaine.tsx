@@ -220,8 +220,8 @@ export default function Article() {
       <p>
         Con niños, vea también nuestra guía{" "}
         <Link href="/es/guide/albiez-en-famille">Albiez en familia</Link>. Para las actividades
-        de pago, los <Link href="/es/guide/chiens-de-traineau-albiez">trineos con perros</Link>{" "}
-        y la <Link href="/es/guide/motoneige-igloo-albiez">moto de nieve</Link> conviene
+        de pago, los <Link href="/es/guide/chiens-de-traineau-albiez">trineos con perros</Link> de
+        La Toussuire y la <Link href="/es/guide/motoneige-igloo-albiez">moto de nieve</Link> conviene
         reservarlos con antelación. Y para el esquí en sí, todo parte de la{" "}
         <Link href="/es/esqui">página de invierno del alojamiento</Link>.
       </p>

@@ -217,7 +217,7 @@ export default function Article() {
         Avec des enfants, voir aussi notre guide{" "}
         <Link href="/fr/guide/albiez-en-famille">Albiez en famille</Link>. Pour les activités
         payantes, les{" "}
-        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link> et la{" "}
+        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link> de La Toussuire et la{" "}
         <Link href="/fr/guide/motoneige-igloo-albiez">motoneige</Link> se réservent bien à
         l'avance. Et pour le ski lui-même, tout part de la{" "}
         <Link href="/fr/ski">page hiver du logement</Link>.

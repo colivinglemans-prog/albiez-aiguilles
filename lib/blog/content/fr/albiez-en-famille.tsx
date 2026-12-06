@@ -63,7 +63,7 @@ export default function Article() {
       </p>
       <p>
         Les <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link>,
-        eux, se réservent longtemps à l'avance.
+        à La Toussuire (45 min), se réservent longtemps à l'avance.
       </p>
 
       <h2>L'été : baignade, poneys et vélo</h2>

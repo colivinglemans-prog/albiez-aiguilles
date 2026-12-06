@@ -49,7 +49,8 @@ export default function Article() {
       </p>
       <p>
         Même logique pour les activités à créneaux comme les{" "}
-        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link> : on les
+        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link> à La
+        Toussuire : on les
         cale autour des cours, donc juste après.
       </p>
 

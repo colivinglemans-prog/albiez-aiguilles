@@ -111,10 +111,9 @@ export default function Article() {
         <li>
           <strong>La Grande Odyssée</strong>, en enero — la gran carrera alpina de trineos
           tirados por perros. Sus etapas de la Maurienne están en la Alta Maurienne, en
-          Aussois, Bessans y Val Cenis: <strong>una hora o más</strong>. Para ver perros de
-          trineo sin dedicarle el día, los hay{" "}
-          <Link href="/es/guide/chiens-de-traineau-albiez">en Les Contamines</Link>, en el
-          municipio.
+          Aussois, Bessans y Val Cenis: <strong>una hora o más</strong>. Para un paseo en
+          trineo más cerca, cuente 45 min hasta{" "}
+          <Link href="/es/guide/chiens-de-traineau-albiez">La Toussuire</Link>.
         </li>
       </ul>
 

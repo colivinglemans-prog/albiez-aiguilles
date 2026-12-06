@@ -57,8 +57,8 @@ export default function Article() {
         È spesso il ricordo che resta.
       </p>
       <p>
-        I <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link>, invece, si prenotano
-        molto in anticipo.
+        I <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link>,
+        a La Toussuire (45 minuti), si prenotano invece molto in anticipo.
       </p>
 
       <h2>L'estate: bagno, pony e bici</h2>

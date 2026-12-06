@@ -96,8 +96,9 @@ export default function Article() {
         The <Link href="/en/guide/albiez-en-famille">Mollard sledging run</Link> is right
         next to the residence and catches plenty of sun (snow cover is not guaranteed —
         it is a natural run). Beyond that, the resort offers snowshoeing, cross-country
-        skiing, <Link href="/en/guide/chiens-de-traineau-albiez">husky sledding</Link>,
-        snowmobiling and igloo evenings.
+        skiing, snowmobiling and igloo evenings.{" "}
+        <Link href="/en/guide/chiens-de-traineau-albiez">Dog sledding</Link> is at La
+        Toussuire, 45 min away.
       </p>
 
       <p>

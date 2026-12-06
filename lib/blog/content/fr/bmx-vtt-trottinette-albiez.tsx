@@ -70,7 +70,7 @@ export default function Article() {
         <Link href="/fr/guide/foret-du-rival">forêt du Rival</Link>, entre 1 300 m et le col
         du Mollard. Attention aux itinéraires partagés : le{" "}
         <Link href="/fr/guide/randonnees-balisees-albiez">tour des Contamines</Link> accueille
-        aussi des piétons et, l'hiver, des attelages de chiens de traîneaux.
+        aussi des piétons.
       </p>
 
       <h2>Et le vélo de route</h2>

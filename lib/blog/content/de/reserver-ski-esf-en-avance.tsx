@@ -48,7 +48,8 @@ export default function Article() {
       </p>
       <p>
         Dieselbe Logik gilt für Aktivitäten mit festen Zeiten wie die{" "}
-        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link>: Man plant sie
+        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> in La
+        Toussuire: Man plant sie
         um die Kurse herum, also direkt danach.
       </p>
 

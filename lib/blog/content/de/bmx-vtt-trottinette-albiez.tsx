@@ -69,7 +69,7 @@ export default function Article() {
         <Link href="/de/guide/foret-du-rival">Wald von Le Rival</Link>, zwischen 1.300 m und dem
         Col du Mollard. Achtung bei gemeinsam genutzten Wegen: der{" "}
         <Link href="/de/guide/randonnees-balisees-albiez">Rundweg der Contamines</Link> nimmt
-        auch Fußgänger auf und im Winter Hundegespanne.
+        auch Fußgänger auf.
       </p>
 
       <h2>Und das Rennrad</h2>

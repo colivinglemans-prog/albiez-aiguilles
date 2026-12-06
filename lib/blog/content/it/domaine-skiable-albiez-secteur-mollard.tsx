@@ -93,8 +93,9 @@ export default function Article() {
       <p>
         La <Link href="/it/guide/albiez-en-famille">pista da slittino del Mollard</Link> è proprio accanto alla
         residenza, molto ben esposta al sole (l'innevamento non è garantito). Per il resto, la località propone
-        ciaspole, sci di fondo,{" "}
-        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link>, motoslitta e serate igloo.
+        ciaspole, sci di fondo, motoslitta e serate igloo. I{" "}
+        <Link href="/it/guide/chiens-de-traineau-albiez">cani da slitta</Link> sono a La
+        Toussuire, a 45 minuti.
       </p>
 
       <p>

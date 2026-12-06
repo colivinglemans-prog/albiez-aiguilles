@@ -256,8 +256,8 @@ export default function Article() {
       </ul>
       <p>
         Les plus jeunes ont aussi les{" "}
-        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link> des
-        Contamines, en journée, et l'<Link href="/fr/guide/albiez-c-show">Albiez C'Show</Link>{" "}
+        <Link href="/fr/guide/chiens-de-traineau-albiez">chiens de traîneau</Link> de
+        La Toussuire, à 45 min, en journée, et l'<Link href="/fr/guide/albiez-c-show">Albiez C'Show</Link>{" "}
         du mardi soir pendant les vacances scolaires, gratuit. D'autres idées dans{" "}
         <Link href="/fr/guide/albiez-en-famille">Albiez en famille</Link>.
       </p>

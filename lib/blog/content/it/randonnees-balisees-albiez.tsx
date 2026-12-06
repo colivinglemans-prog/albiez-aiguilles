@@ -33,8 +33,8 @@ export default function Article() {
         all'incrocio, poi a destra, e seguite il sentiero che gira attorno alla collinetta delle Contamines.
       </p>
       <p>
-        Attenzione, <strong>l'itinerario è condiviso</strong>: vi si incrociano biciclette e, d'inverno, tiri di cani da
-        slitta. Restate attenti e lasciate passare.
+        Attenzione, <strong>l'itinerario è condiviso</strong>: vi si incrociano biciclette.
+        Restate attenti e lasciate passare.
       </p>
       <div className="facts">
         <p>

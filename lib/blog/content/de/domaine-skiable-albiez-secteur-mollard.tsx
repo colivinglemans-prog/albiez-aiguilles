@@ -94,8 +94,9 @@ export default function Article() {
       <p>
         Die <Link href="/de/guide/albiez-en-famille">Rodelbahn am Mollard</Link> liegt direkt neben der Residenz,
         sehr sonnig ausgerichtet (die Schneelage ist nicht garantiert). Ansonsten bietet der Ort Schneeschuhe,
-        Langlauf,{" "}
-        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link>, Motorschlitten und Igluabende.
+        Langlauf, Motorschlitten und Igluabende. Die{" "}
+        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> gibt es in
+        La Toussuire, 45 Min. entfernt.
       </p>
 
       <p>

@@ -221,7 +221,7 @@ export default function Article() {
         Mit Kindern siehe auch unseren Ratgeber{" "}
         <Link href="/de/guide/albiez-en-famille">Albiez mit der Familie</Link>. Bei den
         kostenpflichtigen Aktivitäten bucht man die{" "}
-        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> und den{" "}
+        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlitten</Link> in La Toussuire und den{" "}
         <Link href="/de/guide/motoneige-igloo-albiez">Motorschlitten</Link> am besten weit im
         Voraus. Und für das Skifahren selbst geht alles von der{" "}
         <Link href="/de/ski">Winterseite der Wohnung</Link> aus.

@@ -69,7 +69,7 @@ export default function Article() {
         <Link href="/it/guide/foret-du-rival">foresta di Le Rival</Link>, tra i 1300 m e il col du
         Mollard. Attenzione agli itinerari condivisi: il{" "}
         <Link href="/it/guide/randonnees-balisees-albiez">giro delle Contamines</Link> accoglie
-        anche pedoni e, d'inverno, tiri di cani da slitta.
+        anche pedoni.
       </p>
 
       <h2>E la bici da strada</h2>

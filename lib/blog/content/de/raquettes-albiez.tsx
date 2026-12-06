@@ -42,10 +42,7 @@ export default function Article() {
       <h3>Die Runde um die Contamines, im Chef-lieu</h3>
       <p>
         Eine sehr flache Runde um den Hügel der Contamines, mit Start in der Rue Froide,
-        gegenüber der Bar-Tabac Constantin. Die kürzeste und leichteste der drei. Der Weg
-        wird geteilt: Im Winter begegnet man dort{" "}
-        <Link href="/de/guide/chiens-de-traineau-albiez">Hundeschlittengespannen</Link>, denen
-        man die Spur überlässt. Der Chef-lieu liegt tiefer als der Mollard: Zu Beginn oder
+        gegenüber der Bar-Tabac Constantin. Die kürzeste und leichteste der drei. Der Chef-lieu liegt tiefer als der Mollard: Zu Beginn oder
         am Ende der Saison kann dort der Schnee fehlen.
       </p>
       <div className="facts">
@@ -184,8 +181,7 @@ export default function Article() {
           Routen, und gehen Sie mit einem Profi, wenn Sie die Dorfwege verlassen wollen.
         </li>
         <li>
-          <strong>Teilen Sie die Spur</strong>: Hundeschlitten an den Contamines,
-          Langläufer am Chalmieu.
+          <strong>Teilen Sie die Spur</strong>: Langläufer am Chalmieu.
         </li>
         <li>
           Um die Lawinengefahr besser zu verstehen, bietet die ESF eine{" "}

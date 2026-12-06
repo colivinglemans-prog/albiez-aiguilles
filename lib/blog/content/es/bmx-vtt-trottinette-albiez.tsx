@@ -69,7 +69,7 @@ export default function Article() {
         <Link href="/es/guide/foret-du-rival">bosque de Le Rival</Link>, entre los 1300 m y el
         col du Mollard. Atención a los itinerarios compartidos: la{" "}
         <Link href="/es/guide/randonnees-balisees-albiez">vuelta de las Contamines</Link> acoge
-        también a peatones y, en invierno, tiros de perros de trineo.
+        también a peatones.
       </p>
 
       <h2>Y la bicicleta de carretera</h2>

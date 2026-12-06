@@ -37,8 +37,8 @@ export default function Article() {
         le sentier qui fait le tour de la butte des Contamines.
       </p>
       <p>
-        Attention, <strong>l'itinéraire est partagé</strong> : on y croise des vélos et,
-        l'hiver, des attelages de chiens de traîneaux. Restez attentif et laissez passer.
+        Attention, <strong>l'itinéraire est partagé</strong> : on y croise des vélos.
+        Restez attentif et laissez passer.
       </p>
       <div className="facts">
         <p>
