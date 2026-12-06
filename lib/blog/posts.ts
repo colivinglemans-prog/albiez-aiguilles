@@ -1498,70 +1498,70 @@ export const BLOG_POSTS: BlogPostMeta[] = [
       fr: {
         title: "Forfait saison Albiez 2026-2027 : rentable à partir de quand ?",
         description:
-          "249 € au lieu de 497 € jusqu'au 2 décembre 2026. Comparé aux forfaits journée, 6 jours, week-end et au Pack Famille : le forfait saison d'Albiez est rentable dès deux semaines de ski.",
+          "Forfait saison d'Albiez à 497 € : comparé aux forfaits journée, 6 jours, week-end et au Pack Famille, il est rentable à partir de trois semaines de ski.",
         excerpt:
-          "Moitié prix jusqu'au 2 décembre. Une semaine ne suffit pas à l'amortir, deux oui — le calcul, famille comprise.",
+          "À 497 €, une ou deux semaines ne suffisent pas à l'amortir, trois oui — le calcul, famille comprise.",
         keywords: [
           "forfait saison Albiez",
           "forfait ski Albiez 2026-2027",
           "prix forfait Albiez-Montrond",
-          "forfait saison -50 %",
+          "forfait saison rentable",
           "Pack Famille Albiez",
         ],
       },
       en: {
         title: "Albiez season pass 2026-2027: how many days until it pays off",
         description:
-          "€249 instead of €497 until 2 December 2026. Compared with day, 6-day, weekend passes and the Family Pack: the Albiez season pass pays off from two weeks of skiing.",
+          "Albiez season pass at €497: compared with day, 6-day, weekend passes and the Family Pack, it pays off from three weeks of skiing.",
         excerpt:
-          "Half price until 2 December. One week is not enough to pay it off, two are — the maths, families included.",
+          "At €497, one or two weeks are not enough to pay it off, three are — the maths, families included.",
         keywords: [
           "Albiez season pass",
           "Albiez lift pass 2026-2027",
           "Albiez-Montrond ski pass price",
-          "half price season pass",
+          "season pass worth it",
           "Albiez Family Pack",
         ],
       },
       de: {
         title: "Saisonpass Albiez 2026-2027: ab wie vielen Tagen er sich lohnt",
         description:
-          "249 € statt 497 € bis zum 2. Dezember 2026. Verglichen mit Tages-, 6-Tage-, Wochenendpass und Familienpaket: Der Saisonpass von Albiez lohnt sich ab zwei Skiwochen.",
+          "Saisonpass Albiez für 497 €: verglichen mit Tages-, 6-Tage-, Wochenendpass und Familienpaket lohnt er sich ab drei Skiwochen.",
         excerpt:
-          "Halber Preis bis 2. Dezember. Eine Woche reicht nicht, um ihn reinzuholen, zwei schon — die Rechnung, Familien inklusive.",
+          "Für 497 € reichen ein oder zwei Wochen nicht, um ihn reinzuholen, drei schon — die Rechnung, Familien inklusive.",
         keywords: [
           "Saisonpass Albiez",
           "Skipass Albiez 2026-2027",
           "Skipass Preise Albiez-Montrond",
-          "Saisonpass halber Preis",
+          "Saisonpass lohnt sich",
           "Familienpaket Albiez",
         ],
       },
       es: {
         title: "Forfait de temporada en Albiez 2026-2027: cuándo sale a cuenta",
         description:
-          "249 € en lugar de 497 € hasta el 2 de diciembre de 2026. Comparado con los forfaits de día, 6 días, fin de semana y el Pack Familia: el de temporada de Albiez compensa desde dos semanas de esquí.",
+          "Forfait de temporada de Albiez a 497 €: comparado con los forfaits de día, 6 días, fin de semana y el Pack Familia, compensa desde tres semanas de esquí.",
         excerpt:
-          "A mitad de precio hasta el 2 de diciembre. Una semana no basta para amortizarlo, dos sí — el cálculo, familias incluidas.",
+          "A 497 €, una o dos semanas no bastan para amortizarlo, tres sí — el cálculo, familias incluidas.",
         keywords: [
           "forfait temporada Albiez",
           "forfait esquí Albiez 2026-2027",
           "precio forfait Albiez-Montrond",
-          "forfait temporada mitad de precio",
+          "forfait temporada sale a cuenta",
           "Pack Familia Albiez",
         ],
       },
       it: {
         title: "Skipass stagionale Albiez 2026-2027: da quanti giorni conviene",
         description:
-          "249 € invece di 497 € fino al 2 dicembre 2026. Confrontato con giornaliero, 6 giorni, weekend e Pack Famiglia: lo stagionale di Albiez conviene da due settimane di sci.",
+          "Stagionale di Albiez a 497 €: confrontato con giornaliero, 6 giorni, weekend e Pack Famiglia, conviene da tre settimane di sci.",
         excerpt:
-          "Metà prezzo fino al 2 dicembre. Una settimana non basta ad ammortizzarlo, due sì — il calcolo, famiglie comprese.",
+          "A 497 €, una o due settimane non bastano ad ammortizzarlo, tre sì — il calcolo, famiglie comprese.",
         keywords: [
           "skipass stagionale Albiez",
           "skipass Albiez 2026-2027",
           "prezzi skipass Albiez-Montrond",
-          "stagionale metà prezzo",
+          "stagionale conviene",
           "Pack Famiglia Albiez",
         ],
       },

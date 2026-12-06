@@ -81,14 +81,13 @@ export default function Article() {
       <h2>3. Der Skipass, zuletzt, aber nicht zu spät</h2>
       <p>
         Der Skipass ist nie ausverkauft. Man kann ihn also bis zum Schluss aufheben, mit zwei
-        Ausnahmen, die an Daten hängen:
+        Punkten, die man kennen sollte:
       </p>
       <ul>
         <li>
-          <strong>Der Saisonpass</strong> kostet online bis zum{" "}
-          <strong>2. Dezember 2026 um 23:59 Uhr</strong> die Hälfte. Er lohnt sich erst ab
-          zwei Skiwochen im Winter: Wenn das auf Sie zutrifft, kaufen Sie ihn zuerst, noch vor
-          den Kursen. Die Rechnung steht in unserem Artikel{" "}
+          <strong>Der Saisonpass</strong> lohnt sich erst ab drei Skiwochen im Winter. Für eine
+          oder zwei Wochen ist der 6-Tage-Pass oder das Familienpaket günstiger.
+          Die Rechnung steht in unserem Artikel{" "}
           <Link href="/de/guide/forfait-saison-albiez">
             ab wann sich der Saisonpass lohnt
           </Link>
@@ -146,9 +145,6 @@ export default function Article() {
           </a>
           <br />
           — Hundeschlitten oder eine andere Aktivität mit festen Zeiten, falls gewünscht
-          <br />
-          — Saisonpass, nur wenn Sie im Winter zwei Wochen oder mehr Ski fahren, und vor dem
-          2. Dezember 2026
           <br />
           — Baby-Set gegebenenfalls beim Gastgeber anmelden
         </p>

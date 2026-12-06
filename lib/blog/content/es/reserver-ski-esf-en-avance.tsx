@@ -82,15 +82,15 @@ export default function Article() {
 
       <h2>3. El forfait, al final, pero no demasiado tarde</h2>
       <p>
-        El forfait nunca se agota. Se puede dejar para el final, con dos excepciones que
-        dependen de fechas:
+        El forfait nunca se agota. Se puede dejar para el final, con dos cosas que
+        conviene saber:
       </p>
       <ul>
         <li>
-          <strong>El forfait de temporada</strong> está a mitad de precio en línea hasta el{" "}
-          <strong>2 de diciembre de 2026 a las 23:59</strong>. Solo sale a cuenta a partir de
-          dos semanas de esquí en el invierno: si es su caso, es el que hay que comprar
-          primero, incluso antes que las clases. El cálculo está en nuestro artículo{" "}
+          <strong>El forfait de temporada</strong> solo sale a cuenta a partir de tres semanas
+          de esquí en el invierno. Para una o dos semanas, el forfait de 6 días o el Pack
+          Familia sale más barato.{" "}
+          El cálculo está en nuestro artículo{" "}
           <Link href="/es/guide/forfait-saison-albiez">
             cuándo sale a cuenta el forfait de temporada
           </Link>
@@ -148,9 +148,6 @@ export default function Article() {
           </a>
           <br />
           — Perros de trineo u otra actividad con franja horaria, si le interesa
-          <br />
-          — Forfait de temporada, solo si esquía dos semanas o más en el invierno y antes del
-          2 de diciembre de 2026
           <br />
           — Kit de bebé: avisar al anfitrión, si procede
         </p>

@@ -3,8 +3,8 @@ import { PROPERTY } from "@/lib/property";
 
 /*
  * Article de préparation : il orchestre cours-de-ski-esf-albiez, louer-ses-skis-a-albiez
- * et forfait-saison-albiez sans les répéter. Dates du forfait relevées le 8 novembre 2026
- * (voir forfait-saison-albiez) : à retoucher après le 2 décembre 2026.
+ * et forfait-saison-albiez sans les répéter. Tarifs relevés le 8 novembre 2026, revus le
+ * 6 décembre 2026 après la fin de la prévente du forfait saison (voir forfait-saison-albiez).
  */
 export default function Article() {
   return (
@@ -82,14 +82,13 @@ export default function Article() {
       <h2>3. Le forfait, en dernier, mais pas trop tard</h2>
       <p>
         Le forfait n'est jamais complet. On peut donc le garder pour la fin, avec deux
-        exceptions qui tiennent à des dates :
+        points à connaître :
       </p>
       <ul>
         <li>
-          <strong>Le forfait saison</strong> est à moitié prix en ligne jusqu'au{" "}
-          <strong>2 décembre 2026 à 23h59</strong>. Il ne vaut le coup qu'à partir de deux
-          semaines de ski dans l'hiver : si c'est votre cas, c'est lui qu'il faut acheter
-          en premier, avant même les cours. Le calcul est dans notre article{" "}
+          <strong>Le forfait saison</strong> ne vaut le coup qu'à partir de trois semaines
+          de ski dans l'hiver. Pour une ou deux semaines, le forfait 6 jours ou le Pack
+          Famille revient moins cher. Le calcul est dans notre article{" "}
           <Link href="/fr/guide/forfait-saison-albiez">
             quand le forfait saison est rentable
           </Link>
@@ -147,9 +146,6 @@ export default function Article() {
           </a>
           <br />
           — Chiens de traîneau ou autre activité à créneaux, si vous en voulez
-          <br />
-          — Forfait saison, seulement si vous skiez deux semaines ou plus dans l'hiver et
-          avant le 2 décembre 2026
           <br />
           — Kit bébé à signaler à l'hôte, le cas échéant
         </p>

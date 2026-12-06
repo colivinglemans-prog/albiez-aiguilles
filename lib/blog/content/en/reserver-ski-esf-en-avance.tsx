@@ -81,14 +81,13 @@ export default function Article() {
       <h2>3. The lift pass, last, but not too late</h2>
       <p>
         The lift pass never sells out. So you can leave it until the end, with two
-        exceptions tied to dates:
+        things to know:
       </p>
       <ul>
         <li>
-          <strong>The season pass</strong> is half price online until{" "}
-          <strong>2 December 2026 at 11:59 pm</strong>. It is only worth it from two weeks
-          of skiing in the winter: if that is your case, it is the one to buy first, even
-          before the lessons. The calculation is in our article{" "}
+          <strong>The season pass</strong> is only worth it from three weeks of skiing in the
+          winter. For one or two weeks, the 6-day pass or the Family Pack works out cheaper.
+          The calculation is in our article{" "}
           <Link href="/en/guide/forfait-saison-albiez">when the season pass pays off</Link>
           .
         </li>
@@ -144,9 +143,6 @@ export default function Article() {
           </a>
           <br />
           — Dog sledding or another activity with time slots, if you want one
-          <br />
-          — Season pass, only if you ski two weeks or more in the winter and before 2
-          December 2026
           <br />
           — Baby kit to mention to the host, if needed
         </p>

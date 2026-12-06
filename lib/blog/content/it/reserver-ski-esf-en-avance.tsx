@@ -80,15 +80,15 @@ export default function Article() {
 
       <h2>3. Lo skipass, per ultimo, ma non troppo tardi</h2>
       <p>
-        Lo skipass non è mai esaurito. Si può quindi lasciarlo per la fine, con due eccezioni
-        legate a delle date:
+        Lo skipass non è mai esaurito. Si può quindi lasciarlo per la fine, con due cose
+        da sapere:
       </p>
       <ul>
         <li>
-          <strong>Lo skipass stagionale</strong> è a metà prezzo online fino al{" "}
-          <strong>2 dicembre 2026 alle 23:59</strong>. Conviene solo da due settimane di sci
-          nell'inverno: se è il vostro caso, è lui che bisogna comprare per primo, prima
-          ancora delle lezioni. Il calcolo è nel nostro articolo{" "}
+          <strong>Lo skipass stagionale</strong> conviene solo da tre settimane di sci
+          nell'inverno. Per una o due settimane, lo skipass 6 giorni o il Pack Famiglia costa
+          meno.{" "}
+          Il calcolo è nel nostro articolo{" "}
           <Link href="/it/guide/forfait-saison-albiez">
             quando conviene lo skipass stagionale
           </Link>
@@ -146,9 +146,6 @@ export default function Article() {
           </a>
           <br />
           — Cani da slitta o altra attività a fasce orarie, se vi interessa
-          <br />
-          — Skipass stagionale, solo se sciate due settimane o più nell'inverno e prima del 2
-          dicembre 2026
           <br />
           — Kit bebè da segnalare all'host, se serve
         </p>

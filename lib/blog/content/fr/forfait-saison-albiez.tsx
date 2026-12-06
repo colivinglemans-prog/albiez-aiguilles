@@ -3,30 +3,30 @@ import { PROPERTY } from "@/lib/property";
 
 /*
  * Tarifs de la saison 2026-2027, relevés le 8 novembre 2026 sur station-albiez.com
- * (accueil et page /fr/tarifs2). À reprendre chaque automne, et à retoucher après le
- * 2 décembre 2026 : la promotion terminée, c'est le plein tarif qui devient le cas courant.
+ * (accueil et page /fr/tarifs2), revus le 6 décembre 2026 après la fin de la prévente
+ * à -50 % (2 décembre) : le forfait saison enfant est affiché à 335 € (355 € le 8/11).
+ * À reprendre chaque automne.
  */
 export default function Article() {
   return (
     <>
       <p className="lead">
-        Jusqu'au <strong>2 décembre 2026 à 23h59</strong>, la station d'Albiez vend son
-        forfait saison à moitié prix : 249 € pour un adulte au lieu de 497 €. Le domaine
+        Le forfait saison d'Albiez coûte <strong>497 €</strong> pour un adulte. Le domaine
         ouvre du samedi 19 décembre 2026 au dimanche 21 mars 2027. Reste à savoir à partir
-        de combien de jours il est rentable — les tarifs à la journée et à la semaine
+        de combien de jours il est rentable : les tarifs à la journée et à la semaine
         répondent à la question.
       </p>
 
       <h2>Les prix du forfait saison 2026-2027</h2>
       <ul>
         <li>
-          <strong>Adulte</strong> (12 à 64 ans) : <strong>249 €</strong> au lieu de 497 €
+          <strong>Adulte</strong> (12 à 64 ans) : <strong>497 €</strong>
         </li>
         <li>
-          <strong>Enfant</strong> (5 à 11 ans) : <strong>178 €</strong> au lieu de 355 €
+          <strong>Enfant</strong> (5 à 11 ans) : <strong>335 €</strong>
         </li>
         <li>
-          <strong>Senior</strong> (65 à 74 ans) : <strong>228 €</strong> au lieu de 457 €
+          <strong>Senior</strong> (65 à 74 ans) : <strong>457 €</strong>
         </li>
         <li>
           <strong>Moins de 5 ans et 75 ans et plus</strong> : forfait gratuit, à retirer en
@@ -34,8 +34,10 @@ export default function Article() {
         </li>
       </ul>
       <p>
-        À noter : un adolescent de 12 ans paie déjà le tarif adulte. La remise s'applique
-        automatiquement au panier, en ligne, jusqu'à la date limite.
+        À noter : un adolescent de 12 ans paie déjà le tarif adulte. Cette saison, la
+        station a aussi vendu le forfait saison à moitié prix en prévente, jusqu'au
+        2 décembre 2026 : si l'offre revient à l'automne 2027, le calcul change (voir plus
+        bas).
       </p>
 
       <h2>Ce qu'il faut comparer</h2>
@@ -62,10 +64,9 @@ export default function Article() {
       </ul>
 
       <h2>À partir de quand il est rentable</h2>
-
-      <h3>Au prix promo : deux semaines suffisent</h3>
+      <h3>Il faut trois semaines de ski</h3>
       <p>
-        À 249 €, le forfait adulte vaut un peu moins de <strong>huit journées</strong> au
+        À 497 €, le forfait adulte vaut un peu plus de <strong>quinze journées</strong> au
         tarif plein. En pratique :
       </p>
       <ul>
@@ -74,39 +75,35 @@ export default function Article() {
           pas.
         </li>
         <li>
-          <strong>Une semaine et un week-end</strong> (177 + 40,50 = 217,50 €) : toujours
-          pas.
+          <strong>Deux semaines</strong> (2 × 177 = 354 €) : toujours pas.
         </li>
         <li>
-          <strong>Deux semaines</strong> (2 × 177 = 354 €) : le forfait saison fait gagner
-          105 € par adulte.
+          <strong>Trois semaines</strong> (3 × 177 = 531 €) : le forfait saison fait gagner
+          34 € par adulte.
         </li>
         <li>
-          <strong>Sept week-ends</strong> (7 × 40,50 = 283,50 €) : il devient rentable au
-          septième — six week-ends coûtent 243 €.
+          <strong>Les week-ends seuls</strong> : douze week-ends coûtent 486 € ; il devient
+          rentable au treizième, sur les quatorze de la saison.
         </li>
       </ul>
       <p>
-        Même logique pour un enfant : 178 € contre 140 € la semaine, donc rentable dès la
-        deuxième semaine (280 €). Pour un senior, 228 € contre 158 €, même conclusion.
+        Même logique pour un enfant : 335 € contre 140 € la semaine, donc rentable à la
+        troisième semaine (420 €). Pour un senior, 457 € contre 158 €, même conclusion
+        (474 € les trois semaines).
       </p>
-
-      <h3>Au plein tarif : il faut trois semaines</h3>
+      <h3>Si la prévente à moitié prix revient</h3>
       <p>
-        À 497 €, deux semaines (354 €) ne suffisent plus ; il en faut trois (531 €). Le
-        forfait saison au plein tarif est fait pour ceux qui vivent sur place ou presque.
-        La date du 2 décembre n'est donc pas un détail : elle divise le seuil de rentabilité
-        par deux.
+        Cette saison, jusqu'au 2 décembre, le forfait adulte se vendait 249 €. À ce prix,
+        deux semaines (354 €) suffisaient à l'amortir. Si la station renouvelle l'offre à
+        l'automne 2027, c'est le moment de l'acheter pour ceux qui skient deux semaines ou
+        plus dans l'hiver.
       </p>
-
-      <h3>Le cas où il ne sert à rien : un seul séjour d'une semaine</h3>
+      <h3>Le cas où il ne sert à rien : un ou deux séjours d'une semaine</h3>
       <p>
         Pour <strong>un seul séjour</strong> d'une semaine, ou d'un peu plus, le forfait
         saison ne se rattrape pas : huit jours d'affilée coûtent 215 € avec le forfait
-        8 jours, neuf jours 247,50 € (8 jours + une journée), moins que les 249 € du saison.
-        Au-delà, ou dès que les jours sont répartis sur plusieurs séjours, il reprend
-        l'avantage. Et pour quelques samedis isolés, le samedi à 14 € en ligne
-        bat tout le reste.
+        8 jours. Deux séjours d'une semaine dans l'hiver non plus. Et pour quelques samedis
+        isolés, le samedi à 14 € en ligne bat tout le reste.
       </p>
 
       <h2>Pour une famille</h2>
@@ -118,17 +115,19 @@ export default function Article() {
       </p>
       <ul>
         <li>
-          Deux adultes et deux enfants de 5 à 11 ans, en forfait saison promo : 2 × 249 + 2
-          × 178 = <strong>854 €</strong>.
+          Deux adultes et deux enfants de 5 à 11 ans, en forfait saison : 2 × 497 + 2
+          × 335 = <strong>1 664 €</strong>.
         </li>
         <li>
-          La même famille en Pack Famille : 604 € pour une semaine,{" "}
-          <strong>1 208 € pour deux</strong>.
+          La même famille en Pack Famille : 604 € pour une semaine, 1 208 € pour deux,{" "}
+          <strong>1 812 € pour trois</strong>.
         </li>
       </ul>
       <p>
-        Une semaine : le pack. Deux semaines ou plus : le forfait saison, avec un peu plus de 350 € d'écart. Avec deux ados de 12 à 17 ans, comptés comme adultes dans le forfait
-        saison (4 × 249 = 996 €), la conclusion ne change pas.
+        Une ou deux semaines : le pack. Trois semaines ou plus : le forfait saison, avec un
+        peu moins de 150 € d'écart. Avec deux ados de 12 à 17 ans, comptés comme adultes
+        dans le forfait saison (4 × 497 = 1 988 €), le pack reste moins cher même sur trois
+        semaines.
       </p>
 
       <h2>Avant de commander</h2>
@@ -156,6 +155,7 @@ export default function Article() {
           , la station vend à part un forfait « 5 jours Albiez + 1 jour Sybelles » (200 € adulte, 166 € enfant), avec un accès par Saint-Jean-d'Arves.
         </li>
       </ul>
+
       <div className="facts">
         <p>
           <strong>Acheter en ligne</strong> —{" "}
@@ -163,7 +163,7 @@ export default function Article() {
             station-albiez.com
           </a>
           <br />
-          Les prix ci-dessus sont ceux affichés par la station le 8 novembre 2026 : le
+          Les prix ci-dessus sont ceux affichés par la station le 6 décembre 2026 : le
           montant qui fait foi est celui du panier.
         </p>
       </div>

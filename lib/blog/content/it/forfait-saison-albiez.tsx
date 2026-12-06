@@ -2,29 +2,30 @@ import Link from "next/link";
 import { PROPERTY } from "@/lib/property";
 
 /*
- * Prezzi 2026-2027, rilevati l'8 novembre 2026 su station-albiez.com (home page e
- * /fr/tarifs2). Nota sull'aggiornamento annuale: vedi la versione francese.
+ * Translation of the French article (fr/forfait-saison-albiez.tsx), revised on
+ * 6 December 2026 after the end of the half-price pre-sale (2 December): full price,
+ * child season pass shown at €335.
  */
 export default function Article() {
   return (
     <>
       <p className="lead">
-        Fino al <strong>2 dicembre 2026 alle 23:59</strong>, la stazione di Albiez vende lo
-        skipass stagionale a metà prezzo: 249 € per un adulto invece di 497 €. Il
+        Lo skipass stagionale di Albiez costa <strong>497 €</strong> per un adulto. Il
         comprensorio è aperto da sabato 19 dicembre 2026 a domenica 21 marzo 2027. Resta da
-        capire da quanti giorni conviene — i prezzi giornalieri e settimanali rispondono.
+        capire da quanti giorni conviene: i prezzi del giornaliero e del settimanale danno
+        la risposta.
       </p>
 
       <h2>I prezzi dello skipass stagionale 2026-2027</h2>
       <ul>
         <li>
-          <strong>Adulto</strong> (da 12 a 64 anni): <strong>249 €</strong> invece di 497 €
+          <strong>Adulto</strong> (da 12 a 64 anni): <strong>497 €</strong>
         </li>
         <li>
-          <strong>Bambino</strong> (da 5 a 11 anni): <strong>178 €</strong> invece di 355 €
+          <strong>Bambino</strong> (da 5 a 11 anni): <strong>335 €</strong>
         </li>
         <li>
-          <strong>Senior</strong> (da 65 a 74 anni): <strong>228 €</strong> invece di 457 €
+          <strong>Senior</strong> (da 65 a 74 anni): <strong>457 €</strong>
         </li>
         <li>
           <strong>Sotto i 5 anni e dai 75 anni</strong>: skipass gratuito, da ritirare in
@@ -32,8 +33,9 @@ export default function Article() {
         </li>
       </ul>
       <p>
-        Attenzione: un ragazzo di 12 anni paga già la tariffa adulti. Lo sconto si applica
-        automaticamente nel carrello online fino alla scadenza.
+        Da sapere: a 12 anni si paga già la tariffa adulti. In questa stagione la stazione
+        ha anche venduto lo stagionale a metà prezzo in prevendita, fino al 2 dicembre 2026:
+        se l'offerta torna nell'autunno 2027, il calcolo cambia (vedi sotto).
       </p>
 
       <h2>Con che cosa confrontarlo</h2>
@@ -58,70 +60,68 @@ export default function Article() {
       </ul>
 
       <h2>Da quando conviene</h2>
-
-      <h3>Al prezzo promozionale: bastano due settimane</h3>
+      <h3>Servono tre settimane di sci</h3>
       <p>
-        A 249 €, lo skipass adulto vale poco meno di <strong>otto giornate</strong> a tariffa
-        piena. In pratica:
+        A 497 €, lo skipass adulti vale poco più di <strong>quindici giornalieri</strong> a
+        prezzo pieno. In pratica:
       </p>
       <ul>
         <li>
-          <strong>Una settimana</strong> (6 giorni, 177 €): lo stagionale non conviene.
+          <strong>Una settimana</strong> (6 giorni, 177 €): lo stagionale non si giustifica.
         </li>
         <li>
-          <strong>Una settimana più un weekend</strong> (177 + 40,50 = 217,50 €): ancora no.
+          <strong>Due settimane</strong> (2 × 177 = 354 €): ancora no.
         </li>
         <li>
-          <strong>Due settimane</strong> (2 × 177 = 354 €): lo stagionale fa risparmiare
-          105 € per adulto.
+          <strong>Tre settimane</strong> (3 × 177 = 531 €): lo stagionale fa risparmiare
+          34 € per adulto.
         </li>
         <li>
-          <strong>Sette weekend</strong> (7 × 40,50 = 283,50 €): conviene dal settimo — sei
-          weekend costano 243 €.
+          <strong>Solo weekend</strong>: dodici weekend costano 486 €; conviene dal
+          tredicesimo, sui quattordici della stagione.
         </li>
       </ul>
       <p>
-        Stessa logica per un bambino: 178 € contro 140 € la settimana, quindi conviene dalla
-        seconda settimana (280 €). Per un senior, 228 € contro 158 €: stessa conclusione.
+        Stessa logica per un bambino: 335 € contro 140 € la settimana, quindi conviene dalla
+        terza settimana (420 €). Per un senior, 457 € contro 158 €, stessa conclusione
+        (474 € per tre settimane).
       </p>
-
-      <h3>A prezzo pieno: servono tre settimane</h3>
+      <h3>Se torna la prevendita a metà prezzo</h3>
       <p>
-        A 497 €, due settimane (354 €) non bastano più; ne servono tre (531 €). Lo
-        stagionale a prezzo pieno è per chi vive sul posto o quasi. La data del 2 dicembre
-        non è un dettaglio: dimezza la soglia di convenienza.
+        In questa stagione, fino al 2 dicembre, lo skipass adulti costava 249 €. A quel
+        prezzo bastavano due settimane (354 €) per ammortizzarlo. Se la stazione ripropone
+        l'offerta nell'autunno 2027, è il momento di comprarlo per chi scia due settimane o
+        più durante l'inverno.
       </p>
-
-      <h3>Quando non serve: un solo soggiorno di una settimana</h3>
+      <h3>Quando non serve: uno o due soggiorni di una settimana</h3>
       <p>
         Per <strong>un solo soggiorno</strong> di una settimana, o poco più, lo stagionale
-        non conviene: otto giorni di fila costano 215 € con lo skipass 8 giorni, nove giorni
-        247,50 € (8 giorni + una giornata), meno dei 249 € dello stagionale. Oltre, o appena
-        i giorni sono distribuiti su più soggiorni, torna in vantaggio. E per qualche sabato isolato, il sabato a 14 € online batte
-        tutto il resto.
+        non si recupera: otto giorni di fila costano 215 € con lo skipass 8 giorni. Nemmeno
+        due soggiorni di una settimana nello stesso inverno. E per qualche sabato isolato, il
+        sabato a 14 € online batte tutto il resto.
       </p>
 
       <h2>Per una famiglia</h2>
       <p>
         La stazione propone un <strong>Pack Famiglia 6 giorni</strong> (due adulti e due
-        ragazzi da 5 a 17 anni) a 604 € online — acquistato almeno tre giorni prima del
-        primo giorno di sci — e 619 € in cassa. È con questo che va confrontato lo
+        ragazzi dai 5 ai 17 anni) a 604 € online — acquistandolo al più tardi tre giorni
+        prima del primo giorno di sci — e 619 € in cassa. È con questo che va confrontato lo
         stagionale:
       </p>
       <ul>
         <li>
-          Due adulti e due bambini da 5 a 11 anni con lo stagionale in promozione: 2 × 249 +
-          2 × 178 = <strong>854 €</strong>.
+          Due adulti e due bambini dai 5 agli 11 anni, con lo stagionale: 2 × 497 + 2
+          × 335 = <strong>1 664 €</strong>.
         </li>
         <li>
-          La stessa famiglia con il Pack Famiglia: 604 € per una settimana,{" "}
-          <strong>1.208 € per due</strong>.
+          La stessa famiglia con il Pack Famiglia: 604 € per una settimana, 1 208 € per due,{" "}
+          <strong>1 812 € per tre</strong>.
         </li>
       </ul>
       <p>
-        Una settimana: il pack. Due settimane o più: lo stagionale, con poco più di 350 € di
-        differenza. Con due ragazzi da 12 a 17 anni, che nello stagionale contano come adulti
-        (4 × 249 = 996 €), la conclusione non cambia.
+        Una o due settimane: il pack. Tre settimane o più: lo stagionale, con poco meno di
+        150 € di differenza. Con due ragazzi dai 12 ai 17 anni, contati come adulti nello
+        stagionale (4 × 497 = 1 988 €), il pack resta più conveniente anche su tre settimane.
       </p>
 
       <h2>Prima di ordinare</h2>
@@ -153,7 +153,7 @@ export default function Article() {
             station-albiez.com
           </a>
           <br />
-          I prezzi qui sopra sono quelli mostrati dalla stazione l'8 novembre 2026: fa fede
+          I prezzi qui sopra sono quelli mostrati dalla stazione il 6 dicembre 2026: fa fede
           l'importo nel carrello.
         </p>
       </div>

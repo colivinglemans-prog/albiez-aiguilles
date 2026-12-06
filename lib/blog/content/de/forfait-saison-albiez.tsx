@@ -2,30 +2,30 @@ import Link from "next/link";
 import { PROPERTY } from "@/lib/property";
 
 /*
- * Preise 2026-2027, am 8. November 2026 auf station-albiez.com erhoben (Startseite und
- * /fr/tarifs2). Hinweis zur jährlichen Aktualisierung: siehe französische Fassung.
+ * Translation of the French article (fr/forfait-saison-albiez.tsx), revised on
+ * 6 December 2026 after the end of the half-price pre-sale (2 December): full price,
+ * child season pass shown at €335.
  */
 export default function Article() {
   return (
     <>
       <p className="lead">
-        Bis zum <strong>2. Dezember 2026 um 23:59 Uhr</strong> verkauft das Skigebiet
-        Albiez seinen Saisonpass zum halben Preis: 249 € für Erwachsene statt 497 €. Das
+        Der Saisonpass von Albiez kostet <strong>497 €</strong> für Erwachsene. Das
         Skigebiet ist von Samstag, 19. Dezember 2026, bis Sonntag, 21. März 2027, geöffnet.
-        Bleibt die Frage, ab wie vielen Tagen er sich lohnt — die Tages- und Wochenpreise
-        geben die Antwort.
+        Bleibt die Frage, ab wie vielen Tagen er sich lohnt: Die Tages- und Wochenpässe
+        liefern die Antwort.
       </p>
 
       <h2>Die Preise des Saisonpasses 2026-2027</h2>
       <ul>
         <li>
-          <strong>Erwachsene</strong> (12 bis 64 Jahre): <strong>249 €</strong> statt 497 €
+          <strong>Erwachsene</strong> (12 bis 64 Jahre): <strong>497 €</strong>
         </li>
         <li>
-          <strong>Kinder</strong> (5 bis 11 Jahre): <strong>178 €</strong> statt 355 €
+          <strong>Kinder</strong> (5 bis 11 Jahre): <strong>335 €</strong>
         </li>
         <li>
-          <strong>Senioren</strong> (65 bis 74 Jahre): <strong>228 €</strong> statt 457 €
+          <strong>Senioren</strong> (65 bis 74 Jahre): <strong>457 €</strong>
         </li>
         <li>
           <strong>Unter 5 und ab 75 Jahren</strong>: kostenloser Skipass, an der Kasse mit
@@ -33,8 +33,10 @@ export default function Article() {
         </li>
       </ul>
       <p>
-        Wichtig: Schon ein Zwölfjähriger zahlt den Erwachsenentarif. Der Rabatt wird bis
-        zum Stichtag online automatisch im Warenkorb abgezogen.
+        Gut zu wissen: Ab 12 Jahren gilt bereits der Erwachsenentarif. In dieser Saison hat
+        das Skigebiet den Saisonpass im Vorverkauf bis zum 2. Dezember 2026 auch zum halben
+        Preis verkauft: Kommt das Angebot im Herbst 2027 wieder, ändert sich die Rechnung
+        (siehe unten).
       </p>
 
       <h2>Womit man vergleichen muss</h2>
@@ -59,72 +61,69 @@ export default function Article() {
       </ul>
 
       <h2>Ab wann er sich lohnt</h2>
-
-      <h3>Zum Aktionspreis: zwei Wochen genügen</h3>
+      <h3>Es braucht drei Skiwochen</h3>
       <p>
-        Mit 249 € entspricht der Erwachsenenpass knapp <strong>acht Tagen</strong> zum
-        vollen Tagespreis. Konkret:
+        Mit 497 € entspricht der Erwachsenenpass etwas mehr als <strong>fünfzehn
+        Tagespässen</strong> zum Normalpreis. In der Praxis:
       </p>
       <ul>
         <li>
           <strong>Eine Woche</strong> (6 Tage, 177 €): Der Saisonpass lohnt sich nicht.
         </li>
         <li>
-          <strong>Eine Woche plus ein Wochenende</strong> (177 + 40,50 = 217,50 €): immer
-          noch nicht.
+          <strong>Zwei Wochen</strong> (2 × 177 = 354 €): immer noch nicht.
         </li>
         <li>
-          <strong>Zwei Wochen</strong> (2 × 177 = 354 €): Der Saisonpass spart 105 € pro
+          <strong>Drei Wochen</strong> (3 × 177 = 531 €): Der Saisonpass spart 34 € pro
           Erwachsenem.
         </li>
         <li>
-          <strong>Sieben Wochenenden</strong> (7 × 40,50 = 283,50 €): Ab dem siebten lohnt
-          er sich — sechs Wochenenden kosten 243 €.
+          <strong>Nur Wochenenden</strong>: Zwölf Wochenenden kosten 486 €; ab dem
+          dreizehnten lohnt er sich, von vierzehn in der Saison.
         </li>
       </ul>
       <p>
-        Für Kinder gilt dieselbe Rechnung: 178 € gegenüber 140 € pro Woche, also lohnend ab
-        der zweiten Woche (280 €). Für Senioren 228 € gegenüber 158 € — gleiches Ergebnis.
+        Für ein Kind gilt dasselbe: 335 € gegen 140 € pro Woche, also lohnend ab der dritten
+        Woche (420 €). Für Senioren 457 € gegen 158 €, gleiches Ergebnis (474 € für drei
+        Wochen).
       </p>
-
-      <h3>Zum vollen Preis: drei Wochen</h3>
+      <h3>Falls der Vorverkauf zum halben Preis wiederkommt</h3>
       <p>
-        Bei 497 € reichen zwei Wochen (354 €) nicht mehr, es braucht drei (531 €). Der
-        Saisonpass zum vollen Preis ist für Leute, die praktisch vor Ort wohnen. Der
-        2. Dezember ist also kein Detail: Er halbiert die Rentabilitätsschwelle.
+        In dieser Saison kostete der Erwachsenenpass bis zum 2. Dezember 249 €. Zu diesem
+        Preis reichten zwei Wochen (354 €), um ihn reinzuholen. Wiederholt das Skigebiet das
+        Angebot im Herbst 2027, ist das der richtige Moment für alle, die im Winter zwei
+        Wochen oder mehr Ski fahren.
       </p>
-
-      <h3>Wann er nichts bringt: ein einziger Wochenaufenthalt</h3>
+      <h3>Wann er nichts bringt: ein oder zwei Aufenthalte von einer Woche</h3>
       <p>
-        Für <strong>einen einzigen Aufenthalt</strong> von einer Woche oder etwas mehr
-        rechnet sich der Saisonpass nicht: Acht Tage am Stück kosten mit dem 8-Tage-Pass
-        215 €, neun Tage 247,50 € (8 Tage + ein Tag), weniger als die 249 € des
-        Saisonpasses. Darüber hinaus, oder sobald sich die Skitage auf mehrere Aufenthalte
-        verteilen, liegt er wieder vorn. Und für ein paar einzelne
-        Samstage schlägt der Samstag zu 14 € online alles andere.
+        Bei <strong>einem einzigen Aufenthalt</strong> von einer Woche oder etwas mehr holt
+        man den Saisonpass nie herein: Acht Tage am Stück kosten mit dem 8-Tage-Pass 215 €.
+        Zwei Wochenaufenthalte im Winter auch nicht. Und für einzelne Samstage schlägt der
+        Samstagspass für 14 € online alles andere.
       </p>
 
       <h2>Für Familien</h2>
       <p>
         Das Skigebiet bietet ein <strong>Familienpaket 6 Tage</strong> (zwei Erwachsene und
-        zwei Jugendliche von 5 bis 17 Jahren) für 604 € online — spätestens drei Tage vor dem
-        ersten Skitag gekauft — und 619 € an der Kasse. Damit muss man den Saisonpass
+        zwei Jugendliche von 5 bis 17 Jahren) für 604 € online — beim Kauf spätestens drei
+        Tage vor dem ersten Skitag — und 619 € an der Kasse. Mit ihm muss man den Saisonpass
         vergleichen:
       </p>
       <ul>
         <li>
-          Zwei Erwachsene und zwei Kinder von 5 bis 11 Jahren mit Saisonpass zum
-          Aktionspreis: 2 × 249 + 2 × 178 = <strong>854 €</strong>.
+          Zwei Erwachsene und zwei Kinder von 5 bis 11 Jahren mit Saisonpass: 2 × 497 + 2
+          × 335 = <strong>1 664 €</strong>.
         </li>
         <li>
-          Dieselbe Familie mit dem Familienpaket: 604 € für eine Woche,{" "}
-          <strong>1.208 € für zwei</strong>.
+          Dieselbe Familie mit dem Familienpaket: 604 € für eine Woche, 1 208 € für zwei,{" "}
+          <strong>1 812 € für drei</strong>.
         </li>
       </ul>
       <p>
-        Eine Woche: das Paket. Zwei Wochen oder mehr: der Saisonpass, mit gut 350 €
-        Unterschied. Mit zwei Jugendlichen von 12 bis 17 Jahren, die beim Saisonpass als
-        Erwachsene zählen (4 × 249 = 996 €), ändert sich das Ergebnis nicht.
+        Ein oder zwei Wochen: das Paket. Drei Wochen oder mehr: der Saisonpass, mit knapp
+        150 € Unterschied. Mit zwei Jugendlichen von 12 bis 17 Jahren, die beim Saisonpass
+        als Erwachsene zählen (4 × 497 = 1 988 €), bleibt das Paket selbst über drei Wochen
+        günstiger.
       </p>
 
       <h2>Vor der Bestellung</h2>
@@ -156,7 +155,7 @@ export default function Article() {
             station-albiez.com
           </a>
           <br />
-          Die obigen Preise sind die, die das Skigebiet am 8. November 2026 anzeigte:
+          Die obigen Preise sind die, die das Skigebiet am 6. Dezember 2026 anzeigte:
           Maßgeblich ist der Betrag im Warenkorb.
         </p>
       </div>
