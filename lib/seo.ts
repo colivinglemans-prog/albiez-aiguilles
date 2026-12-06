@@ -119,6 +119,12 @@ export function apartmentJsonLd(
     // sans retirer `aggregateRating` en même temps.
     "@type": ["Apartment", "LodgingBusiness"],
     name: SITE_NAME,
+    // Nom de la fiche Google Business Profile de l'hôte, et lien vers elle : c'est ce qui
+    // relie le site à la fiche, sans recopier un nom dans l'autre (les règles de Google
+    // interdisent les mots-clés dans le nom d'une fiche ; le nom du site dit « Appart » pour
+    // ne pas promettre le chalet entier).
+    alternateName: PROPERTY.businessProfileName,
+    hasMap: PROPERTY.links.googleMaps,
     description,
     url: `${SITE_URL}/${locale}`,
     ...(imagePath ? { image: `${SITE_URL}${imagePath}` } : {}),

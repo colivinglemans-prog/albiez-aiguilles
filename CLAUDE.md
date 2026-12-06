@@ -1719,7 +1719,10 @@ Le bloc porte aussi, depuis le 2026-12-06, `geo` (`PROPERTY.geo`, 5 décimales :
 du Châtel n'a pas de numéro), `checkinTime` / `checkoutTime` (`PROPERTY.hours`, 16 h / 10 h)
 et `petsAllowed: false`, ainsi que quatre équipements de plus : vue sur les Aiguilles d'Arves,
 raclette et fondue, arrivée autonome (boîte à clés), kit bébé **sur demande**. Chacun doit
-figurer dans `llms.txt` ; **jamais de Wi-Fi**.
+figurer dans `llms.txt` ; **jamais de Wi-Fi**. Le lien avec la fiche Google Business Profile
+de l'hôte (« Chalet du Hameau des Aiguilles ») passe par `alternateName`
+(`PROPERTY.businessProfileName`) et `hasMap` (`PROPERTY.links.googleMaps`) : on ne recopie pas
+un nom dans l'autre, Google interdisant les mots-clés dans le nom d'une fiche.
 
 **`VacationRental` écarté (décision du 2026-12-06).** Une suggestion de l'IA de Google
 proposait ce type. Le balisage `VacationRental` de Google est réservé aux sites reliés à un
