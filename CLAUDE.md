@@ -1726,7 +1726,11 @@ un nom dans l'autre, Google interdisant les mots-clés dans le nom d'une fiche. 
 les annonces Airbnb (`rooms/12328987`) et Booking.com (`PROPERTY.links`). `priceRange: "€€"`
 (choisi par l'hôte le 2026-12-06 : un symbole plutôt qu'une fourchette, que la grille rendrait
 vite fausse) et `knowsLanguage: ["fr", "en"]` (section « Votre hôte »). Pas de `makesOffer` : la
-page Tarifs porte déjà l'`AggregateOffer` des prix réels.
+page Tarifs porte déjà l'`AggregateOffer` des prix réels. `@id` `${SITE_URL}/#lodging`, le même
+sur les cinq langues (une seule entité, comme Barbusse). `occupancy` sans `minValue` : on accueille
+dès une personne, `capacity.min` (4) n'est qu'un effectif conseillé. La note vient d'avis Airbnb :
+les consignes Google déconseillent de baliser des avis repris d'autres sites (risque théorique
+d'action manuelle sur les données structurées), **risque assumé par l'hôte le 2026-12-06**.
 
 **`VacationRental` écarté (décision du 2026-12-06).** Une suggestion de l'IA de Google
 proposait ce type. Le balisage `VacationRental` de Google est réservé aux sites reliés à un

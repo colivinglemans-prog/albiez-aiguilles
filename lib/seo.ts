@@ -118,6 +118,9 @@ export function apartmentJsonLd(
     // devenait inéligible aux résultats enrichis. Ne pas retirer `LodgingBusiness`
     // sans retirer `aggregateRating` en même temps.
     "@type": ["Apartment", "LodgingBusiness"],
+    // Une seule entité pour les cinq langues (le `url`, lui, reste celui de la page), comme
+    // Barbusse : sans `@id`, chaque langue déclarait un logement distinct.
+    "@id": `${SITE_URL}/#lodging`,
     name: SITE_NAME,
     // Nom de la fiche Google Business Profile de l'hôte, et lien vers elle : c'est ce qui
     // relie le site à la fiche, sans recopier un nom dans l'autre (les règles de Google
@@ -143,9 +146,10 @@ export function apartmentJsonLd(
       value: PROPERTY.areaM2,
       unitCode: "MTK",
     },
+    // Pas de `minValue` : `capacity.min` (4) est l'effectif conseillé, pas un minimum — on
+    // accueille dès une personne (confirmé par l'hôte le 2026-12-06), au même prix jusqu'à 4.
     occupancy: {
       "@type": "QuantitativeValue",
-      minValue: PROPERTY.capacity.min,
       maxValue: PROPERTY.capacity.max,
       unitText: "person",
     },
