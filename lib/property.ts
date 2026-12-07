@@ -298,6 +298,13 @@ export const PROPERTY = {
      */
     snowForecast: "https://www.snow-forecast.com/resorts/AlbiezMontrond/6day/mid",
     /**
+     * Skibus gratuit de la station (bas du village, Chef-lieu, Mollard), tous les jours de la
+     * saison d'hiver, sans réservation. Fiche de Maurienne Tourisme, relevée le 2026-12-08. Ne
+     * dessert ni Albiez-le-Jeune ni Montrond. Inutile pour skier depuis l'appartement.
+     */
+    skibus:
+      "https://www.maurienne.fr/fr/il4-commerces,services_i5671233-navette-skibus-bas-du-village-chef-lieu-mollard.aspx",
+    /**
      * Groupe Facebook « Albiez ... vos plus beaux clichés ! » — habitants et habitués y
      * publient l'état de la neige et des sentiers bien avant les bulletins officiels.
      */

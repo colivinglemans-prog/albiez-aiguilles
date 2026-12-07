@@ -88,6 +88,55 @@ export interface BlogPostMeta {
  */
 export const BLOG_POSTS: BlogPostMeta[] = [
   {
+    slug: "albiez-le-vieux-albiez-le-jeune-montrond",
+    stage: "reserver",
+    date: "2026-12-08",
+    // Deuxième thème des suggestions de Google autour d'Albiez (près de 70 suggestions sur
+    // « albiez le vieux » et « albiez le jeune »), relevé le 2026-12-07. Couverture :
+    // Albiez-le-Jeune vu du col du Mollard, Wikimedia Commons, CC BY-SA 4.0 (choix de l'hôte).
+    image: "blog/albiez-le-jeune-depuis-col-du-mollard.jpg",
+    imageCredit: {
+      author: "Florian Pépellin",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Albiez-le-Jeune_depuis_Col_du_Mollard_(mai_2025).JPG",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    season: null,
+    locales: {
+      fr: {
+        title: "Albiez-le-Vieux, Albiez-le-Jeune, Albiez-Montrond : qui est qui ?",
+        description: "Albiez-le-Vieux est devenu Albiez-Montrond en 1972 ; Albiez-le-Jeune est la commune voisine, sans pistes. Où skier, quel nom taper dans le GPS, et le hameau où est né l'Opinel.",
+        excerpt: "Trois noms pour deux communes et une seule station : qui est qui, où sont les pistes, et ce que le skibus dessert.",
+        keywords: ["Albiez-le-Vieux", "Albiez-le-Jeune", "Albiez-Montrond", "Albiez Chef-Lieu", "Montrond Savoie"],
+      },
+      en: {
+        title: "Albiez-le-Vieux, Albiez-le-Jeune, Albiez-Montrond: who is who?",
+        description: "Albiez-le-Vieux became Albiez-Montrond in 1972; Albiez-le-Jeune is the neighbouring village, with no slopes. Where to ski, what to type in your GPS, and the hamlet where the Opinel knife was born.",
+        excerpt: "Three names for two municipalities and a single ski resort: who is who, where the slopes are, and where the ski bus goes.",
+        keywords: ["Albiez-le-Vieux", "Albiez-le-Jeune", "Albiez-Montrond", "Albiez ski resort", "Montrond Savoie"],
+      },
+      de: {
+        title: "Albiez-le-Vieux, Albiez-le-Jeune, Albiez-Montrond: wer ist wer?",
+        description: "Aus Albiez-le-Vieux wurde 1972 Albiez-Montrond; Albiez-le-Jeune ist das Nachbardorf ohne Pisten. Wo man Ski fährt, was man ins Navi eingibt und der Weiler, in dem das Opinel-Messer entstand.",
+        excerpt: "Drei Namen für zwei Gemeinden und ein Skigebiet: wer wer ist, wo die Pisten liegen und wohin der Skibus fährt.",
+        keywords: ["Albiez-le-Vieux", "Albiez-le-Jeune", "Albiez-Montrond", "Skigebiet Albiez", "Montrond Savoyen"],
+      },
+      es: {
+        title: "Albiez-le-Vieux, Albiez-le-Jeune y Montrond: quién es quién",
+        description: "Albiez-le-Vieux pasó a ser Albiez-Montrond en 1972; Albiez-le-Jeune es el pueblo vecino, sin pistas. Dónde esquiar, qué escribir en el GPS y la aldea donde nació la navaja Opinel.",
+        excerpt: "Tres nombres para dos municipios y una sola estación: quién es quién, dónde están las pistas y adónde va el skibus.",
+        keywords: ["Albiez-le-Vieux", "Albiez-le-Jeune", "Albiez-Montrond", "estación de esquí Albiez", "Montrond Saboya"],
+      },
+      it: {
+        title: "Albiez-le-Vieux, Albiez-le-Jeune, Albiez-Montrond: chi è chi?",
+        description: "Albiez-le-Vieux è diventato Albiez-Montrond nel 1972; Albiez-le-Jeune è il paese vicino, senza piste. Dove sciare, cosa scrivere nel navigatore e la frazione dove è nato il coltello Opinel.",
+        excerpt: "Tre nomi per due comuni e una sola stazione: chi è chi, dove sono le piste e dove passa lo skibus.",
+        keywords: ["Albiez-le-Vieux", "Albiez-le-Jeune", "Albiez-Montrond", "stazione sciistica Albiez", "Montrond Savoia"],
+      },
+    },
+  },
+  {
     slug: "webcam-enneigement-albiez",
     stage: "preparer",
     date: "2026-12-07",
