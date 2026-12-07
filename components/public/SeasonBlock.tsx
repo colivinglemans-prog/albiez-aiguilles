@@ -93,7 +93,6 @@ export default function SeasonBlock({
             locale={locale}
             title={content.webcam.iframeTitle}
             caption={content.webcam.caption}
-            openLabel={content.webcam.openLabel}
             middayLabels={content.webcam.midday}
             liveLabel={content.webcam.live}
           />

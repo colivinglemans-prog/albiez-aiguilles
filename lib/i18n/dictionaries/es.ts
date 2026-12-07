@@ -184,7 +184,6 @@ export const es: Dictionary = {
           "La webcam del alto de Les Échaux graba la cima del telesilla que sale del pie de pistas de Le Mollard, el que tomará nada más salir de casa. Se distinguen la residencia Hameau des Aiguilles y el chalet del apartamento.",
         iframeTitle: "Webcam en directo desde lo alto de Les Échaux, Albiez-Montrond",
         caption: "Alto de Les Échaux, 1790 m, en la cima del telesilla más cercano al apartamento.",
-        openLabel: "Abrir la webcam en grande",
         midday: {
           today: "Es de noche en Albiez: aquí está la vista de hoy a mediodía.",
           yesterday: "Todavía es de noche en Albiez: aquí está la vista de ayer a mediodía.",

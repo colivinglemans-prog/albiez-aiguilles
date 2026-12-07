@@ -77,7 +77,6 @@ export default function Article() {
         locale="fr"
         title="Webcam en direct du haut des Échaux, Albiez-Montrond"
         caption="Haut des Échaux, 1 790 m, au sommet du télésiège le plus proche de l'appartement."
-        openLabel="Ouvrir la webcam en grand"
         middayLabels={MIDI}
         liveLabel="Voir le direct"
       />
@@ -90,7 +89,6 @@ export default function Article() {
         locale="fr"
         title="Webcam en direct du front de neige du Chef-Lieu, télésiège du Grand Loup, Albiez-Montrond"
         caption="Front de neige du Chef-Lieu, au départ du télésiège du Grand Loup."
-        openLabel="Ouvrir la webcam en grand"
         middayLabels={MIDI}
         liveLabel="Voir le direct"
       />

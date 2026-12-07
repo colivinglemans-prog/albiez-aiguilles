@@ -95,7 +95,6 @@ export interface SeasonContent<DistanceLabelKey extends string = string> {
     intro: string;
     iframeTitle: string;
     caption: string;
-    openLabel: string;
     midday: { today: string; yesterday: string };
     live: string;
     more: string;

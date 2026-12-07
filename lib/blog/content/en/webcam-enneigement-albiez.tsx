@@ -60,7 +60,6 @@ export default function Article() {
         locale="en"
         title="Live webcam at the top of Les Échaux, Albiez-Montrond"
         caption="Top of Les Échaux, 1,790 m, at the top of the chairlift closest to the apartment."
-        openLabel="Open the webcam full size"
         middayLabels={MIDDAY}
         liveLabel="Watch live"
       />
@@ -73,7 +72,6 @@ export default function Article() {
         locale="en"
         title="Live webcam at the Chef-Lieu snow front, Grand Loup chairlift, Albiez-Montrond"
         caption="Chef-Lieu snow front, at the bottom of the Grand Loup chairlift."
-        openLabel="Open the webcam full size"
         middayLabels={MIDDAY}
         liveLabel="Watch live"
       />

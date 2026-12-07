@@ -184,7 +184,6 @@ export const it: Dictionary = {
           "La webcam della cima delle Échaux riprende l'arrivo della seggiovia che parte dal fronte neve del Mollard, quella che prenderete appena usciti di casa. Si scorgono la residenza Hameau des Aiguilles e lo chalet dell'appartamento.",
         iframeTitle: "Webcam in diretta dalla cima delle Échaux, Albiez-Montrond",
         caption: "Cima delle Échaux, 1790 m, all'arrivo della seggiovia più vicina all'appartamento.",
-        openLabel: "Apri la webcam a schermo intero",
         midday: {
           today: "Ad Albiez è notte: ecco la vista di oggi a mezzogiorno.",
           yesterday: "Ad Albiez è ancora notte: ecco la vista di ieri a mezzogiorno.",

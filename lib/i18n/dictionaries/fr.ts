@@ -184,7 +184,6 @@ export const fr: Dictionary = {
           "La webcam du haut des Échaux filme le sommet du télésiège qui part du front de neige du Mollard, celui que vous prendrez en sortant de chez vous. On y aperçoit la résidence du Hameau des Aiguilles et le chalet de l'appartement.",
         iframeTitle: "Webcam en direct du haut des Échaux, Albiez-Montrond",
         caption: "Haut des Échaux, 1 790 m, au sommet du télésiège le plus proche de l'appartement.",
-        openLabel: "Ouvrir la webcam en grand",
         midday: {
           today: "Il fait nuit à Albiez : voici la vue d'aujourd'hui à midi.",
           yesterday: "Il fait encore nuit à Albiez : voici la vue d'hier à midi.",

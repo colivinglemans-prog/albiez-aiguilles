@@ -181,7 +181,6 @@ export const en: Dictionary = {
           "The Les Échaux webcam films the top of the chairlift that leaves from the Le Mollard snow front, the one you will take when you step out of the door. You can make out the Hameau des Aiguilles residence and the apartment's chalet.",
         iframeTitle: "Live webcam at the top of Les Échaux, Albiez-Montrond",
         caption: "Top of Les Échaux, 1,790 m, at the top of the chairlift closest to the apartment.",
-        openLabel: "Open the webcam full size",
         midday: {
           today: "It is night in Albiez: here is today's view at noon.",
           yesterday: "It is still night in Albiez: here is yesterday's view at noon.",

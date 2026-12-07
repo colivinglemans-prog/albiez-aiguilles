@@ -60,7 +60,6 @@ export default function Article() {
         locale="de"
         title="Live-Webcam an der Bergstation Les Échaux, Albiez-Montrond"
         caption="Bergstation Les Échaux, 1.790 m, am Gipfel des Sessellifts, der der Wohnung am nächsten ist."
-        openLabel="Webcam groß öffnen"
         middayLabels={MITTAG}
         liveLabel="Live ansehen"
       />
@@ -73,7 +72,6 @@ export default function Article() {
         locale="de"
         title="Live-Webcam an der Talstation im Chef-Lieu, Sessellift Grand Loup, Albiez-Montrond"
         caption="Talstation im Chef-Lieu, am Start des Sessellifts Grand Loup."
-        openLabel="Webcam groß öffnen"
         middayLabels={MITTAG}
         liveLabel="Live ansehen"
       />

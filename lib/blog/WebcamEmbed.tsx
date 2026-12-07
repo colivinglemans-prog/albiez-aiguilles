@@ -43,6 +43,9 @@ function parisNow(): ParisNow {
  * 9 h), par le paramètre `?date=AAAA-MM-JJ&time=HH:MM` de son lien de partage, et un lien
  * ramène au direct. Sans `middayLabels`, la webcam reste toujours en direct.
  *
+ * Pas de lien « ouvrir en grand » : un clic sur le lecteur affiche ses commandes, plein
+ * écran compris (`allowFullScreen`). Retiré le 2026-12-08 à la demande de l'hôte.
+ *
  * L'heure est celle du visiteur au moment où il lit, pas celle du build : l'iframe n'est
  * posée qu'après le montage (les pages du guide sont statiques). Avant, un cadre vide de
  * même taille, pour que la page ne saute pas.
@@ -52,7 +55,6 @@ export default function WebcamEmbed({
   locale,
   title,
   caption,
-  openLabel,
   middayLabels,
   liveLabel,
 }: {
@@ -60,8 +62,6 @@ export default function WebcamEmbed({
   locale: Locale;
   title: string;
   caption?: string;
-  /** Texte du lien qui ouvre la webcam dans un nouvel onglet. */
-  openLabel: string;
   /**
    * Annonce de la vue de midi, la nuit : `today` après 17 h, `yesterday` avant 9 h. Deux
    * chaînes et non une fonction : l'article est un composant serveur.
@@ -111,12 +111,7 @@ export default function WebcamEmbed({
       ) : (
         <div className="h-[420px] w-full rounded-xl bg-light-bg sm:h-[500px]" />
       )}
-      <figcaption className="mt-2 text-sm text-secondary">
-        {caption && <>{caption} </>}
-        <a href={live} target="_blank" rel="noopener noreferrer">
-          {openLabel}
-        </a>
-      </figcaption>
+      {caption && <figcaption className="mt-2 text-sm text-secondary">{caption}</figcaption>}
     </figure>
   );
 }

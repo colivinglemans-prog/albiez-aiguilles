@@ -59,7 +59,6 @@ export default function Article() {
         locale="es"
         title="Webcam en directo desde lo alto de Les Échaux, Albiez-Montrond"
         caption="Alto de Les Échaux, 1790 m, en la cima del telesilla más cercano al apartamento."
-        openLabel="Abrir la webcam en grande"
         middayLabels={MEDIODIA}
         liveLabel="Ver en directo"
       />
@@ -72,7 +71,6 @@ export default function Article() {
         locale="es"
         title="Webcam en directo del pie de pistas del Chef-Lieu, telesilla del Grand Loup, Albiez-Montrond"
         caption="Pie de pistas del Chef-Lieu, en la salida del telesilla del Grand Loup."
-        openLabel="Abrir la webcam en grande"
         middayLabels={MEDIODIA}
         liveLabel="Ver en directo"
       />

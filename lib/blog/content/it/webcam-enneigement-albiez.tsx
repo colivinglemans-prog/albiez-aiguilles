@@ -63,7 +63,6 @@ export default function Article() {
         locale="it"
         title="Webcam in diretta dalla cima delle Échaux, Albiez-Montrond"
         caption="Cima delle Échaux, 1790 m, all'arrivo della seggiovia più vicina all'appartamento."
-        openLabel="Apri la webcam a schermo intero"
         middayLabels={MEZZOGIORNO}
         liveLabel="Guarda in diretta"
       />
@@ -76,7 +75,6 @@ export default function Article() {
         locale="it"
         title="Webcam in diretta dal fronte neve del Chef-Lieu, seggiovia del Grand Loup, Albiez-Montrond"
         caption="Fronte neve del Chef-Lieu, alla partenza della seggiovia del Grand Loup."
-        openLabel="Apri la webcam a schermo intero"
         middayLabels={MEZZOGIORNO}
         liveLabel="Guarda in diretta"
       />
