@@ -29,12 +29,15 @@ export default function Article() {
         caption="Cima de Les Échaux, 1790 m, llegada del telesilla más cercano al apartamento."
         openLabel="Abrir la webcam en grande"
       />
-      <p>La segunda muestra el pie de pistas de Grand Loup.</p>
+      <p>
+        La segunda filma el otro pie de pistas de Albiez, en el pueblo (Chef-Lieu), de donde
+        sale el telesilla del Grand Loup.
+      </p>
       <WebcamEmbed
         src={PROPERTY.links.webcamFrontDeNeige}
         locale="es"
-        title="Webcam en directo en el pie de pistas de Grand Loup, Albiez-Montrond"
-        caption="Pie de pistas de Grand Loup."
+        title="Webcam en directo en el pie de pistas del Chef-Lieu, telesilla del Grand Loup, Albiez-Montrond"
+        caption="Pie de pistas del Chef-Lieu, salida del telesilla del Grand Loup."
         openLabel="Abrir la webcam en grande"
       />
       <p>

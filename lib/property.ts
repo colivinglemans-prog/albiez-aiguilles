@@ -277,7 +277,8 @@ export const PROPERTY = {
      */
     webcam: "https://app.webcam-hd.com/albiez/haut-echaux",
     /**
-     * Seconde webcam de la station (webcam-hd) : le front de neige du Grand Loup. Les deux
+     * Seconde webcam de la station (webcam-hd) : le front de neige du Chef-Lieu, au départ du
+     * télésiège du Grand Loup (l'autre front de neige est celui du Mollard, près de l'appartement). Les deux
      * caméras sont celles que la station intègre elle-même sur sa page « Webcams » (relevé
      * le 2026-12-07) ; webcam-hd ne dépose aucun cookie, d'où leur affichage direct dans
      * l'article `webcam-enneigement-albiez`.

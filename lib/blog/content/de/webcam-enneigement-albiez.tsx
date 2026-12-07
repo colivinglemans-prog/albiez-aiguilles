@@ -30,12 +30,15 @@ export default function Article() {
         caption="Gipfel der Échaux, 1.790 m, Bergstation des Sessellifts, der der Wohnung am nächsten liegt."
         openLabel="Webcam groß öffnen"
       />
-      <p>Die zweite zeigt die Talstation am Grand Loup.</p>
+      <p>
+        Die zweite filmt den anderen Pistenzugang von Albiez, im Ortskern (Chef-Lieu), wo der
+        Sessellift Grand Loup abfährt.
+      </p>
       <WebcamEmbed
         src={PROPERTY.links.webcamFrontDeNeige}
         locale="de"
-        title="Live-Webcam an der Talstation Grand Loup, Albiez-Montrond"
-        caption="Talstation Grand Loup."
+        title="Live-Webcam im Ortskern, Talstation des Sessellifts Grand Loup, Albiez-Montrond"
+        caption="Pistenzugang im Ortskern (Chef-Lieu), Talstation des Sessellifts Grand Loup."
         openLabel="Webcam groß öffnen"
       />
       <p>

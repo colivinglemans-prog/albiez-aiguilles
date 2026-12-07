@@ -30,12 +30,15 @@ export default function Article() {
         caption="Top of Les Échaux, 1,790 m, at the top of the chairlift closest to the apartment."
         openLabel="Open the webcam full size"
       />
-      <p>The second one shows the Grand Loup snow front.</p>
+      <p>
+        The second one films Albiez&apos;s other snow front, in the Chef-Lieu (the main
+        village), where the Grand Loup chairlift starts.
+      </p>
       <WebcamEmbed
         src={PROPERTY.links.webcamFrontDeNeige}
         locale="en"
-        title="Live webcam at the Grand Loup snow front, Albiez-Montrond"
-        caption="Grand Loup snow front."
+        title="Live webcam at the Chef-Lieu snow front, Grand Loup chairlift, Albiez-Montrond"
+        caption="Chef-Lieu snow front, at the bottom of the Grand Loup chairlift."
         openLabel="Open the webcam full size"
       />
       <p>

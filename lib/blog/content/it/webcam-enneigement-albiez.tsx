@@ -33,12 +33,15 @@ export default function Article() {
         caption="Cima delle Échaux, 1790 m, arrivo della seggiovia più vicina all'appartamento."
         openLabel="Apri la webcam a schermo intero"
       />
-      <p>La seconda mostra il fronte neve del Grand Loup.</p>
+      <p>
+        La seconda riprende l&apos;altro fronte neve di Albiez, in paese (Chef-Lieu), da dove
+        parte la seggiovia del Grand Loup.
+      </p>
       <WebcamEmbed
         src={PROPERTY.links.webcamFrontDeNeige}
         locale="it"
-        title="Webcam in diretta dal fronte neve del Grand Loup, Albiez-Montrond"
-        caption="Fronte neve del Grand Loup."
+        title="Webcam in diretta dal fronte neve del Chef-Lieu, seggiovia del Grand Loup, Albiez-Montrond"
+        caption="Fronte neve del Chef-Lieu, partenza della seggiovia del Grand Loup."
         openLabel="Apri la webcam a schermo intero"
       />
       <p>

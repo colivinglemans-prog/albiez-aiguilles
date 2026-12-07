@@ -13,7 +13,8 @@ import { formatPeriode, WINTER_OPENING } from "@/lib/seasons";
  *   aux Aplanes, pistes et remontées, damage, risque d'avalanche, routes. Hors saison, il
  *   garde les relevés de l'hiver passé ;
  * - snow-forecast.com : prévisions à 6 jours sur trois altitudes (l'outil de l'hôte) ;
- * - l'hôte : les Échaux sont le sommet du télésiège le plus proche de l'appartement.
+ * - l'hôte : les Échaux sont le sommet du télésiège le plus proche de l'appartement ;
+ *   deux fronts de neige, au Mollard et au Chef-Lieu, d'où part le télésiège du Grand Loup.
  * Dates d'ouverture : WINTER_OPENING, jamais recopiées.
  */
 export default function Article() {
@@ -41,12 +42,15 @@ export default function Article() {
         caption="Haut des Échaux, 1 790 m, au sommet du télésiège le plus proche de l'appartement."
         openLabel="Ouvrir la webcam en grand"
       />
-      <p>La seconde montre le front de neige du Grand Loup.</p>
+      <p>
+        La seconde filme l&apos;autre front de neige d&apos;Albiez, au Chef-Lieu, d&apos;où
+        part le télésiège du Grand Loup.
+      </p>
       <WebcamEmbed
         src={PROPERTY.links.webcamFrontDeNeige}
         locale="fr"
-        title="Webcam en direct du front de neige du Grand Loup, Albiez-Montrond"
-        caption="Front de neige du Grand Loup."
+        title="Webcam en direct du front de neige du Chef-Lieu, télésiège du Grand Loup, Albiez-Montrond"
+        caption="Front de neige du Chef-Lieu, au départ du télésiège du Grand Loup."
         openLabel="Ouvrir la webcam en grand"
       />
       <p>
