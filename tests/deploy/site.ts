@@ -50,6 +50,7 @@ function keyPages(locale: string): string[] {
     "/guide-arrivee",
     "/mentions-legales",
     "/sejour-longue-duree",
+    "/residence",
   ];
 }
 
@@ -113,6 +114,7 @@ const site = {
       `/${DEFAULT_LOCALE}/${SEASON_SLUGS[DEFAULT_LOCALE].ete}`,
       `/${DEFAULT_LOCALE}/guide`,
       `/${DEFAULT_LOCALE}/sejour-longue-duree`,
+      `/${DEFAULT_LOCALE}/residence`,
     ],
     facts: [
       { label: "surface", value: `${PROPERTY.areaM2} m²` },

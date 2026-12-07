@@ -49,7 +49,7 @@ describe("liens internes des articles du guide", () => {
         "activites",
       ],
       sellingPages,
-      forbidden: (l) => [`/${l}/tarifs`, `/${l}/guide-arrivee`, `/${l}/sejour-longue-duree`],
+      forbidden: (l) => [`/${l}/tarifs`, `/${l}/guide-arrivee`, `/${l}/sejour-longue-duree`, `/${l}/residence`],
     });
     expect(issues, formatBlogLinkIssues(issues)).toEqual([]);
   });

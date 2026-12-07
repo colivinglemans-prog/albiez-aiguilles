@@ -160,6 +160,43 @@ export interface LongStayContent {
   seo: { title: string; description: string; keywords: string[] };
 }
 
+/**
+ * La page de la résidence (`/{locale}/residence`).
+ *
+ * Comme la page de séjour longue durée : hors navigation et hors index du guide, mais au
+ * sitemap. Elle répond à qui cherche « Hameau des Aiguilles » et corrige ce que d'anciens
+ * annuaires répètent encore (Mona Lisa, Maeva, la piscine). C'est la **seule** page du site
+ * où VVF et Maeva sont nommés (décision de l'hôte, 2026-12-07).
+ */
+export interface ResidenceContent {
+  heading: string;
+  intro: string;
+  ownersTitle: string;
+  ownersIntro: string;
+  /** Les façons dont les propriétaires louent (ou non) leur appartement. */
+  ownersItems: string[];
+  managersTitle: string;
+  managersText: string;
+  poolTitle: string;
+  poolText: string;
+  onSiteTitle: string;
+  onSiteItems: string[];
+  flatTitle: string;
+  /** Texte alternatif de la photo de la résidence. */
+  photoAlt: string;
+  /** Introduction de la liste des atouts de l'appartement. */
+  flatText: string;
+  /** Les atouts de l'appartement : chacun figure dans `llms.txt` (jamais de Wi-Fi). */
+  flatItems: string[];
+  /** Où le louer : en direct d'abord. */
+  flatBooking: string;
+  /** Lien vers l'accueil (l'appartement). */
+  flatCta: string;
+  /** Lien vers le calendrier de réservation directe. */
+  bookingCta: string;
+  seo: { title: string; description: string; keywords: string[] };
+}
+
 export interface Dictionary {
   header: {
     home: string;
@@ -459,6 +496,7 @@ export interface Dictionary {
     tagline: string;
   };
   longStay: LongStayContent;
+  residence: ResidenceContent;
   legal: {
     title: string;
     /** Meta description (Bing : 120 à 155 caractères). */

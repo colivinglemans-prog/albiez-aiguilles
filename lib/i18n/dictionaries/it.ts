@@ -749,6 +749,53 @@ export const it: Dictionary = {
       ],
     },
   },
+  residence: {
+    heading: "La residenza Le Hameau des Aiguilles ad Albiez-Montrond",
+    intro: "La residenza Le Hameau des Aiguilles si trova al Col du Mollard, chemin du Châtel, ad Albiez-Montrond (73300), di fronte alle Aiguilles d'Arves. È a 250 m dai negozi. È composta da 24 chalet tipici, ciascuno con diversi appartamenti, sul fianco di una collina attraversata da una strada con il suo parcheggio.",
+    ownersTitle: "165 appartamenti, tutti di privati",
+    ownersIntro: "I 165 appartamenti della residenza appartengono tutti a privati. Ogni proprietario sceglie come affittare il proprio appartamento:",
+    ownersItems: [
+      "circa 70 proprietari ne hanno affidato la gestione a VVF, che li affitta con il nome «Résidence Albiez-Montrond Maurienne»;",
+      "gli altri lo gestiscono da soli: alcuni lo affittano su Airbnb o Booking, altri direttamente;",
+      "altri ancora non lo affittano e lo tengono per sé, per i parenti e gli amici."
+    ],
+    managersTitle: "Mona Lisa e Maeva non gestiscono più la residenza",
+    managersText: "I nomi «Résidence Mona Lisa» e «Maeva» compaiono ancora in vecchi elenchi, pagine di prenotazione e vecchie recensioni. Nessuno dei due gestori opera più nella residenza: i proprietari che oggi affidano la gestione del proprio appartamento lo fanno a VVF. Non è più possibile prenotare tramite Mona Lisa o Maeva.",
+    poolTitle: "La piscina è chiusa",
+    poolText: "La piscina della residenza è fuori servizio da diversi anni: non è più a norma e non sono previsti lavori. Alcune schede online la mostrano ancora.",
+    onSiteTitle: "Sul posto",
+    onSiteItems: [
+      "Parcheggio esterno gratuito.",
+      "Spazi verdi intorno agli chalet, dove i bambini giocano e d'inverno vanno in slittino.",
+      "Nessun parco giochi nella residenza: il più vicino è al lago del Mollard, a 350 m."
+    ],
+    flatTitle: "Il nostro appartamento nella residenza",
+    photoAlt: "Gli chalet della residenza Le Hameau des Aiguilles sotto la neve, ad Albiez-Montrond",
+    flatText: "Il nostro appartamento occupa il 2° e ultimo piano di uno degli chalet. Ecco cosa vi trovano i nostri ospiti:",
+    flatItems: [
+      "Una vista aperta sulle Aiguilles d'Arves dal balcone esposto a sud-est.",
+      "Tutto a piedi: il fronte neve, le piste, la Scuola di Sci Francese (ESF) e il supermercato a 250 m, il lago del Mollard a pochi minuti.",
+      "Pensato per 4, fino a 6 persone: una camera chiusa, un angolo montagna con letti a castello e un divano letto estraibile.",
+      "Una cucina completa con lavastoviglie e macchina Nespresso, e tutto per raclette, fonduta, crêpes e pierrade (pietra ollare).",
+      "Un armadietto per gli sci privato sul pianerottolo, accanto alla porta, con slittini per i bambini.",
+      "Un kit bebè su richiesta: lettino da viaggio, seggiolone e slittino per neonati."
+    ],
+    flatBooking: "Lo affittiamo direttamente, e anche su Airbnb e Booking.",
+    flatCta: "Scopri l'appartamento",
+    bookingCta: "Vedi le disponibilità e prenota",
+    seo: {
+      title: "Residenza Le Hameau des Aiguilles, Albiez-Montrond | Albiez",
+      description: "La residenza Hameau des Aiguilles al Col du Mollard: 24 chalet, 165 appartamenti di privati, gestione VVF, piscina chiusa, senza più Mona Lisa né Maeva.",
+      keywords: [
+        "Hameau des Aiguilles Albiez",
+        "residenza Hameau des Aiguilles",
+        "Chalets du Hameau des Aiguilles",
+        "Mona Lisa Albiez-Montrond",
+        "VVF Albiez-Montrond"
+      ]
+    }
+  },
+
   legal: {
     title: "Note legali",
     description:

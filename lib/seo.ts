@@ -56,6 +56,11 @@ export const blogPath = sectionPath("guide");
  */
 export const longStayPath = sectionPath("sejour-longue-duree");
 export const conditionsPath = sectionPath("conditions");
+/**
+ * Page de la résidence : hors navigation, au sitemap, comme `longStayPath`. Elle répond à
+ * « Hameau des Aiguilles » et corrige les anciens annuaires (Mona Lisa, Maeva, piscine).
+ */
+export const residencePath = sectionPath("residence");
 /** Page « Tarifs » : la grille des prix exacts des semaines à venir (slug commun aux 5 langues). */
 export const pricesPath = sectionPath("tarifs");
 

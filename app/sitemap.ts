@@ -49,6 +49,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: alternates((l) => `/${l}/sejour-longue-duree`),
     });
 
+    // La page de la résidence : même cas que la précédente, liée depuis nulle part.
+    entries.push({
+      url: `${SITE_URL}/${locale}/residence`,
+      changeFrequency: "yearly",
+      priority: 0.5,
+      alternates: alternates((l) => `/${l}/residence`),
+    });
+
     // Tarifs : la grille des prix exacts, lue par les assistants IA (qui ne lisent pas le
     // calendrier). Sans `lastModified` : les prix changent sans que la page change de nature.
     entries.push({
