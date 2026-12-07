@@ -771,7 +771,7 @@ export const en: Dictionary = {
       },
       escalier: {
         title: "The staircase along the pool",
-        text: "Facing the containers, climb the staircase that runs along the swimming pool (currently under renovation).",
+        text: "Facing the containers, climb the staircase that runs along the swimming pool (out of service).",
       },
       chalet: {
         title: "The chalet",

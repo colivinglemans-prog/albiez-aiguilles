@@ -789,7 +789,7 @@ export const fr: Dictionary = {
       },
       escalier: {
         title: "L'escalier le long de la piscine",
-        text: "En face des conteneurs, montez l'escalier qui longe la piscine (actuellement en rénovation).",
+        text: "En face des conteneurs, montez l'escalier qui longe la piscine (hors service).",
       },
       chalet: {
         title: "Le chalet",

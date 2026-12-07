@@ -794,7 +794,7 @@ export const de: Dictionary = {
       },
       escalier: {
         title: "Die Treppe am Schwimmbad",
-        text: "Gegenüber den Containern steigen Sie die Treppe hinauf, die am Schwimmbad vorbeiführt (derzeit in Renovierung).",
+        text: "Gegenüber den Containern steigen Sie die Treppe hinauf, die am Schwimmbad vorbeiführt (außer Betrieb).",
       },
       chalet: {
         title: "Das Chalet",

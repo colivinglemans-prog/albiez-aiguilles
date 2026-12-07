@@ -793,7 +793,7 @@ export const it: Dictionary = {
       },
       escalier: {
         title: "La scala lungo la piscina",
-        text: "Di fronte ai contenitori, salite la scala che costeggia la piscina (attualmente in ristrutturazione).",
+        text: "Di fronte ai contenitori, salite la scala che costeggia la piscina (fuori servizio).",
       },
       chalet: {
         title: "Lo chalet",
