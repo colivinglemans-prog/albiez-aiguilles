@@ -175,6 +175,20 @@ export const it: Dictionary = {
         caption:
           "La freccia indica l'appartamento: l'accesso alle piste, la scuola di sci e i negozi sono a 250 metri.",
       },
+      webcam: {
+        title: "La neve in diretta, proprio sopra l'appartamento",
+        intro:
+          "La webcam della cima delle Échaux riprende l'arrivo della seggiovia che parte dal fronte neve del Mollard, quella che prenderete appena usciti di casa. Si scorgono la residenza Hameau des Aiguilles e lo chalet dell'appartamento.",
+        iframeTitle: "Webcam in diretta dalla cima delle Échaux, Albiez-Montrond",
+        caption: "Cima delle Échaux, 1790 m, all'arrivo della seggiovia più vicina all'appartamento.",
+        openLabel: "Apri la webcam a schermo intero",
+        midday: {
+          today: "Ad Albiez è notte: ecco la vista di oggi a mezzogiorno.",
+          yesterday: "Ad Albiez è ancora notte: ecco la vista di ieri a mezzogiorno.",
+        },
+        live: "Guarda in diretta",
+        more: "Altezza della neve, piste aperte e previsioni a 6 giorni",
+      },
       seo: {
         title:
           "Settimana bianca Albiez-Montrond — 6 persone a 250 m dalle piste",

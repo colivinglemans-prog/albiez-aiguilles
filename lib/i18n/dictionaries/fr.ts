@@ -175,6 +175,20 @@ export const fr: Dictionary = {
         caption:
           "La flèche indique l'appartement : le front de neige, l'ESF et les commerces sont à 250 mètres.",
       },
+      webcam: {
+        title: "La neige en direct, au-dessus de l'appartement",
+        intro:
+          "La webcam du haut des Échaux filme le sommet du télésiège qui part du front de neige du Mollard, celui que vous prendrez en sortant de chez vous. On y aperçoit la résidence du Hameau des Aiguilles et le chalet de l'appartement.",
+        iframeTitle: "Webcam en direct du haut des Échaux, Albiez-Montrond",
+        caption: "Haut des Échaux, 1 790 m, au sommet du télésiège le plus proche de l'appartement.",
+        openLabel: "Ouvrir la webcam en grand",
+        midday: {
+          today: "Il fait nuit à Albiez : voici la vue d'aujourd'hui à midi.",
+          yesterday: "Il fait encore nuit à Albiez : voici la vue d'hier à midi.",
+        },
+        live: "Voir le direct",
+        more: "Hauteur de neige, pistes ouvertes et prévisions à 6 jours",
+      },
       seo: {
         title:
           "Location ski Albiez-Montrond — 6 personnes à 250 m des pistes",

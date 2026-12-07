@@ -172,6 +172,20 @@ export const en: Dictionary = {
         caption:
           "The arrow marks the apartment: the foot of the slopes, the ski school and the shops are 250 metres away.",
       },
+      webcam: {
+        title: "The snow live, right above the apartment",
+        intro:
+          "The Les Échaux webcam films the top of the chairlift that leaves from the Le Mollard snow front, the one you will take when you step out of the door. You can make out the Hameau des Aiguilles residence and the apartment's chalet.",
+        iframeTitle: "Live webcam at the top of Les Échaux, Albiez-Montrond",
+        caption: "Top of Les Échaux, 1,790 m, at the top of the chairlift closest to the apartment.",
+        openLabel: "Open the webcam full size",
+        midday: {
+          today: "It is night in Albiez: here is today's view at noon.",
+          yesterday: "It is still night in Albiez: here is yesterday's view at noon.",
+        },
+        live: "Watch live",
+        more: "Snow depth, open slopes and 6-day forecast",
+      },
       seo: {
         title: "Ski rental Albiez-Montrond — apartment for 6, 250 m from slopes",
         description:

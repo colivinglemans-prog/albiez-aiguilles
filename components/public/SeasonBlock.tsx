@@ -3,7 +3,8 @@ import Link from "next/link";
 import { getDictionary, LOCALE_META } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { listPhotos, getPhoto } from "@/lib/photos";
-import { SEASON_BANNER_PHOTOS, PISTE_MAP_PHOTO, RESORT } from "@/lib/property";
+import { SEASON_BANNER_PHOTOS, PISTE_MAP_PHOTO, PROPERTY, RESORT } from "@/lib/property";
+import WebcamEmbed from "@/lib/blog/WebcamEmbed";
 import type { Season } from "@/lib/seasons";
 import SeasonSwitch from "./SeasonSwitch";
 import DistanceStrip from "./DistanceStrip";
@@ -82,6 +83,29 @@ export default function SeasonBlock({
           <DistanceStrip season={season} />
         )}
       </Section>
+
+      {/* La webcam des Échaux juste après le plan : le plan dit où sont les pistes, la
+          webcam montre la neige qui y est aujourd'hui. Hiver seulement. */}
+      {content.webcam && (
+        <Section className="!pt-0">
+          <SectionTitle title={content.webcam.title} subtitle={content.webcam.intro} />
+          <WebcamEmbed
+            src={PROPERTY.links.webcam}
+            locale={locale}
+            title={content.webcam.iframeTitle}
+            caption={content.webcam.caption}
+            openLabel={content.webcam.openLabel}
+            middayLabels={content.webcam.midday}
+            liveLabel={content.webcam.live}
+          />
+          <Link
+            href={`/${locale}/guide/webcam-enneigement-albiez`}
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+          >
+            {content.webcam.more} →
+          </Link>
+        </Section>
+      )}
 
       {/* La photo qui présente la station elle-même, plutôt que l'appartement.
           Seul endroit avec le hero où une photo est plafonnée en hauteur : au format

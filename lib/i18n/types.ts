@@ -86,6 +86,20 @@ export interface SeasonContent<DistanceLabelKey extends string = string> {
    * c'est la preuve du « front de neige à 250 m », qui n'a pas d'équivalent l'été.
    */
   pisteMap?: { title: string; caption: string };
+  /**
+   * Webcam du haut des Échaux (`PROPERTY.links.webcam`), sommet du télésiège le plus proche
+   * de l'appartement. Hiver seulement. `more` renvoie vers l'article webcams et enneigement.
+   */
+  webcam?: {
+    title: string;
+    intro: string;
+    iframeTitle: string;
+    caption: string;
+    openLabel: string;
+    midday: { today: string; yesterday: string };
+    live: string;
+    more: string;
+  };
   seo: {
     title: string;
     description: string;

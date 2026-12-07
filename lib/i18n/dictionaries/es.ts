@@ -175,6 +175,20 @@ export const es: Dictionary = {
         caption:
           "La flecha señala el apartamento: el acceso a pistas, la escuela de esquí y las tiendas están a 250 metros.",
       },
+      webcam: {
+        title: "La nieve en directo, justo encima del apartamento",
+        intro:
+          "La webcam del alto de Les Échaux graba la cima del telesilla que sale del pie de pistas de Le Mollard, el que tomará nada más salir de casa. Se distinguen la residencia Hameau des Aiguilles y el chalet del apartamento.",
+        iframeTitle: "Webcam en directo desde lo alto de Les Échaux, Albiez-Montrond",
+        caption: "Alto de Les Échaux, 1790 m, en la cima del telesilla más cercano al apartamento.",
+        openLabel: "Abrir la webcam en grande",
+        midday: {
+          today: "Es de noche en Albiez: aquí está la vista de hoy a mediodía.",
+          yesterday: "Todavía es de noche en Albiez: aquí está la vista de ayer a mediodía.",
+        },
+        live: "Ver en directo",
+        more: "Altura de nieve, pistas abiertas y previsión a 6 días",
+      },
       seo: {
         title:
           "Alquiler esquí Albiez-Montrond — 6 personas a 250 m de las pistas",

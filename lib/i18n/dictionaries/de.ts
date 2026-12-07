@@ -175,6 +175,20 @@ export const de: Dictionary = {
         caption:
           "Der Pfeil markiert die Wohnung: Pistenzugang, Skischule und Geschäfte liegen 250 Meter entfernt.",
       },
+      webcam: {
+        title: "Der Schnee live, direkt über der Wohnung",
+        intro:
+          "Die Webcam an der Bergstation Les Échaux filmt den Gipfel des Sessellifts, der an der Talstation Le Mollard startet – der Lift, den Sie direkt vor der Haustür nehmen. Man erkennt darauf die Residenz Hameau des Aiguilles und das Chalet der Wohnung.",
+        iframeTitle: "Live-Webcam an der Bergstation Les Échaux, Albiez-Montrond",
+        caption: "Bergstation Les Échaux, 1.790 m, am Gipfel des Sessellifts, der der Wohnung am nächsten ist.",
+        openLabel: "Webcam groß öffnen",
+        midday: {
+          today: "In Albiez ist es Nacht: Hier ist die Aussicht von heute Mittag.",
+          yesterday: "In Albiez ist es noch Nacht: Hier ist die Aussicht von gestern Mittag.",
+        },
+        live: "Live ansehen",
+        more: "Schneehöhe, geöffnete Pisten und Vorhersage für 6 Tage",
+      },
       seo: {
         title:
           "Skiurlaub Albiez-Montrond — Wohnung für 6, 250 m zur Piste",
