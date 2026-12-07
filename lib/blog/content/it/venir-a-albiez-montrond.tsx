@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROPERTY } from "@/lib/property";
 
 /* Fonti e date di verifica: vedere la versione francese di questo articolo. */
 export default function Article() {
@@ -59,7 +60,7 @@ export default function Article() {
       <p>
         La linea S33 di Cars Région collega l&apos;autostazione di Saint-Jean-de-Maurienne, in
         coincidenza con i treni, ad Albiez-Montrond. Attraversa il paese e poi sale al Mollard.
-        Scendete alla fermata <strong>Le Col du Mollard</strong>: è a 250 m
+        Scendete alla fermata <strong>Le Col du Mollard</strong>: è a 250 m{" "}
         <Link href="/it">dall&apos;appartamento</Link>.
       </p>
       <p>
@@ -131,7 +132,13 @@ export default function Article() {
       <p>
         Una volta all&apos;appartamento, l&apos;auto può restare parcheggiata tutta la
         settimana. In inverno, il fronte neve, le piste, la Scuola di Sci Francese (ESF), i noleggi sci e il supermercato sono <strong>a 250 m a piedi</strong>: nessuna
-        navetta necessaria. In estate, il lago del Mollard è a 350 m e il centro equestre a
+        navetta per sciare.{" "}
+        <a href={PROPERTY.links.skibus} target="_blank" rel="noopener noreferrer">
+          Lo skibus
+        </a>{" "}
+        gratuito, che collega la parte bassa del paese, il Chef-Lieu e il Mollard, serve invece
+        per raggiungere il cinema e la sala delle feste, per le serate organizzate dalla squadra
+        di animazione di Albiez. In estate, il lago del Mollard è a 350 m e il centro equestre a
         300 m.
       </p>
       <p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROPERTY } from "@/lib/property";
 
 /* Fuentes y fechas de verificación: ver la versión francesa de este artículo. */
 export default function Article() {
@@ -129,7 +130,13 @@ export default function Article() {
         Una vez en el apartamento, el coche puede quedarse aparcado toda la semana. En
         invierno, el pie de pistas, las pistas, la Escuela de Esquí Francesa (ESF), las
         tiendas de alquiler de esquís y el supermercado están <strong>a 250 m a pie</strong>:
-        no hace falta ningún autobús. En verano, el lago del Mollard está a 350 m y el centro
+        no hace falta ningún autobús para esquiar. En cambio,{" "}
+        <a href={PROPERTY.links.skibus} target="_blank" rel="noopener noreferrer">
+          el skibus
+        </a>{" "}
+        gratuito, que une la parte baja del pueblo, el Chef-Lieu y Le Mollard, sirve para ir al
+        cine y a la sala de fiestas, a las veladas que organiza el equipo de animación de
+        Albiez. En verano, el lago del Mollard está a 350 m y el centro
         ecuestre a 300 m.
       </p>
       <p>

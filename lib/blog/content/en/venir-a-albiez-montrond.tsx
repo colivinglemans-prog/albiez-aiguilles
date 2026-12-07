@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROPERTY } from "@/lib/property";
 
 /* Sources and verification dates: see the French version of this article. */
 export default function Article() {
@@ -133,7 +134,14 @@ export default function Article() {
       <p>
         Once you reach the apartment, the car can stay parked all week. In winter, the snow
         front, the slopes, the French ski school (ESF), the ski rental shops and the
-        supermarket are <strong>a 250 m walk away</strong>: no shuttle needed. In summer, the
+        supermarket are <strong>a 250 m walk away</strong>: you need no shuttle to ski.
+        The free{" "}
+        <a href={PROPERTY.links.skibus} target="_blank" rel="noopener noreferrer">
+          ski bus
+        </a>
+        , which links the lower village, the Chef-Lieu and the Mollard, is handy for getting to
+        the cinema and the village hall for the evenings run by the Albiez entertainment team.
+        In summer, the
         Mollard lake is 350 m away and the riding centre 300 m.
       </p>
       <p>

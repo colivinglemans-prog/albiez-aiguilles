@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROPERTY } from "@/lib/property";
 
 /* Quellen und Prüfdaten: siehe die französische Fassung dieses Artikels. */
 export default function Article() {
@@ -136,7 +137,13 @@ export default function Article() {
       <p>
         Ist man einmal in der Wohnung, kann das Auto die ganze Woche stehen bleiben. Im Winter
         sind Pistenzugang, Pisten, die Skischule ESF, die Skiverleihgeschäfte und der Supermarkt{" "}
-        <strong>250 m zu Fuß</strong> entfernt: kein Shuttle nötig. Im Sommer liegt der See
+        <strong>250 m zu Fuß</strong> entfernt: Zum Skifahren braucht man keinen Shuttle.{" "}
+        <a href={PROPERTY.links.skibus} target="_blank" rel="noopener noreferrer">
+          Der kostenlose Skibus
+        </a>
+        , der das untere Dorf, den Chef-Lieu und Le Mollard verbindet, bringt Sie dagegen zum
+        Kino und zum Festsaal, zu den Abendveranstaltungen des Animationsteams von Albiez. Im
+        Sommer liegt der See
         am Mollard 350 m entfernt, das Reitzentrum 300 m.
       </p>
       <p>

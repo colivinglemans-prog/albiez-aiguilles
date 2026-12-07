@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROPERTY } from "@/lib/property";
 
 /*
  * Sources relevées le 6 décembre 2026 :
@@ -145,8 +146,14 @@ export default function Article() {
       <p>
         Une fois à l&apos;appartement, la voiture peut rester garée toute la semaine.
         L&apos;hiver, le front de neige, les pistes, l&apos;École du Ski Français, les loueurs
-        de skis et le supermarché sont <strong>à 250 m à pied</strong> : aucune navette
-        n&apos;est nécessaire. L&apos;été, le lac du Mollard est à 350 m et le centre équestre à
+        de skis et le supermarché sont <strong>à 250 m à pied</strong> : pas besoin de
+        navette pour skier.{" "}
+        <a href={PROPERTY.links.skibus} target="_blank" rel="noopener noreferrer">
+          Le skibus
+        </a>{" "}
+        gratuit, qui relie le bas du village, le Chef-Lieu et le Mollard, sert en revanche à
+        rejoindre le cinéma et la salle des fêtes pour les soirées organisées par l&apos;équipe
+        d&apos;animation d&apos;Albiez. L&apos;été, le lac du Mollard est à 350 m et le centre équestre à
         300 m.
       </p>
       <p>
