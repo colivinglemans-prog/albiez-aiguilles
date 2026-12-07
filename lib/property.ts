@@ -305,6 +305,16 @@ export const PROPERTY = {
     skibus:
       "https://www.maurienne.fr/fr/il4-commerces,services_i5671233-navette-skibus-bas-du-village-chef-lieu-mollard.aspx",
     /**
+     * Visite de l'usine à neige du Plan d'eau (lac du Mollard), tous les jeudis de l'hiver à
+     * 14 h, gratuite, réservation aux caisses des remontées avant le mercredi midi. Fiche
+     * Explore Maurienne, relevée le 2026-12-08.
+     */
+    snowFactoryVisit:
+      "https://www.explore-maurienne.com/agenda/visite-de-lusine-a-neige-albiez-montrond-fr-6137623/",
+    /** Étude ClimSnow de la commune (27/04/2024) : neige de culture, fiabilité de l'enneigement. */
+    climSnowStudy:
+      "https://albiez-montrond.fr/images/20240705_021._A6_2024_ClimSnow_Albiez-avec_compression.pdf",
+    /**
      * Groupe Facebook « Albiez ... vos plus beaux clichés ! » — habitants et habitués y
      * publient l'état de la neige et des sentiers bien avant les bulletins officiels.
      */

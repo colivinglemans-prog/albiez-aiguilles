@@ -42,6 +42,13 @@ import {
 type ContentLoader = () => Promise<{ default: React.ComponentType }>;
 
 const CONTENT: Record<string, Record<Locale, ContentLoader>> = {
+  "neige-de-culture-albiez": {
+    fr: () => import("@/lib/blog/content/fr/neige-de-culture-albiez"),
+    en: () => import("@/lib/blog/content/en/neige-de-culture-albiez"),
+    de: () => import("@/lib/blog/content/de/neige-de-culture-albiez"),
+    es: () => import("@/lib/blog/content/es/neige-de-culture-albiez"),
+    it: () => import("@/lib/blog/content/it/neige-de-culture-albiez"),
+  },
   "albiez-le-vieux-albiez-le-jeune-montrond": {
     fr: () => import("@/lib/blog/content/fr/albiez-le-vieux-albiez-le-jeune-montrond"),
     en: () => import("@/lib/blog/content/en/albiez-le-vieux-albiez-le-jeune-montrond"),

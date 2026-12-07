@@ -88,6 +88,53 @@ export interface BlogPostMeta {
  */
 export const BLOG_POSTS: BlogPostMeta[] = [
   {
+    slug: "neige-de-culture-albiez",
+    stage: "sur-place",
+    date: "2026-12-08",
+    // Sources : étude ClimSnow de la commune (2024), fiche Explore Maurienne de la visite de
+    // l'usine à neige, l'hôte (lac du Mollard = retenue, deux ESF). Couverture : le lac du
+    // Mollard enneigé, photo d'Alain Bonnet (même post que les articles webcams et neige
+    // avant l'ouverture), choix de l'hôte du 2026-12-08.
+    image: "blog/lac-du-mollard-neige-novembre-2026-alain-bonnet.jpg",
+    imageCredit: {
+      author: "Alain Bonnet",
+      sourceUrl: "https://www.facebook.com/groups/283454530351173/posts/1394513085911973/",
+    },
+    season: "hiver",
+    locales: {
+      fr: {
+        title: "La neige de culture à Albiez, et la visite de l'usine à neige",
+        description: "Un tiers des pistes d'Albiez-Montrond est équipé en neige de culture, alimentée par le lac du Mollard. Où elle est produite, ce qu'elle garantit, et la visite gratuite de l'usine à neige le jeudi.",
+        excerpt: "Où la station fabrique sa neige, d'où vient l'eau, ce que ça garantit vraiment, et la visite gratuite de l'usine à neige le jeudi après-midi.",
+        keywords: ["neige de culture Albiez", "usine à neige Albiez-Montrond", "enneigeurs Albiez", "lac du Mollard retenue", "visite usine à neige"],
+      },
+      en: {
+        title: "Snowmaking in Albiez, and the snow factory visit",
+        description: "A third of the pistes in Albiez-Montrond are equipped for snowmaking, fed by the Mollard lake. Where the snow is made, what it guarantees, and the free Thursday visit of the snow factory.",
+        excerpt: "Where the resort makes its snow, where the water comes from, what it really guarantees, and the free snow factory visit on Thursday afternoons.",
+        keywords: ["Albiez snowmaking", "Albiez-Montrond snow factory", "snow cannons Albiez", "Albiez snow guarantee", "Mollard lake reservoir"],
+      },
+      de: {
+        title: "Beschneiung in Albiez und Besuch der Schneefabrik",
+        description: "Ein Drittel der Pisten von Albiez-Montrond ist beschneit, gespeist aus dem See von Le Mollard. Wo der Schnee entsteht, was er garantiert und die kostenlose Führung durch die Schneefabrik am Donnerstag.",
+        excerpt: "Wo das Skigebiet seinen Schnee macht, woher das Wasser kommt, was das wirklich garantiert, und die kostenlose Führung durch die Schneefabrik am Donnerstagnachmittag.",
+        keywords: ["Beschneiung Albiez", "Schneefabrik Albiez-Montrond", "Schneekanonen Albiez", "Schneesicherheit Albiez", "See Le Mollard Speicherbecken"],
+      },
+      es: {
+        title: "La nieve de cultivo en Albiez y la visita a la fábrica de nieve",
+        description: "Un tercio de las pistas de Albiez-Montrond tiene nieve de cultivo, alimentada por el lago de Le Mollard. Dónde se produce, qué garantiza y la visita gratuita a la fábrica de nieve los jueves.",
+        excerpt: "Dónde fabrica la estación su nieve, de dónde viene el agua, qué garantiza de verdad y la visita gratuita a la fábrica de nieve el jueves por la tarde.",
+        keywords: ["nieve de cultivo Albiez", "fábrica de nieve Albiez-Montrond", "cañones de nieve Albiez", "nieve garantizada Albiez", "lago de Le Mollard embalse"],
+      },
+      it: {
+        title: "La neve programmata ad Albiez e la visita alla fabbrica della neve",
+        description: "Un terzo delle piste di Albiez-Montrond è coperto da neve programmata, alimentata dal lago del Mollard. Dove viene prodotta, cosa garantisce e la visita gratuita alla fabbrica della neve il giovedì.",
+        excerpt: "Dove la stazione fabbrica la sua neve, da dove arriva l'acqua, cosa garantisce davvero e la visita gratuita alla fabbrica della neve il giovedì pomeriggio.",
+        keywords: ["neve programmata Albiez", "fabbrica della neve Albiez-Montrond", "cannoni da neve Albiez", "innevamento Albiez", "lago del Mollard bacino"],
+      },
+    },
+  },
+  {
     slug: "albiez-le-vieux-albiez-le-jeune-montrond",
     stage: "reserver",
     date: "2026-12-08",
