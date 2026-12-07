@@ -1,11 +1,42 @@
 import Link from "next/link";
-import SnowForecast from "@/lib/blog/SnowForecast";
+import SnowForecast, { type SnowForecastLabels } from "@/lib/blog/SnowForecast";
+import StationBulletin, { type StationBulletinLabels } from "@/lib/blog/StationBulletin";
 import WebcamEmbed from "@/lib/blog/WebcamEmbed";
 import { LOCALE_META } from "@/lib/i18n/locales";
 import { PROPERTY } from "@/lib/property";
 import { formatPeriode, WINTER_OPENING } from "@/lib/seasons";
 
 /* Fuentes: ver la versión francesa de este artículo. */
+const MEDIODIA = {
+  today: "Es de noche en Albiez: aquí está la vista de hoy a mediodía.",
+  yesterday: "Todavía es de noche en Albiez: aquí está la vista de ayer a mediodía.",
+};
+
+const BULLETIN: StationBulletinLabels = {
+  updated: "Parte de nieve de la estación actualizado el",
+  depth: "Nieve en el suelo",
+  lastSnowfall: "Última nevada",
+  avalanche: "Riesgo de aludes",
+  lifts: "Remontes abiertos",
+  slopes: "Pistas abiertas",
+  colors: { green: "verdes", blue: "azules", red: "rojas", black: "negras" },
+  closed: "La estación está cerrada: las pistas y remontes abiertos aparecerán aquí en cuanto abra.",
+  loading: "Leyendo el parte de nieve de la estación…",
+  error: "El parte de nieve de la estación no se ha podido leer por ahora: sigue disponible en su web, en el enlace de abajo.",
+  source: "Ver el parte de nieve completo de la estación",
+};
+
+const PREVISION: SnowForecastLabels = {
+  altitude: "Altitud",
+  legend: "❄ nieve prevista en cm · ☂ lluvia en mm",
+  snow: "nieve",
+  rain: "lluvia",
+  loading: "Cargando la previsión…",
+  error: "La previsión no se ha podido cargar por ahora: sigue disponible en snow-forecast.com, en el enlace de abajo.",
+  credit: "Previsión de Open-Meteo",
+  more: "Previsión detallada en snow-forecast.com",
+};
+
 export default function Article() {
   const { du, au } = formatPeriode(LOCALE_META.es.bcp47, WINTER_OPENING.from, WINTER_OPENING.to);
   return (
@@ -18,59 +49,55 @@ export default function Article() {
 
       <h2>Las webcams de Albiez en directo</h2>
       <p>
-        La primera filma desde la <strong>cima de Les Échaux</strong>, a 1790 m: es la llegada
-        del telesilla de Les Échaux, que sale del pie de pistas de Le Mollard, el más cercano
-        al apartamento. Lo que ve aquí es la nieve que esquiará al salir de casa.
+        La primera graba desde lo <strong>alto de Les Échaux</strong>, a 1790 m: es la cima del
+        telesilla de Les Échaux, que sale del pie de pistas de Le Mollard, el más cercano al
+        apartamento. Lo que ve aquí es la nieve que esquiará nada más salir de casa. Incluso se
+        distinguen la residencia Hameau des Aiguilles y el chalet del apartamento.
       </p>
       <WebcamEmbed
         src={PROPERTY.links.webcam}
         locale="es"
-        title="Webcam en directo en la cima de Les Échaux, Albiez-Montrond"
-        caption="Cima de Les Échaux, 1790 m, llegada del telesilla más cercano al apartamento."
+        title="Webcam en directo desde lo alto de Les Échaux, Albiez-Montrond"
+        caption="Alto de Les Échaux, 1790 m, en la cima del telesilla más cercano al apartamento."
         openLabel="Abrir la webcam en grande"
+        middayLabels={MEDIODIA}
+        liveLabel="Ver en directo"
       />
       <p>
-        La segunda filma el otro pie de pistas de Albiez, en el pueblo (Chef-Lieu), de donde
-        sale el telesilla del Grand Loup.
+        La segunda graba el otro pie de pistas de Albiez, en el Chef-Lieu (el pueblo
+        principal), de donde sale el telesilla del Grand Loup.
       </p>
       <WebcamEmbed
         src={PROPERTY.links.webcamFrontDeNeige}
         locale="es"
-        title="Webcam en directo en el pie de pistas del Chef-Lieu, telesilla del Grand Loup, Albiez-Montrond"
-        caption="Pie de pistas del Chef-Lieu, salida del telesilla del Grand Loup."
+        title="Webcam en directo del pie de pistas del Chef-Lieu, telesilla del Grand Loup, Albiez-Montrond"
+        caption="Pie de pistas del Chef-Lieu, en la salida del telesilla del Grand Loup."
         openLabel="Abrir la webcam en grande"
+        middayLabels={MEDIODIA}
+        liveLabel="Ver en directo"
       />
       <p>
         Las imágenes se actualizan solas. El reproductor guarda además un{" "}
-        <strong>historial</strong> y permite <strong>comparar dos fechas</strong>: útil para
-        ver qué ha dejado la nevada de la noche, o cómo era la misma semana el año pasado.
+        <strong>historial</strong> y permite <strong>comparar dos fechas</strong>: práctico
+        para ver lo que dejó la nevada de la noche, o cómo estaba la misma semana el año
+        pasado.
       </p>
 
-      <h2>Altura de nieve y pistas abiertas: el parte de la estación</h2>
+      <h2>Altura de nieve y pistas abiertas</h2>
       <p>
-        Para las cifras, la referencia es el{" "}
-        <a href={`${PROPERTY.links.snowBulletin}&lang=es`} target="_blank" rel="noopener noreferrer">
-          parte de nieve de la estación
-        </a>
-        , actualizado cada día durante la temporada. Indica:
+        Las cifras del parte de nieve de la estación, actualizado cada día durante la
+        temporada: la nieve en el Chef-Lieu y en lo alto del dominio, en Les Aplanes, la
+        última nevada, el riesgo de aludes y las pistas y remontes abiertos.
       </p>
-      <ul>
-        <li>
-          la <strong>altura de nieve</strong> en dos puntos, en el pueblo (Chef-Lieu) y en lo
-          alto del dominio, en Les Aplanes, con la fecha de la última nevada;
-        </li>
-        <li>
-          las <strong>pistas y remontes abiertos</strong>, uno por uno, y si están pisados;
-        </li>
-        <li>
-          el <strong>riesgo de aludes</strong> del día, en la escala de 1 a 5;
-        </li>
-        <li>el estado de la carretera de Albiez.</li>
-      </ul>
+      <StationBulletin
+        locale="es"
+        sourceUrl={`${PROPERTY.links.snowBulletin}&lang=es`}
+        labels={BULLETIN}
+      />
       <p>
-        El dominio abre <strong>del {du} al {au}</strong>. Fuera de temporada, el parte
-        conserva los últimos datos del invierno anterior: mire siempre la fecha de
-        actualización antes de sacar conclusiones. Sobre el dominio en sí, vea{" "}
+        El dominio abre <strong>del {du} al {au}</strong>. Fuera de temporada, la estación
+        pone la nieve en el suelo a cero y conserva la última nevada del invierno pasado. Sobre
+        el dominio en sí, ver{" "}
         <Link href="/es/guide/domaine-skiable-albiez-secteur-mollard">
           el dominio esquiable de Albiez
         </Link>
@@ -79,29 +106,15 @@ export default function Article() {
 
       <h2>Previsión de nieve a 6 días</h2>
       <p>
-        Es la herramienta que usamos para saber si va a nevar: snow-forecast.com da la nieve
-        y la lluvia previstas a seis días en tres altitudes del dominio (abajo, en medio y
-        arriba de las pistas). Útil para elegir el mejor día de esquí de la semana, o para
-        saber si harán falta las cadenas.
+        La nieve prevista día a día abajo, en medio y arriba de las pistas. Útil para elegir
+        el mejor día de esquí de la semana, o para saber si hará falta sacar las cadenas. Para
+        el detalle hora a hora, consultamos también snow-forecast.com.
       </p>
-      <SnowForecast
-        locale="es"
-        moreUrl={PROPERTY.links.snowForecast}
-        labels={{
-          altitude: "Altitud",
-          legend: "❄ nieve prevista en cm · ☂ lluvia en mm",
-          snow: "nieve",
-          rain: "lluvia",
-          loading: "Cargando la previsión…",
-          error: "La previsión no se ha podido cargar ahora mismo: sigue disponible en snow-forecast.com, en el enlace de abajo.",
-          credit: "Previsión de Open-Meteo",
-          more: "Previsión detallada en snow-forecast.com",
-        }}
-      />
+      <SnowForecast locale="es" moreUrl={PROPERTY.links.snowForecast} labels={PREVISION} />
 
       <h2>Antes de ponerse en camino</h2>
       <p>
-        Después de una nevada, el estado de las carreteras de Saboya se publica en{" "}
+        Después de una nevada, el estado de las carreteras de Saboya se consulta en{" "}
         <a href="https://www.savoie-route.fr" target="_blank" rel="noopener noreferrer">
           savoie-route.fr
         </a>
@@ -114,24 +127,24 @@ export default function Article() {
       </p>
       <p>
         Fuera de pistas, con raquetas o esquí de travesía, lea el boletín de riesgo de aludes
-        de Météo-France antes de salir (vea{" "}
+        de Météo-France antes de salir (ver{" "}
         <Link href="/es/guide/raquettes-albiez">raquetas de nieve en Albiez</Link>).
       </p>
 
-      <h2>Noticias de la nieve, día a día</h2>
+      <h2>Las noticias de la nieve, día a día</h2>
       <p>
         El grupo de Facebook{" "}
         <a href={PROPERTY.links.facebookGroup} target="_blank" rel="noopener noreferrer">
           «Albiez ... vos plus beaux clichés !»
         </a>{" "}
-        completa bien las webcams: vecinos y habituales publican allí sus fotos y el estado
-        de la nieve y de los senderos, a menudo antes de que abran las pistas. Las
-        publicaciones están en francés; las fotos hablan por sí solas.
+        completa bien las webcams: vecinos y habituales publican allí sus fotos y el estado de
+        la nieve y de los senderos, a menudo antes de que abran las pistas. Las publicaciones
+        están en francés, las fotos hablan por sí solas.
       </p>
 
       <h2>¿Ya hay nieve? Solo falta elegir la semana</h2>
       <p>
-        Para comparar las semanas del invierno, vea{" "}
+        Para comparar las semanas del invierno, ver{" "}
         <Link href="/es/guide/quelle-semaine-skier-albiez">
           qué semana elegir para esquiar en Albiez
         </Link>

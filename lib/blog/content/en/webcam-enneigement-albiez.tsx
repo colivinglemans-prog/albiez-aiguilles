@@ -1,11 +1,42 @@
 import Link from "next/link";
-import SnowForecast from "@/lib/blog/SnowForecast";
+import SnowForecast, { type SnowForecastLabels } from "@/lib/blog/SnowForecast";
+import StationBulletin, { type StationBulletinLabels } from "@/lib/blog/StationBulletin";
 import WebcamEmbed from "@/lib/blog/WebcamEmbed";
 import { LOCALE_META } from "@/lib/i18n/locales";
 import { PROPERTY } from "@/lib/property";
 import { formatPeriode, WINTER_OPENING } from "@/lib/seasons";
 
 /* Sources: see the French version of this article. */
+const MIDDAY = {
+  today: "It is night in Albiez: here is today's view at noon.",
+  yesterday: "It is still night in Albiez: here is yesterday's view at noon.",
+};
+
+const BULLETIN: StationBulletinLabels = {
+  updated: "Resort snow report updated on",
+  depth: "Snow on the ground",
+  lastSnowfall: "Last snowfall",
+  avalanche: "Avalanche risk",
+  lifts: "Open lifts",
+  slopes: "Open slopes",
+  colors: { green: "green", blue: "blue", red: "red", black: "black" },
+  closed: "The ski area is closed: open slopes and lifts will appear here as soon as it opens.",
+  loading: "Reading the resort's snow report…",
+  error: "The resort's snow report could not be read right now: it is still available on its website, through the link below.",
+  source: "See the resort's full snow report",
+};
+
+const FORECAST: SnowForecastLabels = {
+  altitude: "Altitude",
+  legend: "❄ expected snow in cm · ☂ rain in mm",
+  snow: "snow",
+  rain: "rain",
+  loading: "Loading the forecast…",
+  error: "The forecast could not be loaded right now: it is still available on snow-forecast.com, through the link below.",
+  credit: "Forecast by Open-Meteo",
+  more: "Detailed forecast on snow-forecast.com",
+};
+
 export default function Article() {
   const { du, au } = formatPeriode(LOCALE_META.en.bcp47, WINTER_OPENING.from, WINTER_OPENING.to);
   return (
@@ -21,7 +52,8 @@ export default function Article() {
         The first one films from the <strong>top of Les Échaux</strong>, at 1,790 m: the top
         of the Échaux chairlift, which leaves from the Le Mollard snow front, the closest lift
         to the apartment. What you see here is the snow you will ski when you step out of the
-        door.
+        door. You can even make out the Hameau des Aiguilles residence and the apartment&apos;s
+        chalet.
       </p>
       <WebcamEmbed
         src={PROPERTY.links.webcam}
@@ -29,6 +61,8 @@ export default function Article() {
         title="Live webcam at the top of Les Échaux, Albiez-Montrond"
         caption="Top of Les Échaux, 1,790 m, at the top of the chairlift closest to the apartment."
         openLabel="Open the webcam full size"
+        middayLabels={MIDDAY}
+        liveLabel="Watch live"
       />
       <p>
         The second one films Albiez&apos;s other snow front, in the Chef-Lieu (the main
@@ -40,6 +74,8 @@ export default function Article() {
         title="Live webcam at the Chef-Lieu snow front, Grand Loup chairlift, Albiez-Montrond"
         caption="Chef-Lieu snow front, at the bottom of the Grand Loup chairlift."
         openLabel="Open the webcam full size"
+        middayLabels={MIDDAY}
+        liveLabel="Watch live"
       />
       <p>
         The pictures refresh on their own. The player also keeps a <strong>history</strong>{" "}
@@ -47,31 +83,21 @@ export default function Article() {
         snowfall left behind, or what the same week looked like last year.
       </p>
 
-      <h2>Snow depth and open slopes: the resort&apos;s snow report</h2>
+      <h2>Snow depth and open slopes</h2>
       <p>
-        For figures, the reference is the{" "}
-        <a href={`${PROPERTY.links.snowBulletin}&lang=en`} target="_blank" rel="noopener noreferrer">
-          resort&apos;s snow report
-        </a>
-        , updated every day during the season. It gives:
+        The figures from the resort&apos;s snow report, updated every day during the season:
+        the snow in the Chef-Lieu and at the top of the ski area at Les Aplanes, the last
+        snowfall, the avalanche risk, and the open slopes and lifts.
       </p>
-      <ul>
-        <li>
-          the <strong>snow depth</strong> at two points, the Chef-Lieu and the top of the ski
-          area at Les Aplanes, with the date of the last snowfall;
-        </li>
-        <li>
-          the <strong>open slopes and lifts</strong>, one by one, and their grooming;
-        </li>
-        <li>
-          the day&apos;s <strong>avalanche risk</strong>, on the 1 to 5 scale;
-        </li>
-        <li>the state of the road up to Albiez.</li>
-      </ul>
+      <StationBulletin
+        locale="en"
+        sourceUrl={`${PROPERTY.links.snowBulletin}&lang=en`}
+        labels={BULLETIN}
+      />
       <p>
-        The ski area is open <strong>from {du} to {au}</strong>. Out of season, the report
-        keeps last winter&apos;s readings: always check its update date before drawing any
-        conclusion. For the ski area itself, see{" "}
+        The ski area is open <strong>from {du} to {au}</strong>. Out of season, the resort
+        resets the snow on the ground to zero and keeps last winter&apos;s final snowfall. For
+        the ski area itself, see{" "}
         <Link href="/en/guide/domaine-skiable-albiez-secteur-mollard">
           the Albiez ski area
         </Link>
@@ -80,25 +106,11 @@ export default function Article() {
 
       <h2>6-day snow forecast</h2>
       <p>
-        This is the tool we use to know whether it will snow: snow-forecast.com gives the
-        snow and rain expected over six days at three altitudes of the ski area (bottom,
-        middle and top of the slopes). Useful to pick the best ski day of the week, or to
-        know whether you will need the snow chains.
+        The snow expected day by day at the bottom, middle and top of the slopes. Useful to
+        pick the best ski day of the week, or to know whether you will need the snow chains.
+        For the hour-by-hour detail, we also check snow-forecast.com.
       </p>
-      <SnowForecast
-        locale="en"
-        moreUrl={PROPERTY.links.snowForecast}
-        labels={{
-          altitude: "Altitude",
-          legend: "❄ expected snow in cm · ☂ rain in mm",
-          snow: "snow",
-          rain: "rain",
-          loading: "Loading the forecast…",
-          error: "The forecast could not be loaded right now: it is still available on snow-forecast.com, through the link below.",
-          credit: "Forecast by Open-Meteo",
-          more: "Detailed forecast on snow-forecast.com",
-        }}
-      />
+      <SnowForecast locale="en" moreUrl={PROPERTY.links.snowForecast} labels={FORECAST} />
 
       <h2>Before you set off</h2>
       <p>
