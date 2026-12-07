@@ -88,9 +88,15 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     stage: "preparer",
     date: "2026-12-07",
     // Le thème le plus demandé dans les suggestions de Google autour d'Albiez (webcam,
-    // enneigement, pistes ouvertes, météo neige), relevé le 2026-12-07. Notre propre photo :
-    // la neige vue du balcon, qui fait écho aux webcams.
-    image: "hiver/balcon/02-vue-panoramique-depuis-le-balcon.jpg",
+    // enneigement, pistes ouvertes, météo neige), relevé le 2026-12-07.
+    // Photo d'Alain Bonnet, même post que l'article « neige-albiez-avant-ouverture-2026 »
+    // (groupe Facebook « Albiez ... vos plus beaux clichés ! ») : un télésiège sous le
+    // soleil, les Aiguilles d'Arves à l'horizon. Choix de l'hôte, 2026-12-07.
+    image: "blog/telesiege-aiguilles-d-arves-alain-bonnet.jpg",
+    imageCredit: {
+      author: "Alain Bonnet",
+      sourceUrl: "https://www.facebook.com/groups/283454530351173/posts/1394513085911973/",
+    },
     season: "hiver",
     locales: {
       fr: {
