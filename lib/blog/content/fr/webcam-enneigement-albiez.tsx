@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SnowForecastWidget from "@/lib/blog/SnowForecastWidget";
+import StationBulletin, { type StationBulletinLabels } from "@/lib/blog/StationBulletin";
 import WebcamEmbed from "@/lib/blog/WebcamEmbed";
 import { LOCALE_META } from "@/lib/i18n/locales";
 import { PROPERTY } from "@/lib/property";
@@ -9,7 +10,8 @@ import { formatPeriode, WINTER_OPENING } from "@/lib/seasons";
  * Sources relevées le 7 décembre 2026 :
  * - station-albiez.com, page « Webcams » : deux caméras webcam-hd, « Haut des Echaux 1790m »
  *   et « Front de neige Grand Loup » ;
- * - bulletin Lumiplan de la station (PROPERTY.links.snowBulletin) : relevés au Chef-Lieu et
+ * - bulletin Lumiplan de la station (PROPERTY.links.snowBulletin, lu en direct par
+ *   /api/station/enneigement) : relevés au Chef-Lieu et
  *   aux Aplanes, pistes et remontées, damage, risque d'avalanche, routes. Hors saison, il
  *   garde les relevés de l'hiver passé ;
  * - snow-forecast.com : prévisions à 6 jours sur trois altitudes (l'outil de l'hôte) ;
@@ -21,6 +23,21 @@ import { formatPeriode, WINTER_OPENING } from "@/lib/seasons";
 const MIDI = {
   today: "Il fait nuit à Albiez : voici la vue d'aujourd'hui à midi.",
   yesterday: "Il fait encore nuit à Albiez : voici la vue d'hier à midi.",
+};
+
+/** Le bulletin de la station, lu en direct (`StationBulletin`). */
+const BULLETIN: StationBulletinLabels = {
+  updated: "Bulletin de la station mis à jour le",
+  depth: "Neige au sol",
+  lastSnowfall: "Dernière chute",
+  avalanche: "Risque d'avalanche",
+  lifts: "Remontées ouvertes",
+  slopes: "Pistes ouvertes",
+  colors: { green: "vertes", blue: "bleues", red: "rouges", black: "noires" },
+  closed: "Le domaine est fermé : les pistes et remontées ouvertes s'afficheront ici dès l'ouverture.",
+  loading: "Lecture du bulletin de la station…",
+  error: "Le bulletin de la station n'a pas pu être lu pour l'instant : il reste consultable sur son site, par le lien ci-dessous.",
+  source: "Voir le bulletin complet de la station",
 };
 
 export default function Article() {
@@ -71,31 +88,21 @@ export default function Article() {
         ressemblait la même semaine l&apos;an dernier.
       </p>
 
-      <h2>Hauteur de neige et pistes ouvertes : le bulletin de la station</h2>
+      <h2>Hauteur de neige et pistes ouvertes</h2>
       <p>
-        Pour les chiffres, la référence est le{" "}
-        <a href={`${PROPERTY.links.snowBulletin}&lang=fr`} target="_blank" rel="noopener noreferrer">
-          bulletin d&apos;ouverture de la station
-        </a>
-        , mis à jour chaque jour pendant la saison. On y trouve :
+        Les chiffres du bulletin de la station, mis à jour chaque jour pendant la saison : la
+        neige au Chef-Lieu et en haut du domaine aux Aplanes, la dernière chute, le risque
+        d&apos;avalanche, et les pistes et remontées ouvertes.
       </p>
-      <ul>
-        <li>
-          la <strong>hauteur de neige</strong> en deux points, au Chef-Lieu et en haut du
-          domaine aux Aplanes, avec la date de la dernière chute ;
-        </li>
-        <li>
-          les <strong>pistes et remontées ouvertes</strong>, une par une, et leur damage ;
-        </li>
-        <li>
-          le <strong>risque d&apos;avalanche</strong> du jour, sur l&apos;échelle de 1 à 5 ;
-        </li>
-        <li>l&apos;état de la route d&apos;Albiez.</li>
-      </ul>
+      <StationBulletin
+        locale="fr"
+        sourceUrl={`${PROPERTY.links.snowBulletin}&lang=fr`}
+        labels={BULLETIN}
+      />
       <p>
-        Le domaine ouvre <strong>du {du} au {au}</strong>. Hors saison, le bulletin garde les
-        derniers relevés de l&apos;hiver passé : regardez toujours sa date de mise à jour
-        avant d&apos;en tirer une conclusion. Pour le domaine lui-même, voir{" "}
+        Le domaine ouvre <strong>du {du} au {au}</strong>. Hors saison, la station remet la
+        neige au sol à zéro et garde la dernière chute de l&apos;hiver passé. Pour le domaine
+        lui-même, voir{" "}
         <Link href="/fr/guide/domaine-skiable-albiez-secteur-mollard">
           le domaine skiable d&apos;Albiez
         </Link>
