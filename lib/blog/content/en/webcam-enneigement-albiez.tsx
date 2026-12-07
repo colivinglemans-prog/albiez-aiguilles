@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SnowForecastWidget from "@/lib/blog/SnowForecastWidget";
+import SnowForecast from "@/lib/blog/SnowForecast";
 import WebcamEmbed from "@/lib/blog/WebcamEmbed";
 import { LOCALE_META } from "@/lib/i18n/locales";
 import { PROPERTY } from "@/lib/property";
@@ -85,11 +85,18 @@ export default function Article() {
         middle and top of the slopes). Useful to pick the best ski day of the week, or to
         know whether you will need the snow chains.
       </p>
-      <SnowForecastWidget
-        title="6-day snow forecast for Albiez-Montrond, snow-forecast.com"
-        loadLabel="Show the snow forecast"
-        cookieNote="The forecast is displayed from snow-forecast.com, which sets cookies on your device. Nothing is loaded until you click."
-        fullForecastLabel="See the full forecast on snow-forecast.com"
+      <SnowForecast
+        locale="en"
+        moreUrl={PROPERTY.links.snowForecast}
+        labels={{
+          altitude: "Altitude",
+          legend: "Expected snow in cm; ☂ rain in mm.",
+          rain: "rain",
+          loading: "Loading the forecast…",
+          error: "The forecast could not be loaded right now: it is still available on snow-forecast.com, through the link below.",
+          credit: "Forecast by Open-Meteo",
+          more: "Detailed forecast on snow-forecast.com",
+        }}
       />
 
       <h2>Before you set off</h2>

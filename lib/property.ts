@@ -292,12 +292,11 @@ export const PROPERTY = {
      */
     snowBulletin: "https://bulletinv3.lumiplan.pro/bulletin.php?station=albiez-montrond",
     /**
-     * Prévisions de neige à 6 jours (snow-forecast.com), l'outil qu'utilise l'hôte. Le
-     * widget gratuit (`…/forecasts/widget/mid/m`, unités métriques) dépose des cookies, dont
-     * un identifiant de visiteur de 20 ans : il ne se charge qu'au clic (`SnowForecastWidget`).
+     * Prévisions de neige détaillées (snow-forecast.com), l'outil qu'utilise l'hôte. Seulement
+     * en lien : son widget dépose des cookies dès le chargement, l'article affiche donc ses
+     * propres prévisions (Open-Meteo, `lib/snow-forecast.ts`) et renvoie ici pour le détail.
      */
     snowForecast: "https://www.snow-forecast.com/resorts/AlbiezMontrond/6day/mid",
-    snowForecastWidget: "https://www.snow-forecast.com/resorts/AlbiezMontrond/forecasts/widget/mid/m",
     /**
      * Groupe Facebook « Albiez ... vos plus beaux clichés ! » — habitants et habitués y
      * publient l'état de la neige et des sentiers bien avant les bulletins officiels.

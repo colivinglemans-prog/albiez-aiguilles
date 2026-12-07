@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SnowForecastWidget from "@/lib/blog/SnowForecastWidget";
+import SnowForecast from "@/lib/blog/SnowForecast";
 import WebcamEmbed from "@/lib/blog/WebcamEmbed";
 import { LOCALE_META } from "@/lib/i18n/locales";
 import { PROPERTY } from "@/lib/property";
@@ -89,11 +89,18 @@ export default function Article() {
         cima alle piste). Utile per scegliere il giorno migliore per sciare, o per sapere se
         serviranno le catene.
       </p>
-      <SnowForecastWidget
-        title="Previsioni di neve a 6 giorni per Albiez-Montrond, snow-forecast.com"
-        loadLabel="Mostra le previsioni di neve"
-        cookieNote="Le previsioni vengono caricate da snow-forecast.com, che installa cookie sul vostro dispositivo. Nulla viene caricato prima del vostro clic."
-        fullForecastLabel="Vedi le previsioni complete su snow-forecast.com"
+      <SnowForecast
+        locale="it"
+        moreUrl={PROPERTY.links.snowForecast}
+        labels={{
+          altitude: "Quota",
+          legend: "Neve prevista in cm; ☂ pioggia in mm.",
+          rain: "pioggia",
+          loading: "Caricamento delle previsioni…",
+          error: "Le previsioni non si sono potute caricare ora: restano consultabili su snow-forecast.com, dal link qui sotto.",
+          credit: "Previsioni Open-Meteo",
+          more: "Previsioni dettagliate su snow-forecast.com",
+        }}
       />
 
       <h2>Prima di mettersi in viaggio</h2>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SnowForecastWidget from "@/lib/blog/SnowForecastWidget";
+import SnowForecast from "@/lib/blog/SnowForecast";
 import WebcamEmbed from "@/lib/blog/WebcamEmbed";
 import { LOCALE_META } from "@/lib/i18n/locales";
 import { PROPERTY } from "@/lib/property";
@@ -86,11 +86,18 @@ export default function Article() {
         um den besten Skitag der Woche zu wählen oder zu wissen, ob die Schneeketten nötig
         werden.
       </p>
-      <SnowForecastWidget
-        title="Schneevorhersage für 6 Tage in Albiez-Montrond, snow-forecast.com"
-        loadLabel="Schneevorhersage anzeigen"
-        cookieNote="Die Vorhersage wird von snow-forecast.com geladen, das Cookies auf Ihrem Gerät speichert. Vor Ihrem Klick wird nichts geladen."
-        fullForecastLabel="Vollständige Vorhersage auf snow-forecast.com"
+      <SnowForecast
+        locale="de"
+        moreUrl={PROPERTY.links.snowForecast}
+        labels={{
+          altitude: "Höhe",
+          legend: "Erwarteter Schnee in cm; ☂ Regen in mm.",
+          rain: "Regen",
+          loading: "Vorhersage wird geladen…",
+          error: "Die Vorhersage konnte gerade nicht geladen werden: Sie finden sie über den Link unten auf snow-forecast.com.",
+          credit: "Vorhersage: Open-Meteo",
+          more: "Ausführliche Vorhersage auf snow-forecast.com",
+        }}
       />
 
       <h2>Vor der Abfahrt</h2>

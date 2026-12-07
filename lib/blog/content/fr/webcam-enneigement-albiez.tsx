@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SnowForecastWidget from "@/lib/blog/SnowForecastWidget";
+import SnowForecast, { type SnowForecastLabels } from "@/lib/blog/SnowForecast";
 import StationBulletin, { type StationBulletinLabels } from "@/lib/blog/StationBulletin";
 import WebcamEmbed from "@/lib/blog/WebcamEmbed";
 import { LOCALE_META } from "@/lib/i18n/locales";
@@ -14,7 +14,8 @@ import { formatPeriode, WINTER_OPENING } from "@/lib/seasons";
  *   /api/station/enneigement) : relevés au Chef-Lieu et
  *   aux Aplanes, pistes et remontées, damage, risque d'avalanche, routes. Hors saison, il
  *   garde les relevés de l'hiver passé ;
- * - snow-forecast.com : prévisions à 6 jours sur trois altitudes (l'outil de l'hôte) ;
+ * - prévisions : Open-Meteo, lu par le serveur (lib/snow-forecast.ts), sans cookie tiers ;
+ *   snow-forecast.com, l'outil de l'hôte, en lien seulement (son widget dépose des cookies) ;
  * - l'hôte : les Échaux sont le sommet du télésiège le plus proche de l'appartement ;
  *   deux fronts de neige, au Mollard et au Chef-Lieu, d'où part le télésiège du Grand Loup.
  * Dates d'ouverture : WINTER_OPENING, jamais recopiées.
@@ -38,6 +39,17 @@ const BULLETIN: StationBulletinLabels = {
   loading: "Lecture du bulletin de la station…",
   error: "Le bulletin de la station n'a pas pu être lu pour l'instant : il reste consultable sur son site, par le lien ci-dessous.",
   source: "Voir le bulletin complet de la station",
+};
+
+/** Les prévisions de neige, lues en direct (`SnowForecast`). */
+const PREVISIONS: SnowForecastLabels = {
+  altitude: "Altitude",
+  legend: "Neige attendue en cm ; ☂ pluie en mm.",
+  rain: "pluie",
+  loading: "Chargement des prévisions…",
+  error: "Les prévisions n'ont pas pu être chargées pour l'instant : elles restent consultables sur snow-forecast.com, par le lien ci-dessous.",
+  credit: "Prévisions Open-Meteo",
+  more: "Prévisions détaillées sur snow-forecast.com",
 };
 
 export default function Article() {
@@ -111,17 +123,11 @@ export default function Article() {
 
       <h2>Prévisions de neige à 6 jours</h2>
       <p>
-        C&apos;est l&apos;outil que nous utilisons pour savoir s&apos;il va neiger :
-        snow-forecast.com donne la neige et la pluie attendues sur six jours, à trois
-        altitudes du domaine (bas, milieu et haut des pistes). Utile pour choisir le bon jour
-        de ski dans la semaine, ou pour savoir s&apos;il faut sortir les chaînes.
+        La neige attendue jour par jour en bas, au milieu et en haut des pistes. Utile pour
+        choisir le bon jour de ski dans la semaine, ou pour savoir s&apos;il faut sortir les
+        chaînes. Pour le détail, heure par heure, nous consultons aussi snow-forecast.com.
       </p>
-      <SnowForecastWidget
-        title="Prévisions de neige à 6 jours pour Albiez-Montrond, snow-forecast.com"
-        loadLabel="Afficher les prévisions de neige"
-        cookieNote="Les prévisions s'affichent depuis snow-forecast.com, qui dépose des cookies sur votre appareil. Rien n'est chargé tant que vous n'avez pas cliqué."
-        fullForecastLabel="Voir les prévisions complètes sur snow-forecast.com"
-      />
+      <SnowForecast locale="fr" moreUrl={PROPERTY.links.snowForecast} labels={PREVISIONS} />
 
       <h2>Avant de prendre la route</h2>
       <p>

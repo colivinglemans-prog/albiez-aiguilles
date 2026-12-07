@@ -36,7 +36,7 @@ function parisNow(): ParisNow {
  * Le lecteur est celui de webcam-hd, intégré comme le fait la station sur sa propre page
  * « Webcams » : historique, comparaison de dates, et son propre bandeau de cookies de mesure
  * d'audience (rien n'est déposé sans accord, relevé le 2026-12-07) — d'où un affichage sans
- * clic préalable, contrairement au widget snow-forecast (`SnowForecastWidget`).
+ * clic préalable, contrairement au widget snow-forecast, remplacé par `SnowForecast`.
  *
  * **La nuit, la vue de midi.** De nuit la caméra ne montre qu'un écran noir : hors de
  * 9 h-17 h (Paris), le lecteur s'ouvre sur l'image de 12 h 30 du jour (de la veille avant
