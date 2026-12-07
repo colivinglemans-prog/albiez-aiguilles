@@ -1796,7 +1796,7 @@ nominal (« l'appartement », « notre appartement », « Loger au Mollard ») o
 phrase de fin, avec des ancres **variées** : pas la même expression mot-clé sur 38 pages.
 `tests/blog-links.test.ts` (`@sejour/socle/testing/blog-links`) l'impose et contrôle aussi
 chaque `href` interne : article publié, page et ancre connues, préfixe de la langue du
-fichier, jamais `/tarifs`, `/guide-arrivee` ni `/sejour-longue-duree`. Un nouvel article qui
+fichier, jamais `/tarifs`, `/guide-arrivee`, `/sejour-longue-duree` ni `/residence`. Un nouvel article qui
 oublie ce lien fait échouer `npm test`.
 
 | Fichier | Rôle |
@@ -2010,6 +2010,33 @@ location meublée de courte durée —, la taxe de séjour et le régime LMNP c�
 ⚠️ **Pas de remise de longue durée.** La grille est plate : une nuit d'un séjour d'un mois
 coûte le même prix qu'une nuit d'une semaine. C'est un choix assumé du propriétaire — la
 location longue n'est pas son métier — et non un oubli de configuration.
+
+## La résidence (`/{locale}/residence`, page discrète, mais indexée)
+
+Page « La résidence Le Hameau des Aiguilles », créée le 2026-12-07 sur le modèle de
+`/sejour-longue-duree` : **hors navigation et hors index du guide, mais au sitemap et
+indexable**. Elle répond à la requête « Hameau des Aiguilles » et corrige ce que d'anciens
+annuaires (et l'aperçu IA de Google, constaté le 06/12) répètent encore : Mona Lisa et Maeva
+comme gestionnaires, la piscine comme ouverte. Visiteurs et moteurs voient la même page (pas
+de contenu réservé aux robots).
+
+- **Seule page du site où VVF et Maeva sont nommés** (décision de l'hôte, 07/12). Partout
+  ailleurs, y compris dans `llms.txt`, la règle « jamais VVF » tient : la ligne « La résidence
+  aujourd'hui » de `llms.txt` renvoie vers la page sans nommer VVF.
+- **Faits donnés par l'hôte, ne pas les « arrondir » autrement :** 24 chalets typiques, 165
+  appartements **tous à des particuliers** ; environ 70 propriétaires en ont confié la gestion
+  à VVF (nom commercial : « Résidence Albiez-Montrond Maurienne ») — VVF ne possède rien ; les
+  autres louent sur Airbnb ou Booking, en direct, ou ne louent pas. Mona Lisa et Maeva ne gèrent
+  plus rien, on ne peut plus réserver par eux. La piscine est **hors service** depuis plusieurs
+  années (plus aux normes, aucuns travaux prévus) — jamais « en rénovation » (corrigé le même
+  jour dans le guide d'arrivée). Commerces à 250 m, comme partout sur le site.
+- La section « Notre appartement » liste ses atouts (vue, tout à pied, couchages, cuisine,
+  casier à skis, kit bébé) : chacun figure dans `llms.txt`, jamais de Wi-Fi.
+- Photo d'en-tête : `hiver/exterieur/02-residence-le-hameau-des-aiguilles.jpg` (choix de l'hôte).
+- Contenu dans le bloc `residence` des cinq dictionnaires (`ResidenceContent`), chemin
+  `residencePath()` (`lib/seo.ts`), entrée de sitemap, page contrôlée par `tests/deploy/site.ts`
+  et exigée dans `llms.txt`. Les articles du guide n'y renvoient **pas** : elle est dans la
+  liste `forbidden` de `tests/blog-links.test.ts`, comme `/sejour-longue-duree`.
 
 ## Tarifs (`/xx/tarifs`, page discrète, socle v3.27.0)
 
