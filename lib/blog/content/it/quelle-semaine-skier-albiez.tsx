@@ -96,7 +96,8 @@ export default function Article() {
         <li>
           <strong>Neve, in genere</strong>: a gennaio la stagione è avviata e fa freddo, il
           che aiuta la neve a tenere. Non è mai una garanzia: un inverno può essere secco, a
-          gennaio come in altri mesi.
+          gennaio come in altri mesi. Un terzo delle piste è
+          attrezzato con neve programmata.
         </li>
         <li>
           <strong>Prezzi più bassi</strong>: gennaio si affitta meno bene del resto della

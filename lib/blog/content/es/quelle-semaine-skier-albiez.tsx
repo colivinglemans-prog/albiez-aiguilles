@@ -98,7 +98,8 @@ export default function Article() {
         <li>
           <strong>Nieve, en general</strong>: en enero, la temporada está asentada y hace
           frío, lo que ayuda a que la nieve aguante. Nunca es una garantía: un invierno
-          puede ser seco, en enero como en cualquier otro momento.
+          puede ser seco, en enero como en cualquier otro momento. Un tercio de
+          las pistas está equipado con nieve de cultivo.
         </li>
         <li>
           <strong>Precios más bajos</strong>: enero se alquila peor que el resto de la

@@ -10,9 +10,9 @@ export default function Article() {
     <>
       <p className="lead">
         Albiez is a family ski resort in the Maurienne valley: {RESORT.slopesKm} km of pistes
-        and {RESORT.lifts} lifts between {n(RESORT.altitudeMin)} and {n(RESORT.altitudeMax)} metres. It splits into three sectors — Montrond,
-        the Chef-lieu and the Mollard — plus the neighbouring village of
-        Albiez-le-Jeune. Our apartment is in the Mollard, the highest of the three.
+        and {RESORT.lifts} lifts between {n(RESORT.altitudeMin)} and {n(RESORT.altitudeMax)} metres. The pistes start from two snow
+        fronts, in the Chef-lieu and in the Mollard. Our apartment is in the Mollard, the
+        higher of the two.
       </p>
 
       <h2>The ski area in numbers</h2>
@@ -25,6 +25,9 @@ export default function Article() {
         </li>
         <li>
           Altitude: <strong>{n(RESORT.altitudeMin)} m</strong> to <strong>{n(RESORT.altitudeMax)} m</strong>
+        </li>
+        <li>
+          <strong>Snowmaking on a third of the pistes</strong>, topping up the natural cover
         </li>
       </ul>
       <p>
@@ -87,6 +90,10 @@ export default function Article() {
         and the ski school meeting point. In practice: no shuttle bus, no carrying skis for
         hundreds of metres, and the option of going home for lunch. With children, that is
         the difference between a pleasant week and a week of logistics.
+      </p>
+      <p>
+        Albiez has two ESF ski schools, one in the Mollard and one in the Chef-lieu. When
+        snow is short lower down, lessons from both can start in the Mollard, higher up.
       </p>
       <p>
         It is also where the <Link href="/en/guide/albiez-c-show">Albiez C'Show</Link>, the

@@ -96,7 +96,8 @@ export default function Article() {
         <li>
           <strong>Snow, as a rule</strong>: in January, the season is well under way and it
           is cold, which helps the snow hold. It is never a guarantee: a winter can be dry,
-          in January as at any other time.
+          in January as at any other time. A third of the pistes
+          are equipped for snowmaking.
         </li>
         <li>
           <strong>Lower prices</strong>: January books less well than the rest of the

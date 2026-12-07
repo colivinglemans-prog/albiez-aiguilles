@@ -10,8 +10,9 @@ export default function Article() {
     <>
       <p className="lead">
         Albiez è una località per famiglie della valle della Maurienne: {RESORT.slopesKm} km di piste e{" "}
-        {RESORT.lifts} impianti di risalita tra {n(RESORT.altitudeMin)} e {n(RESORT.altitudeMax)} metri. Si divide in tre settori — Montrond, Chef-lieu e Le Mollard — a cui si
-        aggiunge il paese vicino di Albiez-le-Jeune. Il nostro appartamento è a Le Mollard, il più alto dei tre.
+        {RESORT.lifts} impianti di risalita tra {n(RESORT.altitudeMin)} e {n(RESORT.altitudeMax)} metri. Le piste partono da due fronti
+        neve, al Chef-lieu e a Le Mollard. Il nostro appartamento è a Le Mollard, il più alto
+        dei due.
       </p>
 
       <h2>Il comprensorio in numeri</h2>
@@ -24,6 +25,10 @@ export default function Article() {
         </li>
         <li>
           Quota: da <strong>{n(RESORT.altitudeMin)} m</strong> a <strong>{n(RESORT.altitudeMax)} m</strong>
+        </li>
+        <li>
+          <strong>Neve programmata su un terzo delle piste</strong>, a integrazione della neve
+          naturale
         </li>
       </ul>
       <p>
@@ -84,6 +89,10 @@ export default function Article() {
         di ritrovo della scuola di sci. In concreto: nessuna navetta, nessuno sci da portare per centinaia di
         metri, e la possibilità di rientrare a pranzo. Con i bambini è la differenza tra una settimana piacevole e
         una settimana di logistica.
+      </p>
+      <p>
+        Albiez ha due scuole ESF, una a Le Mollard e una al Chef-lieu. Quando in basso manca
+        la neve, i corsi di entrambe possono partire da Le Mollard, più in alto.
       </p>
       <p>
         È anche qui che si tiene l'

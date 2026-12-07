@@ -10,9 +10,9 @@ export default function Article() {
     <>
       <p className="lead">
         Albiez ist ein familiäres Skigebiet im Tal der Maurienne: {RESORT.slopesKm} km Pisten und{" "}
-        {RESORT.lifts} Bergbahnen zwischen {n(RESORT.altitudeMin)} und {n(RESORT.altitudeMax)} Metern. Es teilt sich in drei Sektoren – Montrond, Chef-lieu und Le Mollard –,
-        zu denen das Nachbardorf Albiez-le-Jeune hinzukommt. Unsere Wohnung liegt in Le Mollard, dem höchsten der
-        drei.
+        {RESORT.lifts} Bergbahnen zwischen {n(RESORT.altitudeMin)} und {n(RESORT.altitudeMax)} Metern. Die Pisten starten an zwei
+        Talstationen, im Chef-lieu und in Le Mollard. Unsere Wohnung liegt in Le Mollard, der
+        höheren der beiden.
       </p>
 
       <h2>Das Skigebiet in Zahlen</h2>
@@ -25,6 +25,9 @@ export default function Article() {
         </li>
         <li>
           Höhe: von <strong>{n(RESORT.altitudeMin)} m</strong> bis <strong>{n(RESORT.altitudeMax)} m</strong>
+        </li>
+        <li>
+          <strong>Kunstschnee auf einem Drittel der Pisten</strong> zur Ergänzung des Naturschnees
         </li>
       </ul>
       <p>
@@ -86,6 +89,10 @@ export default function Article() {
         Treffpunkt der Skischule. Konkret: kein Skibus, kein Skitragen über Hunderte von Metern, und die
         Möglichkeit, zum Mittagessen heimzukommen. Mit Kindern ist das der Unterschied zwischen einer angenehmen
         Woche und einer Woche Logistik.
+      </p>
+      <p>
+        Albiez hat zwei ESF-Skischulen, eine in Le Mollard und eine im Chef-lieu. Fehlt unten
+        der Schnee, können die Kurse beider Schulen in Le Mollard beginnen, das höher liegt.
       </p>
       <p>
         Hier findet auch die{" "}

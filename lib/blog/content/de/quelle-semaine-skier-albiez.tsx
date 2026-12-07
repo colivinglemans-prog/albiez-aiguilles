@@ -95,7 +95,8 @@ export default function Article() {
         <li>
           <strong>In der Regel Schnee</strong>: Im Januar hat sich die Saison eingespielt und
           es ist kalt, was dem Schnee hilft zu halten. Eine Garantie ist das nie: Ein Winter
-          kann trocken sein, im Januar wie zu jeder anderen Zeit.
+          kann trocken sein, im Januar wie zu jeder anderen Zeit. Ein Drittel der
+          Pisten ist mit Beschneiung ausgestattet.
         </li>
         <li>
           <strong>Niedrigere Preise</strong>: Der Januar ist weniger gefragt als der Rest der

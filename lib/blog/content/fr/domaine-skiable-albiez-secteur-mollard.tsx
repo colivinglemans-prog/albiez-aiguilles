@@ -97,6 +97,10 @@ export default function Article() {
         semaine de logistique.
       </p>
       <p>
+        Albiez a deux écoles ESF, une au Mollard et une au Chef-lieu. Quand la neige manque
+        en bas, les cours des deux peuvent démarrer au Mollard, plus haut.
+      </p>
+      <p>
         C'est aussi là que se tient l'
         <Link href="/fr/guide/albiez-c-show">Albiez C'Show</Link>, la soirée du mardi
         pendant les vacances scolaires.
