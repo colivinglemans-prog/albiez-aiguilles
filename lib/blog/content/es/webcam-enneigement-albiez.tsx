@@ -89,7 +89,8 @@ export default function Article() {
         moreUrl={PROPERTY.links.snowForecast}
         labels={{
           altitude: "Altitud",
-          legend: "Nieve prevista en cm; ☂ lluvia en mm.",
+          legend: "❄ nieve prevista en cm · ☂ lluvia en mm",
+          snow: "nieve",
           rain: "lluvia",
           loading: "Cargando la previsión…",
           error: "La previsión no se ha podido cargar ahora mismo: sigue disponible en snow-forecast.com, en el enlace de abajo.",

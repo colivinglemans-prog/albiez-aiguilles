@@ -91,7 +91,8 @@ export default function Article() {
         moreUrl={PROPERTY.links.snowForecast}
         labels={{
           altitude: "Höhe",
-          legend: "Erwarteter Schnee in cm; ☂ Regen in mm.",
+          legend: "❄ erwarteter Schnee in cm · ☂ Regen in mm",
+          snow: "Schnee",
           rain: "Regen",
           loading: "Vorhersage wird geladen…",
           error: "Die Vorhersage konnte gerade nicht geladen werden: Sie finden sie über den Link unten auf snow-forecast.com.",

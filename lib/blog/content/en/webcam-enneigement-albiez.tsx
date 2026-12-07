@@ -90,7 +90,8 @@ export default function Article() {
         moreUrl={PROPERTY.links.snowForecast}
         labels={{
           altitude: "Altitude",
-          legend: "Expected snow in cm; ☂ rain in mm.",
+          legend: "❄ expected snow in cm · ☂ rain in mm",
+          snow: "snow",
           rain: "rain",
           loading: "Loading the forecast…",
           error: "The forecast could not be loaded right now: it is still available on snow-forecast.com, through the link below.",

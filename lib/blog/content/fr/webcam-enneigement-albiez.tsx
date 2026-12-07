@@ -44,7 +44,8 @@ const BULLETIN: StationBulletinLabels = {
 /** Les prévisions de neige, lues en direct (`SnowForecast`). */
 const PREVISIONS: SnowForecastLabels = {
   altitude: "Altitude",
-  legend: "Neige attendue en cm ; ☂ pluie en mm.",
+  legend: "❄ neige attendue en cm · ☂ pluie en mm",
+  snow: "neige",
   rain: "pluie",
   loading: "Chargement des prévisions…",
   error: "Les prévisions n'ont pas pu être chargées pour l'instant : elles restent consultables sur snow-forecast.com, par le lien ci-dessous.",

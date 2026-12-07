@@ -9,6 +9,8 @@ export interface SnowForecastLabels {
   altitude: string;
   /** Légende sous le tableau : unités de la neige et de la pluie. */
   legend: string;
+  /** Pour les lecteurs d'écran, devant la neige d'un jour (« neige »). */
+  snow: string;
   /** Pour les lecteurs d'écran, devant la pluie d'un jour (« pluie »). */
   rain: string;
   loading: string;
@@ -19,21 +21,14 @@ export interface SnowForecastLabels {
   more: string;
 }
 
-/** Fond de la case selon la neige attendue : rien, un peu, une vraie chute. */
-function snowTint(cm: number): string {
-  if (cm >= 10) return "bg-sky-300";
-  if (cm >= 3) return "bg-sky-200";
-  if (cm >= 1) return "bg-sky-100";
-  return "bg-white";
-}
-
 /**
  * Prévisions de neige à 6 jours, aux trois altitudes du domaine, lues en direct par
  * `/api/station/previsions` (Open-Meteo, appelé par le serveur : aucun cookie tiers, donc
  * aucun clic d'accord). Lu au montage, les pages du guide étant statiques.
  *
- * La case se teinte de bleu selon la neige attendue ; la pluie, quand il y en a, s'écrit en
- * dessous — c'est elle qui abîme la neige du bas du domaine.
+ * Une ligne ❄ pour la neige, une ligne ☂ pour la pluie, chacune avec son symbole : un jour
+ * où il pleut en bas et neige en haut se lit sans légende. Pas de teinte de fond — un bleu
+ * se lisait aussi bien « neige » que « pluie » (relevé par l'hôte, 2026-12-07).
  */
 export default function SnowForecast({
   locale,
@@ -102,12 +97,17 @@ export default function SnowForecast({
                     {row.altitude.toLocaleString(bcp47)} m
                   </th>
                   {row.days.map((d) => (
-                    <td key={d.date} className={`rounded-md px-0.5 py-2 ${snowTint(d.snowCm)}`}>
-                      <span className={d.snowCm >= 1 ? "font-semibold text-primary" : "text-secondary"}>
-                        {d.snowCm >= 1 ? fmt(d.snowCm) : "–"}
-                      </span>
+                    <td key={d.date} className="rounded-md bg-white px-0.5 py-2 leading-tight">
+                      {d.snowCm < 1 && d.rainMm < 1 && <span className="text-secondary">–</span>}
+                      {d.snowCm >= 1 && (
+                        <span className="block whitespace-nowrap font-semibold text-primary">
+                          <span className="sr-only">{labels.snow} </span>
+                          <span aria-hidden="true">❄</span>
+                          {fmt(d.snowCm)}
+                        </span>
+                      )}
                       {d.rainMm >= 1 && (
-                        <span className="block text-[11px] leading-tight text-secondary">
+                        <span className="block whitespace-nowrap text-xs text-secondary">
                           <span className="sr-only">{labels.rain} </span>
                           <span aria-hidden="true">☂</span>
                           {fmt(d.rainMm)}
