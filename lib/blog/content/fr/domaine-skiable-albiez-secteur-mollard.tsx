@@ -1,28 +1,35 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.fr.bcp47);
 
 export default function Article() {
   return (
     <>
       <p className="lead">
-        Albiez est une station familiale de la vallée de la Maurienne : 40 km de pistes,
-        13 remontées mécaniques, 22 pistes entre 1 500 et 2 060 mètres. Elle se divise en
-        trois secteurs — Montrond, Chef-lieu et Mollard — auxquels s'ajoute le village
-        voisin d'Albiez-le-Jeune. Notre appartement est au Mollard, le plus haut des trois.
+        Albiez est une station familiale de la vallée de la Maurienne : {RESORT.slopesKm} km
+        de pistes et {RESORT.lifts} remontées mécaniques, entre {n(RESORT.altitudeMin)} et{" "}
+        {n(RESORT.altitudeMax)} mètres. Les pistes partent de deux fronts de neige, au
+        Chef-lieu et au Mollard. Notre appartement est au Mollard, le plus haut des deux.
       </p>
 
       <h2>Le domaine en chiffres</h2>
       <ul>
         <li>
-          <strong>40 km de pistes</strong> réparties sur <strong>22 pistes</strong>
+          <strong>{RESORT.slopesKm} km de pistes</strong>
         </li>
         <li>
-          <strong>13 remontées mécaniques</strong>
+          <strong>{RESORT.lifts} remontées mécaniques</strong>
         </li>
         <li>
-          Altitude : de <strong>1 500 m</strong> à <strong>2 060 m</strong>
+          Altitude : de <strong>{n(RESORT.altitudeMin)} m</strong> à{" "}
+          <strong>{n(RESORT.altitudeMax)} m</strong>
         </li>
         <li>
-          <strong>50 enneigeurs</strong> en complément de l'enneigement naturel
+          <strong>Neige de culture sur un tiers des pistes</strong>, en complément de
+          l'enneigement naturel
         </li>
       </ul>
       <p>

@@ -311,17 +311,23 @@ export const PROPERTY = {
   },
 } as const;
 
-/** Le domaine skiable d'Albiez — chiffres affichés sur la page ski. */
+/**
+ * Le domaine skiable d'Albiez — chiffres affichés sur la page ski, l'accueil et le guide.
+ *
+ * Chiffres de l'exploitant (station-albiez.com, repris par Skiinfo et la mairie), relevés le
+ * 2026-12-08 et validés par l'hôte : 35 km, 1 500 – 2 100 m (2 100 m est aussi le haut des
+ * Aplanes sur le plan des pistes), 8 remontées (2 télésièges, 6 téléskis, fils neige et tapis).
+ * L'étude ClimSnow de la commune (27/04/2024) mesure 22,5 km sur les tracés : les 35 km sont
+ * un chiffre annoncé, à ne jamais présenter comme une mesure. Pas de nombre de pistes ni
+ * d'enneigeurs : aucune source ne confirmait les 22 pistes et 50 enneigeurs d'avant.
+ */
 export const RESORT = {
   name: "Albiez",
   valley: "Maurienne",
   altitudeMin: 1500,
-  altitudeMax: 2060,
-  slopesKm: 40,
-  pistes: 22,
-  lifts: 13,
-  /** Enneigeurs, en complément de l'enneigement naturel. */
-  snowGuns: 50,
+  altitudeMax: 2100,
+  slopesKm: 35,
+  lifts: 8,
 } as const;
 
 /**

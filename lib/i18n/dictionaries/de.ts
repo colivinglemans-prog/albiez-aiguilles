@@ -1,5 +1,9 @@
 import type { Dictionary } from "../types";
-import { PROPERTY } from "../../property";
+import { PROPERTY, RESORT } from "../../property";
+import { LOCALE_META } from "../locales";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.de.bcp47);
 
 export const de: Dictionary = {
   header: {
@@ -27,7 +31,7 @@ export const de: Dictionary = {
       hiver: {
         title: "Winter zum Skifahren",
         description:
-          "40 km Pisten zwischen 1.500 und 2.060 m, Pistenzugang in 250 Metern mit Skischule und Kinderskiclub Piou-Piou, ein großer Skischrank auf dem Treppenabsatz und ein Raclette, das nach dem Skitag auf Sie wartet.",
+          `${RESORT.slopesKm} km Pisten zwischen ${n(RESORT.altitudeMin)} und ${n(RESORT.altitudeMax)} m, Pistenzugang in 250 Metern mit Skischule und Kinderskiclub Piou-Piou, ein großer Skischrank auf dem Treppenabsatz und ein Raclette, das nach dem Skitag auf Sie wartet.`,
         cta: "Die Skisaison entdecken",
       },
       ete: {
@@ -71,7 +75,7 @@ export const de: Dictionary = {
       heading: "Skifahren in Albiez: die Wohnung 250 m von den Pisten",
       tagline: (p) => `Skigebiet geöffnet vom ${p.du} bis ${p.au}`,
       intro:
-        "Albiez ist ein familiäres Skigebiet in der Maurienne, überschaubar und ohne Warteschlangen. Es reicht von 1.500 bis 2.060 Meter, mit 40 km Pisten und 13 Bergbahnen. Von der Wohnung sind es 250 Meter bis zum Pistenzugang – und dort ist alles beieinander: Pistenstart, Geschäfte, Skischule und Kinderskiclub Piou-Piou.",
+        `Albiez ist ein familiäres Skigebiet in der Maurienne, überschaubar und ohne Warteschlangen. Es reicht von ${n(RESORT.altitudeMin)} bis ${n(RESORT.altitudeMax)} Meter, mit ${RESORT.slopesKm} km Pisten und ${RESORT.lifts} Bergbahnen. Von der Wohnung sind es 250 Meter bis zum Pistenzugang – und dort ist alles beieinander: Pistenstart, Geschäfte, Skischule und Kinderskiclub Piou-Piou.`,
       highlights: [
         {
           title: "Pistenzugang in 250 m",
@@ -86,7 +90,7 @@ export const de: Dictionary = {
         {
           title: "Familiäres Skigebiet",
           description:
-            "40 km Pisten, 13 Bergbahnen, von 1.500 bis 2.060 m. Genug für eine Woche, ruhig genug zum Lernen.",
+            `${RESORT.slopesKm} km Pisten, ${RESORT.lifts} Bergbahnen, von ${n(RESORT.altitudeMin)} bis ${n(RESORT.altitudeMax)} m. Genug für eine Woche, ruhig genug zum Lernen.`,
         },
         {
           title: "Heimkommen ins Warme",
@@ -96,9 +100,8 @@ export const de: Dictionary = {
       ],
       activitiesTitle: "Was man im Winter in Albiez unternimmt",
       resortFacts: {
-        pistes: "Pisten",
+        slopes: "Pisten",
         lifts: "Bergbahnen",
-        snowGuns: "Schneekanonen",
       },
       activities: [
         {
@@ -443,7 +446,7 @@ export const de: Dictionary = {
       "Chemin du Châtel, 73300 Albiez-Montrond — ruhig gelegen, im Tal der Maurienne.",
     resortTitle: "Das Skigebiet Albiez",
     resortDescription:
-      "Ein familiäres Skigebiet in der Maurienne, zwischen 1.500 und 2.060 Metern Höhe. Genug Pisten für eine Woche, wenig genug Betrieb, um dort Skifahren zu lernen.",
+      `Ein familiäres Skigebiet in der Maurienne, zwischen ${n(RESORT.altitudeMin)} und ${n(RESORT.altitudeMax)} Metern Höhe. Genug Pisten für eine Woche, wenig genug Betrieb, um dort Skifahren zu lernen.`,
     openMaps: "In Google Maps öffnen",
     altitudeLabel: "Höhe der Wohnung",
     resortStats: {

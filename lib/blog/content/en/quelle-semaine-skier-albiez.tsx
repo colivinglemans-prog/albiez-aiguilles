@@ -1,4 +1,9 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.en.bcp47);
 
 /*
  * 2026-2027 season calendar, taken on 8 November 2026. See the French version for the
@@ -91,7 +96,7 @@ export default function Article() {
         <li>
           <strong>Snow, as a rule</strong>: in January, the season is well under way and it
           is cold, which helps the snow hold. It is never a guarantee: a winter can be dry,
-          in January as at any other time. The ski area has 50 snow cannons.
+          in January as at any other time.
         </li>
         <li>
           <strong>Lower prices</strong>: January books less well than the rest of the
@@ -214,7 +219,8 @@ export default function Article() {
         <li>
           <strong>What you lose</strong>: the snow depends a great deal on the year. It can
           be excellent or tired, heavier in the afternoon and thinner at the bottom of the
-          slopes. The ski area rises from 1,500 to 2,060 m: it is impossible to promise
+          slopes. The ski area rises from {n(RESORT.altitudeMin)} to{" "}
+          {n(RESORT.altitudeMax)} m: it is impossible to promise
           anything in advance. The karaoke stops on 16 March and the welcome drink on the
           15th.
         </li>

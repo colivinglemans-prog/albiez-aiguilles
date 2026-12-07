@@ -1,5 +1,9 @@
 import type { Dictionary } from "../types";
-import { PROPERTY } from "../../property";
+import { PROPERTY, RESORT } from "../../property";
+import { LOCALE_META } from "../locales";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.en.bcp47);
 
 export const en: Dictionary = {
   header: {
@@ -27,7 +31,7 @@ export const en: Dictionary = {
       hiver: {
         title: "Winter on the slopes",
         description:
-          "40 km of pistes between 1,500 and 2,060 m, the foot of the slopes 250 metres away with the ski school and the kids' club, a large ski locker on the landing and a raclette waiting when you get back.",
+          `${RESORT.slopesKm} km of pistes between ${n(RESORT.altitudeMin)} and ${n(RESORT.altitudeMax)} m, the foot of the slopes 250 metres away with the ski school and the kids' club, a large ski locker on the landing and a raclette waiting when you get back.`,
         cta: "Explore the ski season",
       },
       ete: {
@@ -68,7 +72,7 @@ export const en: Dictionary = {
       heading: "Skiing in Albiez: an apartment 250 m from the slopes",
       tagline: (p) => `Ski area open from ${p.du} to ${p.au}`,
       intro:
-        "Albiez is a family resort in the Maurienne valley — small enough to feel calm, big enough for a full week. The ski area runs from 1,500 to 2,060 metres, with 40 km of pistes served by 13 lifts. From the apartment, 250 metres take you to the foot of the slopes — and everything is there: the piste departure, the shops, the ski school and the Piou-Piou kids' club.",
+        `Albiez is a family resort in the Maurienne valley — small enough to feel calm, big enough for a full week. The ski area runs from ${n(RESORT.altitudeMin)} to ${n(RESORT.altitudeMax)} metres, with ${RESORT.slopesKm} km of pistes served by ${RESORT.lifts} lifts. From the apartment, 250 metres take you to the foot of the slopes — and everything is there: the piste departure, the shops, the ski school and the Piou-Piou kids' club.`,
       highlights: [
         {
           title: "250 m to the foot of the slopes",
@@ -83,7 +87,7 @@ export const en: Dictionary = {
         {
           title: "A family resort",
           description:
-            "40 km of pistes, 13 lifts, 1,500 to 2,060 m. Enough for a week, quiet enough to learn on.",
+            `${RESORT.slopesKm} km of pistes, ${RESORT.lifts} lifts, ${n(RESORT.altitudeMin)} to ${n(RESORT.altitudeMax)} m. Enough for a week, quiet enough to learn on.`,
         },
         {
           title: "Coming back to the warm",
@@ -93,9 +97,8 @@ export const en: Dictionary = {
       ],
       activitiesTitle: "What to do in Albiez in winter",
       resortFacts: {
-        pistes: "runs",
+        slopes: "of pistes",
         lifts: "lifts",
-        snowGuns: "snow guns",
       },
       activities: [
         {
@@ -423,7 +426,7 @@ export const en: Dictionary = {
       "Chemin du Châtel, 73300 Albiez-Montrond — quiet, in the Maurienne valley.",
     resortTitle: "The Albiez ski area",
     resortDescription:
-      "A family resort in the Maurienne, between 1,500 and 2,060 metres. Enough pistes for a week, few enough people to learn to ski on them.",
+      `A family resort in the Maurienne, between ${n(RESORT.altitudeMin)} and ${n(RESORT.altitudeMax)} metres. Enough pistes for a week, few enough people to learn to ski on them.`,
     openMaps: "Open in Google Maps",
     altitudeLabel: "Apartment altitude",
     resortStats: {

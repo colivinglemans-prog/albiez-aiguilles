@@ -68,7 +68,7 @@ export default function Article() {
       <h2>D'inverno, lo stesso lago</h2>
       <p>
         Da dicembre a marzo lo specchio d'acqua fa da{" "}
-        <strong>riserva per i 50 cannoni da neve</strong> del comprensorio. È lui a garantire una
+        <strong>riserva per i cannoni da neve</strong> del comprensorio. È lui a garantire una
         parte dell'innevamento delle piste. La passeggiata attorno resta possibile, in uno scenario
         del tutto diverso.
       </p>

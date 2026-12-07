@@ -1,5 +1,9 @@
 import type { Dictionary } from "../types";
-import { PROPERTY } from "../../property";
+import { PROPERTY, RESORT } from "../../property";
+import { LOCALE_META } from "../locales";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.fr.bcp47);
 
 export const fr: Dictionary = {
   header: {
@@ -27,7 +31,7 @@ export const fr: Dictionary = {
       hiver: {
         title: "L'hiver au ski",
         description:
-          "40 km de pistes entre 1 500 et 2 060 m, un front de neige à 250 mètres avec l'ESF et le club Piou-Piou, un grand casier à skis sur le palier et une raclette qui vous attend au retour.",
+          `${RESORT.slopesKm} km de pistes entre ${n(RESORT.altitudeMin)} et ${n(RESORT.altitudeMax)} m, un front de neige à 250 mètres avec l'ESF et le club Piou-Piou, un grand casier à skis sur le palier et une raclette qui vous attend au retour.`,
         cta: "Découvrir la saison de ski",
       },
       ete: {
@@ -71,7 +75,7 @@ export const fr: Dictionary = {
       heading: "Ski à Albiez : l'appartement à 250 m des pistes",
       tagline: (p) => `Domaine skiable ouvert du ${p.du} au ${p.au}`,
       intro:
-        "Albiez est une station familiale de Maurienne, à taille humaine et sans file d'attente. Le domaine s'étend de 1 500 à 2 060 mètres, avec 40 km de pistes desservies par 13 remontées mécaniques. Depuis l'appartement, 250 mètres suffisent pour rejoindre le front de neige — et tout s'y trouve : le départ des pistes, les commerces, l'école de ski et le club Piou-Piou.",
+        `Albiez est une station familiale de Maurienne, à taille humaine et sans file d'attente. Le domaine s'étend de ${n(RESORT.altitudeMin)} à ${n(RESORT.altitudeMax)} mètres, avec ${RESORT.slopesKm} km de pistes desservies par ${RESORT.lifts} remontées mécaniques. Depuis l'appartement, 250 mètres suffisent pour rejoindre le front de neige — et tout s'y trouve : le départ des pistes, les commerces, l'école de ski et le club Piou-Piou.`,
       highlights: [
         {
           title: "Le front de neige à 250 m",
@@ -86,7 +90,7 @@ export const fr: Dictionary = {
         {
           title: "Station familiale",
           description:
-            "40 km de pistes, 13 remontées, de 1 500 à 2 060 m. Assez pour la semaine, assez calme pour apprendre.",
+            `${RESORT.slopesKm} km de pistes, ${RESORT.lifts} remontées, de ${n(RESORT.altitudeMin)} à ${n(RESORT.altitudeMax)} m. Assez pour la semaine, assez calme pour apprendre.`,
         },
         {
           title: "Le retour au chaud",
@@ -96,9 +100,8 @@ export const fr: Dictionary = {
       ],
       activitiesTitle: "Que faire à Albiez l'hiver",
       resortFacts: {
-        pistes: "pistes",
+        slopes: "de pistes",
         lifts: "remontées",
-        snowGuns: "enneigeurs",
       },
       activities: [
         {
@@ -440,7 +443,7 @@ export const fr: Dictionary = {
       "Chemin du Châtel, 73300 Albiez-Montrond — au calme, dans la vallée de la Maurienne.",
     resortTitle: "La station d'Albiez",
     resortDescription:
-      "Une station familiale de Maurienne, entre 1 500 et 2 060 mètres d'altitude. Assez de pistes pour une semaine, assez peu de monde pour y apprendre à skier.",
+      `Une station familiale de Maurienne, entre ${n(RESORT.altitudeMin)} et ${n(RESORT.altitudeMax)} mètres d'altitude. Assez de pistes pour une semaine, assez peu de monde pour y apprendre à skier.`,
     openMaps: "Ouvrir dans Google Maps",
     altitudeLabel: "Altitude du logement",
     resortStats: {

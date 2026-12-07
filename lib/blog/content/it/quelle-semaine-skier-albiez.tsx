@@ -1,4 +1,9 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.it.bcp47);
 
 /*
  * Calendario della stagione 2026-2027: fonti e nota sull'aggiornamento annuale nella
@@ -91,7 +96,7 @@ export default function Article() {
         <li>
           <strong>Neve, in genere</strong>: a gennaio la stagione è avviata e fa freddo, il
           che aiuta la neve a tenere. Non è mai una garanzia: un inverno può essere secco, a
-          gennaio come in altri mesi. Il comprensorio conta 50 cannoni da neve.
+          gennaio come in altri mesi.
         </li>
         <li>
           <strong>Prezzi più bassi</strong>: gennaio si affitta meno bene del resto della
@@ -213,7 +218,7 @@ export default function Article() {
         <li>
           <strong>Che cosa si perde</strong>: la neve dipende molto dall'annata. Può essere
           eccellente come stanca, più pesante il pomeriggio e più sottile in fondo alle piste.
-          Il comprensorio sale da 1 500 a 2 060 m: impossibile promettere qualsiasi cosa in
+          Il comprensorio sale da {n(RESORT.altitudeMin)} a {n(RESORT.altitudeMax)} m: impossibile promettere qualsiasi cosa in
           anticipo. Il karaoke si ferma il 16 marzo e l'aperitivo di benvenuto il 15.
         </li>
       </ul>

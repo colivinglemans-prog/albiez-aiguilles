@@ -1,27 +1,29 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.it.bcp47);
 
 export default function Article() {
   return (
     <>
       <p className="lead">
-        Albiez è una località per famiglie della valle della Maurienne: 40 km di piste, 13 impianti di risalita,
-        22 piste tra 1500 e 2060 metri. Si divide in tre settori — Montrond, Chef-lieu e Le Mollard — a cui si
+        Albiez è una località per famiglie della valle della Maurienne: {RESORT.slopesKm} km di piste e{" "}
+        {RESORT.lifts} impianti di risalita tra {n(RESORT.altitudeMin)} e {n(RESORT.altitudeMax)} metri. Si divide in tre settori — Montrond, Chef-lieu e Le Mollard — a cui si
         aggiunge il paese vicino di Albiez-le-Jeune. Il nostro appartamento è a Le Mollard, il più alto dei tre.
       </p>
 
       <h2>Il comprensorio in numeri</h2>
       <ul>
         <li>
-          <strong>40 km di piste</strong> distribuiti su <strong>22 piste</strong>
+          <strong>{RESORT.slopesKm} km di piste</strong>
         </li>
         <li>
-          <strong>13 impianti di risalita</strong>
+          <strong>{RESORT.lifts} impianti di risalita</strong>
         </li>
         <li>
-          Quota: da <strong>1500 m</strong> a <strong>2060 m</strong>
-        </li>
-        <li>
-          <strong>50 cannoni da neve</strong> a integrazione dell'innevamento naturale
+          Quota: da <strong>{n(RESORT.altitudeMin)} m</strong> a <strong>{n(RESORT.altitudeMax)} m</strong>
         </li>
       </ul>
       <p>

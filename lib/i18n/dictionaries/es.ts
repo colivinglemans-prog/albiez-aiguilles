@@ -1,5 +1,9 @@
 import type { Dictionary } from "../types";
-import { PROPERTY } from "../../property";
+import { PROPERTY, RESORT } from "../../property";
+import { LOCALE_META } from "../locales";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.es.bcp47);
 
 export const es: Dictionary = {
   header: {
@@ -27,7 +31,7 @@ export const es: Dictionary = {
       hiver: {
         title: "El invierno esquiando",
         description:
-          "40 km de pistas entre 1500 y 2060 m, acceso a pistas a 250 metros con la escuela de esquí y el club Piou-Piou, un amplio guardaesquís en el rellano y una raclette esperándole al volver.",
+          `${RESORT.slopesKm} km de pistas entre ${n(RESORT.altitudeMin)} y ${n(RESORT.altitudeMax)} m, acceso a pistas a 250 metros con la escuela de esquí y el club Piou-Piou, un amplio guardaesquís en el rellano y una raclette esperándole al volver.`,
         cta: "Descubrir la temporada de esquí",
       },
       ete: {
@@ -71,7 +75,7 @@ export const es: Dictionary = {
       heading: "Esquí en Albiez: el apartamento a 250 m de las pistas",
       tagline: (p) => `Dominio esquiable abierto del ${p.du} al ${p.au}`,
       intro:
-        "Albiez es una estación familiar de la Maurienne, a escala humana y sin colas. El dominio se extiende de 1500 a 2060 metros, con 40 km de pistas y 13 remontes. Desde el apartamento, 250 metros bastan para llegar al acceso a pistas, y allí está todo: la salida de las pistas, las tiendas, la escuela de esquí y el club Piou-Piou.",
+        `Albiez es una estación familiar de la Maurienne, a escala humana y sin colas. El dominio se extiende de ${n(RESORT.altitudeMin)} a ${n(RESORT.altitudeMax)} metros, con ${RESORT.slopesKm} km de pistas y ${RESORT.lifts} remontes. Desde el apartamento, 250 metros bastan para llegar al acceso a pistas, y allí está todo: la salida de las pistas, las tiendas, la escuela de esquí y el club Piou-Piou.`,
       highlights: [
         {
           title: "Acceso a pistas a 250 m",
@@ -86,7 +90,7 @@ export const es: Dictionary = {
         {
           title: "Estación familiar",
           description:
-            "40 km de pistas, 13 remontes, de 1500 a 2060 m. Suficiente para una semana, lo bastante tranquila para aprender.",
+            `${RESORT.slopesKm} km de pistas, ${RESORT.lifts} remontes, de ${n(RESORT.altitudeMin)} a ${n(RESORT.altitudeMax)} m. Suficiente para una semana, lo bastante tranquila para aprender.`,
         },
         {
           title: "La vuelta al calor",
@@ -96,9 +100,8 @@ export const es: Dictionary = {
       ],
       activitiesTitle: "Qué hacer en Albiez en invierno",
       resortFacts: {
-        pistes: "pistas",
+        slopes: "de pistas",
         lifts: "remontes",
-        snowGuns: "cañones de nieve",
       },
       activities: [
         {
@@ -442,7 +445,7 @@ export const es: Dictionary = {
       "Chemin du Châtel, 73300 Albiez-Montrond — tranquilo, en el valle de la Maurienne.",
     resortTitle: "La estación de Albiez",
     resortDescription:
-      "Una estación familiar de la Maurienne, entre 1500 y 2060 metros de altitud. Pistas suficientes para una semana, poca gente para aprender a esquiar.",
+      `Una estación familiar de la Maurienne, entre ${n(RESORT.altitudeMin)} y ${n(RESORT.altitudeMax)} metros de altitud. Pistas suficientes para una semana, poca gente para aprender a esquiar.`,
     openMaps: "Abrir en Google Maps",
     altitudeLabel: "Altitud del alojamiento",
     resortStats: {

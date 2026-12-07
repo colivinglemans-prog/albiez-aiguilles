@@ -65,7 +65,7 @@ export interface SeasonContent<DistanceLabelKey extends string = string> {
    * mots. Présent l'hiver seulement : c'est aussi ce qui met cette première activité
    * en pleine largeur, le domaine skiable étant l'argument principal de la page ski.
    */
-  resortFacts?: { pistes: string; lifts: string; snowGuns: string };
+  resortFacts?: { slopes: string; lifts: string };
   /** Libellés des distances, indexés par la clé de DISTANCES. */
   distanceLabels: Record<DistanceLabelKey, string>;
   /**

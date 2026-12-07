@@ -1,4 +1,9 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.es.bcp47);
 
 /*
  * Calendario de la temporada 2026-2027: fuentes y nota de actualización anual en la
@@ -93,8 +98,7 @@ export default function Article() {
         <li>
           <strong>Nieve, en general</strong>: en enero, la temporada está asentada y hace
           frío, lo que ayuda a que la nieve aguante. Nunca es una garantía: un invierno
-          puede ser seco, en enero como en cualquier otro momento. El dominio cuenta con 50
-          cañones de nieve.
+          puede ser seco, en enero como en cualquier otro momento.
         </li>
         <li>
           <strong>Precios más bajos</strong>: enero se alquila peor que el resto de la
@@ -218,7 +222,7 @@ export default function Article() {
         <li>
           <strong>Lo que se pierde</strong>: la nieve depende mucho del año. Puede estar
           excelente o cansada, más pesada por la tarde y más escasa al pie de las pistas. El
-          dominio sube de 1 500 a 2 060 m: imposible prometer nada de antemano. El karaoke
+          dominio sube de {n(RESORT.altitudeMin)} a {n(RESORT.altitudeMax)} m: imposible prometer nada de antemano. El karaoke
           termina el 16 de marzo y el aperitivo de bienvenida el 15.
         </li>
       </ul>

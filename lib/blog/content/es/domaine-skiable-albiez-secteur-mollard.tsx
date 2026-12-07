@@ -1,11 +1,16 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.es.bcp47);
 
 export default function Article() {
   return (
     <>
       <p className="lead">
-        Albiez es una estación familiar del valle de la Maurienne: 40 km de pistas, 13 remontes mecánicos,
-        22 pistas entre 1500 y 2060 metros. Se divide en tres sectores — Montrond, Chef-lieu y Le Mollard — a
+        Albiez es una estación familiar del valle de la Maurienne: {RESORT.slopesKm} km de pistas y{" "}
+        {RESORT.lifts} remontes mecánicos entre {n(RESORT.altitudeMin)} y {n(RESORT.altitudeMax)} metros. Se divide en tres sectores — Montrond, Chef-lieu y Le Mollard — a
         los que se añade el pueblo vecino de Albiez-le-Jeune. Nuestro apartamento está en Le Mollard, el más alto
         de los tres.
       </p>
@@ -13,16 +18,13 @@ export default function Article() {
       <h2>El dominio en cifras</h2>
       <ul>
         <li>
-          <strong>40 km de pistas</strong> repartidos en <strong>22 pistas</strong>
+          <strong>{RESORT.slopesKm} km de pistas</strong>
         </li>
         <li>
-          <strong>13 remontes mecánicos</strong>
+          <strong>{RESORT.lifts} remontes mecánicos</strong>
         </li>
         <li>
-          Altitud: de <strong>1500 m</strong> a <strong>2060 m</strong>
-        </li>
-        <li>
-          <strong>50 cañones de nieve</strong> como complemento de la nieve natural
+          Altitud: de <strong>{n(RESORT.altitudeMin)} m</strong> a <strong>{n(RESORT.altitudeMax)} m</strong>
         </li>
       </ul>
       <p>

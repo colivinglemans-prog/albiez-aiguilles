@@ -1,4 +1,8 @@
-import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
+import { DEFAULT_LOCALE, LOCALE_META, type Locale } from "@/lib/i18n";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`) dans les descriptions, formatés pour la langue. */
+const n = (l: Locale, v: number) => v.toLocaleString(LOCALE_META[l].bcp47);
 import type { Season } from "@/lib/seasons";
 import { STAGES, type Stage } from "./stages";
 
@@ -1960,7 +1964,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
       fr: {
         title: "Skier à Albiez au Mollard : télésièges, téléskis et pistes",
         description:
-          "40 km de pistes, 13 remontées, 22 pistes de 1 500 à 2 060 m. Comment attaquer le domaine d'Albiez depuis le Mollard : Échaux, Aplanes, Coucou et Polytre.",
+          `${RESORT.slopesKm} km de pistes, ${RESORT.lifts} remontées, de ${n("fr", RESORT.altitudeMin)} à ${n("fr", RESORT.altitudeMax)} m. Comment attaquer le domaine d'Albiez depuis le Mollard : Échaux, Aplanes, Coucou et Polytre.`,
         excerpt:
           "Le Mollard est le secteur le plus haut de la station. Voici par quelle remontée commencer sa journée selon son niveau.",
         keywords: [
@@ -1974,7 +1978,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
       en: {
         title: "Skiing Albiez from Le Mollard: chairlifts, drag lifts and pistes",
         description:
-          "40 km of pistes, 13 lifts and 22 runs between 1,500 and 2,060 m. How to open your day on the Albiez ski area from the Mollard: Échaux, Aplanes, Coucou and Polytre.",
+          `${RESORT.slopesKm} km of pistes and ${RESORT.lifts} lifts between ${n("en", RESORT.altitudeMin)} and ${n("en", RESORT.altitudeMax)} m. How to open your day on the Albiez ski area from the Mollard: Échaux, Aplanes, Coucou and Polytre.`,
         excerpt:
           "The Mollard is the highest of the resort's sectors. Here is which lift to start with, depending on your level.",
         keywords: [
@@ -1989,7 +1993,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
         title:
           "Skifahren in Albiez ab Le Mollard: Sessellifte, Schlepper, Pisten",
         description:
-          "40 km Pisten, 13 Bergbahnen, 22 Abfahrten von 1.500 bis 2.060 m. Wie Sie das Skigebiet von Albiez ab Le Mollard angehen: Échaux, Aplanes, Coucou und Polytre.",
+          `${RESORT.slopesKm} km Pisten, ${RESORT.lifts} Bergbahnen, von ${n("de", RESORT.altitudeMin)} bis ${n("de", RESORT.altitudeMax)} m. Wie Sie das Skigebiet von Albiez ab Le Mollard angehen: Échaux, Aplanes, Coucou und Polytre.`,
         excerpt:
           "Le Mollard ist der höchste Sektor des Skigebiets. Hier steht, mit welcher Bahn Sie Ihren Tag beginnen – je nach Niveau.",
         keywords: [
@@ -2004,7 +2008,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
         title:
           "Esquiar en Albiez desde Le Mollard: telesillas, telesquís, pistas",
         description:
-          "40 km de pistas, 13 remontes y 22 pistas de 1500 a 2060 m. Cómo atacar el dominio de Albiez desde Le Mollard: Échaux, Aplanes, Coucou y Polytre.",
+          `${RESORT.slopesKm} km de pistas y ${RESORT.lifts} remontes, de ${n("es", RESORT.altitudeMin)} a ${n("es", RESORT.altitudeMax)} m. Cómo atacar el dominio de Albiez desde Le Mollard: Échaux, Aplanes, Coucou y Polytre.`,
         excerpt:
           "Le Mollard es el sector más alto de la estación. Aquí está por qué remonte empezar la jornada según su nivel.",
         keywords: [
@@ -2019,7 +2023,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
         title:
           "Sciare ad Albiez da Le Mollard: seggiovie, skilift e piste",
         description:
-          "40 km di piste, 13 impianti, 22 piste da 1500 a 2060 m. Come affrontare il comprensorio di Albiez da Le Mollard: Échaux, Aplanes, Coucou e Polytre.",
+          `${RESORT.slopesKm} km di piste e ${RESORT.lifts} impianti, da ${n("it", RESORT.altitudeMin)} a ${n("it", RESORT.altitudeMax)} m. Come affrontare il comprensorio di Albiez da Le Mollard: Échaux, Aplanes, Coucou e Polytre.`,
         excerpt:
           "Le Mollard è il settore più alto della località. Ecco da quale impianto iniziare la giornata in base al proprio livello.",
         keywords: [

@@ -1,11 +1,16 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.en.bcp47);
 
 export default function Article() {
   return (
     <>
       <p className="lead">
-        Albiez is a family ski resort in the Maurienne valley: 40 km of pistes, 13 lifts and
-        22 runs between 1,500 and 2,060 metres. It splits into three sectors — Montrond,
+        Albiez is a family ski resort in the Maurienne valley: {RESORT.slopesKm} km of pistes
+        and {RESORT.lifts} lifts between {n(RESORT.altitudeMin)} and {n(RESORT.altitudeMax)} metres. It splits into three sectors — Montrond,
         the Chef-lieu and the Mollard — plus the neighbouring village of
         Albiez-le-Jeune. Our apartment is in the Mollard, the highest of the three.
       </p>
@@ -13,16 +18,13 @@ export default function Article() {
       <h2>The ski area in numbers</h2>
       <ul>
         <li>
-          <strong>40 km of pistes</strong> across <strong>22 runs</strong>
+          <strong>{RESORT.slopesKm} km of pistes</strong>
         </li>
         <li>
-          <strong>13 lifts</strong>
+          <strong>{RESORT.lifts} lifts</strong>
         </li>
         <li>
-          Altitude: <strong>1,500 m</strong> to <strong>2,060 m</strong>
-        </li>
-        <li>
-          <strong>50 snow cannons</strong> topping up the natural cover
+          Altitude: <strong>{n(RESORT.altitudeMin)} m</strong> to <strong>{n(RESORT.altitudeMax)} m</strong>
         </li>
       </ul>
       <p>

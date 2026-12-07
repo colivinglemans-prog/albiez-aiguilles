@@ -67,7 +67,7 @@ export default function Article() {
       <h2>Im Winter derselbe See</h2>
       <p>
         Von Dezember bis März dient das Gewässer als{" "}
-        <strong>Wasserspeicher für die 50 Schneekanonen</strong> des Skigebiets. Er sichert einen
+        <strong>Wasserspeicher für die Schneekanonen</strong> des Skigebiets. Er sichert einen
         Teil der Beschneiung der Pisten. Der Spaziergang rundherum bleibt möglich, in einer ganz
         anderen Kulisse.
       </p>

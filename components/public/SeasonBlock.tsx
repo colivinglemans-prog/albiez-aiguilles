@@ -50,10 +50,9 @@ export default function SeasonBlock({
   const facts = content.resortFacts;
   const factPills = facts
     ? [
-        `${RESORT.pistes} ${facts.pistes}`,
+        `${RESORT.slopesKm} km ${facts.slopes}`,
         `${RESORT.lifts} ${facts.lifts}`,
         `${number.format(RESORT.altitudeMin)} – ${number.format(RESORT.altitudeMax)} m`,
-        `${RESORT.snowGuns} ${facts.snowGuns}`,
       ]
     : [];
 

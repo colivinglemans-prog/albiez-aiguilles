@@ -67,7 +67,7 @@ export default function Article() {
       <h2>En invierno, el mismo lago</h2>
       <p>
         De diciembre a marzo, la lámina de agua sirve de{" "}
-        <strong>reserva para los 50 cañones de nieve</strong> del dominio. Es ella la que garantiza
+        <strong>reserva para los cañones de nieve</strong> del dominio. Es ella la que garantiza
         parte de la nieve de las pistas. El paseo alrededor sigue siendo posible, en un decorado
         completamente distinto.
       </p>

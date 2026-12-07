@@ -67,7 +67,7 @@ export default function Article() {
       <h2>L'hiver, le même lac</h2>
       <p>
         De décembre à mars, le plan d'eau sert de <strong>réserve d'eau pour les
-        50 enneigeurs</strong> du domaine. C'est lui qui garantit une partie de
+        enneigeurs</strong> du domaine. C'est lui qui garantit une partie de
         l'enneigement des pistes. La balade autour reste possible, dans un tout autre décor.
       </p>
 

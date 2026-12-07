@@ -1,4 +1,9 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.de.bcp47);
 
 /*
  * Kalender der Saison 2026-2027, am 8. November 2026 erhoben. Quellen und Hinweis zur
@@ -90,8 +95,7 @@ export default function Article() {
         <li>
           <strong>In der Regel Schnee</strong>: Im Januar hat sich die Saison eingespielt und
           es ist kalt, was dem Schnee hilft zu halten. Eine Garantie ist das nie: Ein Winter
-          kann trocken sein, im Januar wie zu jeder anderen Zeit. Das Skigebiet verfügt über
-          50 Schneekanonen.
+          kann trocken sein, im Januar wie zu jeder anderen Zeit.
         </li>
         <li>
           <strong>Niedrigere Preise</strong>: Der Januar ist weniger gefragt als der Rest der
@@ -213,7 +217,8 @@ export default function Article() {
         <li>
           <strong>Was man verliert</strong>: Der Schnee hängt stark vom Jahr ab. Er kann
           ausgezeichnet wie müde sein, nachmittags schwerer und am unteren Ende der Pisten
-          dünner. Das Skigebiet reicht von 1.500 bis 2.060 m: Unmöglich, im Voraus irgendetwas
+          dünner. Das Skigebiet reicht von {n(RESORT.altitudeMin)} bis{" "}
+          {n(RESORT.altitudeMax)} m: Unmöglich, im Voraus irgendetwas
           zu versprechen. Das Karaoke endet am 16. März und der Begrüßungsumtrunk am 15.
         </li>
       </ul>

@@ -1,5 +1,9 @@
 import type { Dictionary } from "../types";
-import { PROPERTY } from "../../property";
+import { PROPERTY, RESORT } from "../../property";
+import { LOCALE_META } from "../locales";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.it.bcp47);
 
 export const it: Dictionary = {
   header: {
@@ -27,7 +31,7 @@ export const it: Dictionary = {
       hiver: {
         title: "L'inverno sugli sci",
         description:
-          "40 km di piste tra 1500 e 2060 m, accesso alle piste a 250 metri con la scuola di sci e il club Piou-Piou, un ampio armadietto per gli sci sul pianerottolo e una raclette che vi aspetta al rientro.",
+          `${RESORT.slopesKm} km di piste tra ${n(RESORT.altitudeMin)} e ${n(RESORT.altitudeMax)} m, accesso alle piste a 250 metri con la scuola di sci e il club Piou-Piou, un ampio armadietto per gli sci sul pianerottolo e una raclette che vi aspetta al rientro.`,
         cta: "Scoprire la stagione dello sci",
       },
       ete: {
@@ -71,7 +75,7 @@ export const it: Dictionary = {
       heading: "Sci ad Albiez: l'appartamento a 250 m dalle piste",
       tagline: (p) => `Comprensorio aperto dal ${p.du} al ${p.au}`,
       intro:
-        "Albiez è una località per famiglie della Maurienne, a misura d'uomo e senza code. Il comprensorio si estende da 1500 a 2060 metri, con 40 km di piste servite da 13 impianti di risalita. Dall'appartamento bastano 250 metri per raggiungere l'accesso alle piste, e lì c'è tutto: la partenza delle piste, i negozi, la scuola di sci e il club Piou-Piou.",
+        `Albiez è una località per famiglie della Maurienne, a misura d'uomo e senza code. Il comprensorio si estende da ${n(RESORT.altitudeMin)} a ${n(RESORT.altitudeMax)} metri, con ${RESORT.slopesKm} km di piste servite da ${RESORT.lifts} impianti di risalita. Dall'appartamento bastano 250 metri per raggiungere l'accesso alle piste, e lì c'è tutto: la partenza delle piste, i negozi, la scuola di sci e il club Piou-Piou.`,
       highlights: [
         {
           title: "L'accesso alle piste a 250 m",
@@ -86,7 +90,7 @@ export const it: Dictionary = {
         {
           title: "Località per famiglie",
           description:
-            "40 km di piste, 13 impianti, da 1500 a 2060 m. Abbastanza per una settimana, abbastanza tranquilla per imparare.",
+            `${RESORT.slopesKm} km di piste, ${RESORT.lifts} impianti, da ${n(RESORT.altitudeMin)} a ${n(RESORT.altitudeMax)} m. Abbastanza per una settimana, abbastanza tranquilla per imparare.`,
         },
         {
           title: "Il rientro al caldo",
@@ -96,9 +100,8 @@ export const it: Dictionary = {
       ],
       activitiesTitle: "Cosa fare ad Albiez d'inverno",
       resortFacts: {
-        pistes: "piste",
+        slopes: "di piste",
         lifts: "impianti",
-        snowGuns: "cannoni da neve",
       },
       activities: [
         {
@@ -442,7 +445,7 @@ export const it: Dictionary = {
       "Chemin du Châtel, 73300 Albiez-Montrond — in tranquillità, nella valle della Maurienne.",
     resortTitle: "La località di Albiez",
     resortDescription:
-      "Una località per famiglie della Maurienne, tra 1500 e 2060 metri di quota. Piste abbastanza per una settimana, poca gente per imparare a sciare.",
+      `Una località per famiglie della Maurienne, tra ${n(RESORT.altitudeMin)} e ${n(RESORT.altitudeMax)} metri di quota. Piste abbastanza per una settimana, poca gente per imparare a sciare.`,
     openMaps: "Aprire in Google Maps",
     altitudeLabel: "Quota dell'alloggio",
     resortStats: {

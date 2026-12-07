@@ -67,7 +67,7 @@ export default function Article() {
       <h2>The same lake in winter</h2>
       <p>
         From December to March, the lake serves as the{" "}
-        <strong>water reservoir for the ski area's 50 snow cannons</strong>. It underwrites
+        <strong>water reservoir for the ski area's snow cannons</strong>. It underwrites
         part of the resort's snow cover. The walk around it is still possible, in an
         entirely different setting.
       </p>

@@ -1,11 +1,16 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.de.bcp47);
 
 export default function Article() {
   return (
     <>
       <p className="lead">
-        Albiez ist ein familiäres Skigebiet im Tal der Maurienne: 40 km Pisten, 13 Bergbahnen, 22 Abfahrten
-        zwischen 1.500 und 2.060 Metern. Es teilt sich in drei Sektoren – Montrond, Chef-lieu und Le Mollard –,
+        Albiez ist ein familiäres Skigebiet im Tal der Maurienne: {RESORT.slopesKm} km Pisten und{" "}
+        {RESORT.lifts} Bergbahnen zwischen {n(RESORT.altitudeMin)} und {n(RESORT.altitudeMax)} Metern. Es teilt sich in drei Sektoren – Montrond, Chef-lieu und Le Mollard –,
         zu denen das Nachbardorf Albiez-le-Jeune hinzukommt. Unsere Wohnung liegt in Le Mollard, dem höchsten der
         drei.
       </p>
@@ -13,16 +18,13 @@ export default function Article() {
       <h2>Das Skigebiet in Zahlen</h2>
       <ul>
         <li>
-          <strong>40 km Pisten</strong> verteilt auf <strong>22 Abfahrten</strong>
+          <strong>{RESORT.slopesKm} km Pisten</strong>
         </li>
         <li>
-          <strong>13 Bergbahnen</strong>
+          <strong>{RESORT.lifts} Bergbahnen</strong>
         </li>
         <li>
-          Höhe: von <strong>1.500 m</strong> bis <strong>2.060 m</strong>
-        </li>
-        <li>
-          <strong>50 Schneekanonen</strong> zur Ergänzung des Naturschnees
+          Höhe: von <strong>{n(RESORT.altitudeMin)} m</strong> bis <strong>{n(RESORT.altitudeMax)} m</strong>
         </li>
       </ul>
       <p>

@@ -1,4 +1,9 @@
 import Link from "next/link";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { RESORT } from "@/lib/property";
+
+/** Chiffres du domaine (`RESORT`), formatés pour la langue. */
+const n = (v: number) => v.toLocaleString(LOCALE_META.fr.bcp47);
 
 /*
  * Calendrier de la saison 2026-2027 :
@@ -97,7 +102,8 @@ export default function Article() {
         <li>
           <strong>De la neige, en général</strong> : en janvier, la saison est installée et
           il fait froid, ce qui aide la neige à tenir. Ce n'est jamais une garantie : un
-          hiver peut être sec, en janvier comme ailleurs. Le domaine compte 50 enneigeurs.
+          hiver peut être sec, en janvier comme ailleurs. Un tiers des pistes est équipé en
+          neige de culture.
         </li>
         <li>
           <strong>Des prix plus bas</strong> : janvier se loue moins bien que le reste de
@@ -219,7 +225,8 @@ export default function Article() {
         <li>
           <strong>Ce qu'on y perd</strong> : la neige dépend beaucoup de l'année. Elle peut
           être excellente comme fatiguée, plus lourde l'après-midi et plus mince en bas des
-          pistes. Le domaine monte de 1 500 à 2 060 m : impossible de promettre quoi que ce
+          pistes. Le domaine monte de {n(RESORT.altitudeMin)} à{" "}
+          {n(RESORT.altitudeMax)} m : impossible de promettre quoi que ce
           soit à l'avance. Le karaoké s'arrête le 16 mars et le pot de bienvenue le 15.
         </li>
       </ul>
