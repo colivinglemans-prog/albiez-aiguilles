@@ -1,0 +1,145 @@
+import Link from "next/link";
+import SnowForecastWidget from "@/lib/blog/SnowForecastWidget";
+import WebcamEmbed from "@/lib/blog/WebcamEmbed";
+import { LOCALE_META } from "@/lib/i18n/locales";
+import { PROPERTY } from "@/lib/property";
+import { formatPeriode, WINTER_OPENING } from "@/lib/seasons";
+
+/*
+ * Sources relevées le 7 décembre 2026 :
+ * - station-albiez.com, page « Webcams » : deux caméras webcam-hd, « Haut des Echaux 1790m »
+ *   et « Front de neige Grand Loup » ;
+ * - bulletin Lumiplan de la station (PROPERTY.links.snowBulletin) : relevés au Chef-Lieu et
+ *   aux Aplanes, pistes et remontées, damage, risque d'avalanche, routes. Hors saison, il
+ *   garde les relevés de l'hiver passé ;
+ * - snow-forecast.com : prévisions à 6 jours sur trois altitudes (l'outil de l'hôte) ;
+ * - l'hôte : les Échaux sont le sommet du télésiège le plus proche de l'appartement.
+ * Dates d'ouverture : WINTER_OPENING, jamais recopiées.
+ */
+export default function Article() {
+  const { du, au } = formatPeriode(LOCALE_META.fr.bcp47, WINTER_OPENING.from, WINTER_OPENING.to);
+  return (
+    <>
+      <p className="lead">
+        Y a-t-il de la neige à Albiez ? Quelles pistes sont ouvertes ? Va-t-il neiger la
+        semaine prochaine ? Les réponses sont ici, en direct : les deux webcams de la station,
+        son bulletin d&apos;enneigement et les prévisions de neige que nous consultons
+        nous-mêmes avant de monter.
+      </p>
+
+      <h2>Les webcams d&apos;Albiez en direct</h2>
+      <p>
+        La première filme depuis le <strong>haut des Échaux</strong>, à 1 790 m : c&apos;est le
+        sommet du télésiège des Échaux, celui qui part du front de neige du Mollard, le plus
+        proche de l&apos;appartement. Ce que vous voyez là, c&apos;est la neige que vous
+        skierez en sortant de chez vous.
+      </p>
+      <WebcamEmbed
+        src={PROPERTY.links.webcam}
+        locale="fr"
+        title="Webcam en direct du haut des Échaux, Albiez-Montrond"
+        caption="Haut des Échaux, 1 790 m, au sommet du télésiège le plus proche de l'appartement."
+        openLabel="Ouvrir la webcam en grand"
+      />
+      <p>La seconde montre le front de neige du Grand Loup.</p>
+      <WebcamEmbed
+        src={PROPERTY.links.webcamFrontDeNeige}
+        locale="fr"
+        title="Webcam en direct du front de neige du Grand Loup, Albiez-Montrond"
+        caption="Front de neige du Grand Loup."
+        openLabel="Ouvrir la webcam en grand"
+      />
+      <p>
+        Les images se rafraîchissent seules. Le lecteur garde aussi un{" "}
+        <strong>historique</strong> et permet de <strong>comparer deux dates</strong> :
+        pratique pour voir ce qu&apos;a donné la chute de neige de la nuit, ou à quoi
+        ressemblait la même semaine l&apos;an dernier.
+      </p>
+
+      <h2>Hauteur de neige et pistes ouvertes : le bulletin de la station</h2>
+      <p>
+        Pour les chiffres, la référence est le{" "}
+        <a href={`${PROPERTY.links.snowBulletin}&lang=fr`} target="_blank" rel="noopener noreferrer">
+          bulletin d&apos;ouverture de la station
+        </a>
+        , mis à jour chaque jour pendant la saison. On y trouve :
+      </p>
+      <ul>
+        <li>
+          la <strong>hauteur de neige</strong> en deux points, au Chef-Lieu et en haut du
+          domaine aux Aplanes, avec la date de la dernière chute ;
+        </li>
+        <li>
+          les <strong>pistes et remontées ouvertes</strong>, une par une, et leur damage ;
+        </li>
+        <li>
+          le <strong>risque d&apos;avalanche</strong> du jour, sur l&apos;échelle de 1 à 5 ;
+        </li>
+        <li>l&apos;état de la route d&apos;Albiez.</li>
+      </ul>
+      <p>
+        Le domaine ouvre <strong>du {du} au {au}</strong>. Hors saison, le bulletin garde les
+        derniers relevés de l&apos;hiver passé : regardez toujours sa date de mise à jour
+        avant d&apos;en tirer une conclusion. Pour le domaine lui-même, voir{" "}
+        <Link href="/fr/guide/domaine-skiable-albiez-secteur-mollard">
+          le domaine skiable d&apos;Albiez
+        </Link>
+        .
+      </p>
+
+      <h2>Prévisions de neige à 6 jours</h2>
+      <p>
+        C&apos;est l&apos;outil que nous utilisons pour savoir s&apos;il va neiger :
+        snow-forecast.com donne la neige et la pluie attendues sur six jours, à trois
+        altitudes du domaine (bas, milieu et haut des pistes). Utile pour choisir le bon jour
+        de ski dans la semaine, ou pour savoir s&apos;il faut sortir les chaînes.
+      </p>
+      <SnowForecastWidget
+        title="Prévisions de neige à 6 jours pour Albiez-Montrond, snow-forecast.com"
+        loadLabel="Afficher les prévisions de neige"
+        cookieNote="Les prévisions s'affichent depuis snow-forecast.com, qui dépose des cookies sur votre appareil. Rien n'est chargé tant que vous n'avez pas cliqué."
+        fullForecastLabel="Voir les prévisions complètes sur snow-forecast.com"
+      />
+
+      <h2>Avant de prendre la route</h2>
+      <p>
+        Quand il a neigé, l&apos;état des routes de Savoie se suit sur{" "}
+        <a href="https://www.savoie-route.fr" target="_blank" rel="noopener noreferrer">
+          savoie-route.fr
+        </a>
+        . Du 1er novembre au 31 mars, pneus hiver ou chaînes sont obligatoires : tout est
+        expliqué dans{" "}
+        <Link href="/fr/guide/pneus-neige-chaines-albiez">
+          monter à Albiez en hiver : pneus, chaînes et route
+        </Link>
+        .
+      </p>
+      <p>
+        Hors des pistes, en raquettes ou en ski de randonnée, lisez le bulletin de risque
+        d&apos;avalanche de Météo-France avant de partir (voir{" "}
+        <Link href="/fr/guide/raquettes-albiez">les raquettes à Albiez</Link>).
+      </p>
+
+      <h2>Les nouvelles de la neige au jour le jour</h2>
+      <p>
+        Le groupe Facebook{" "}
+        <a href={PROPERTY.links.facebookGroup} target="_blank" rel="noopener noreferrer">
+          « Albiez ... vos plus beaux clichés ! »
+        </a>{" "}
+        complète bien les webcams : habitants et habitués y publient leurs photos et
+        l&apos;état de la neige et des sentiers, souvent avant l&apos;ouverture des pistes.
+      </p>
+
+      <h2>La neige est là ? Il reste à choisir sa semaine</h2>
+      <p>
+        Pour comparer les semaines de l&apos;hiver, voir{" "}
+        <Link href="/fr/guide/quelle-semaine-skier-albiez">
+          quelle semaine pour skier à Albiez
+        </Link>
+        . Les dates encore libres sont dans le{" "}
+        <Link href="/fr/ski#reserver">calendrier de l&apos;appartement</Link>, à 250 m des
+        pistes.
+      </p>
+    </>
+  );
+}

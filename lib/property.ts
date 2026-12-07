@@ -277,6 +277,26 @@ export const PROPERTY = {
      */
     webcam: "https://app.webcam-hd.com/albiez/haut-echaux",
     /**
+     * Seconde webcam de la station (webcam-hd) : le front de neige du Grand Loup. Les deux
+     * caméras sont celles que la station intègre elle-même sur sa page « Webcams » (relevé
+     * le 2026-12-07) ; webcam-hd ne dépose aucun cookie, d'où leur affichage direct dans
+     * l'article `webcam-enneigement-albiez`.
+     */
+    webcamFrontDeNeige: "https://app.webcam-hd.com/albiez/front-de-neige-grand-loup",
+    /**
+     * Bulletin d'ouverture de la station (Lumiplan) : hauteur de neige au Chef-Lieu et aux
+     * Aplanes, pistes et remontées ouvertes, risque d'avalanche. Ajouter `&lang=` : fr, en,
+     * de et es existent, **pas `it`** (page vide) — l'article italien renvoie vers `en`.
+     */
+    snowBulletin: "https://bulletinv3.lumiplan.pro/bulletin.php?station=albiez-montrond",
+    /**
+     * Prévisions de neige à 6 jours (snow-forecast.com), l'outil qu'utilise l'hôte. Le
+     * widget gratuit (`…/forecasts/widget/mid/m`, unités métriques) dépose des cookies, dont
+     * un identifiant de visiteur de 20 ans : il ne se charge qu'au clic (`SnowForecastWidget`).
+     */
+    snowForecast: "https://www.snow-forecast.com/resorts/AlbiezMontrond/6day/mid",
+    snowForecastWidget: "https://www.snow-forecast.com/resorts/AlbiezMontrond/forecasts/widget/mid/m",
+    /**
      * Groupe Facebook « Albiez ... vos plus beaux clichés ! » — habitants et habitués y
      * publient l'état de la neige et des sentiers bien avant les bulletins officiels.
      */

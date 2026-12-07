@@ -42,6 +42,13 @@ import {
 type ContentLoader = () => Promise<{ default: React.ComponentType }>;
 
 const CONTENT: Record<string, Record<Locale, ContentLoader>> = {
+  "webcam-enneigement-albiez": {
+    fr: () => import("@/lib/blog/content/fr/webcam-enneigement-albiez"),
+    en: () => import("@/lib/blog/content/en/webcam-enneigement-albiez"),
+    de: () => import("@/lib/blog/content/de/webcam-enneigement-albiez"),
+    es: () => import("@/lib/blog/content/es/webcam-enneigement-albiez"),
+    it: () => import("@/lib/blog/content/it/webcam-enneigement-albiez"),
+  },
   "venir-a-albiez-montrond": {
     fr: () => import("@/lib/blog/content/fr/venir-a-albiez-montrond"),
     en: () => import("@/lib/blog/content/en/venir-a-albiez-montrond"),

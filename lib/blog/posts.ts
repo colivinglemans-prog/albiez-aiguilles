@@ -84,6 +84,78 @@ export interface BlogPostMeta {
  */
 export const BLOG_POSTS: BlogPostMeta[] = [
   {
+    slug: "webcam-enneigement-albiez",
+    stage: "preparer",
+    date: "2026-12-07",
+    // Le thème le plus demandé dans les suggestions de Google autour d'Albiez (webcam,
+    // enneigement, pistes ouvertes, météo neige), relevé le 2026-12-07. Notre propre photo :
+    // la neige vue du balcon, qui fait écho aux webcams.
+    image: "hiver/balcon/02-vue-panoramique-depuis-le-balcon.jpg",
+    season: "hiver",
+    locales: {
+      fr: {
+        title: "Webcams et enneigement à Albiez : la neige en direct",
+        description: "Les webcams d'Albiez-Montrond en direct, la hauteur de neige et les pistes ouvertes du bulletin de la station, et les prévisions de neige à 6 jours.",
+        excerpt: "Les deux webcams de la station en direct, dont celle du sommet de notre télésiège, le bulletin d'enneigement et les prévisions de neige que nous consultons avant de monter.",
+        keywords: [
+          "webcam Albiez-Montrond",
+          "enneigement Albiez-Montrond",
+          "hauteur de neige Albiez",
+          "pistes ouvertes Albiez",
+          "météo neige Albiez-Montrond"
+        ]
+      },
+      en: {
+        title: "Albiez webcams and snow report: live snow conditions",
+        description: "Live webcams of Albiez-Montrond ski resort, snow depth and open slopes from the resort's snow report, and the 6-day snow forecast.",
+        excerpt: "The resort's two live webcams, including the one at the top of our chairlift, the snow report and the snow forecast we check before driving up.",
+        keywords: [
+          "Albiez-Montrond webcam",
+          "Albiez-Montrond snow report",
+          "Albiez ski resort snow depth",
+          "Albiez-Montrond weather",
+          "Albiez-Montrond snow forecast"
+        ]
+      },
+      de: {
+        title: "Webcams und Schneebericht Albiez: der Schnee live",
+        description: "Die Live-Webcams des Skigebiets Albiez-Montrond, Schneehöhe und offene Pisten aus dem Schneebericht und die Schneevorhersage für 6 Tage.",
+        excerpt: "Die beiden Live-Webcams des Skigebiets, darunter die an der Bergstation unseres Sessellifts, der Schneebericht und die Schneevorhersage, die wir vor der Anreise lesen.",
+        keywords: [
+          "Webcam Albiez-Montrond",
+          "Schneebericht Albiez-Montrond",
+          "Schneehöhe Albiez",
+          "Wetter Albiez-Montrond",
+          "Skigebiet Albiez-Montrond"
+        ]
+      },
+      es: {
+        title: "Webcams y nieve en Albiez: la nieve en directo",
+        description: "Las webcams de Albiez-Montrond en directo, la altura de nieve y las pistas abiertas del parte de la estación, y la previsión de nieve a 6 días.",
+        excerpt: "Las dos webcams de la estación en directo, entre ellas la de la cima de nuestro telesilla, el parte de nieve y la previsión que consultamos antes de subir.",
+        keywords: [
+          "webcam Albiez-Montrond",
+          "parte de nieve Albiez-Montrond",
+          "altura de nieve Albiez",
+          "tiempo Albiez-Montrond",
+          "estación de esquí Albiez-Montrond"
+        ]
+      },
+      it: {
+        title: "Webcam e neve ad Albiez: la neve in diretta",
+        description: "Le webcam di Albiez-Montrond in diretta, altezza della neve e piste aperte dal bollettino della stazione, e le previsioni di neve a 6 giorni.",
+        excerpt: "Le due webcam della stazione in diretta, tra cui quella in cima alla nostra seggiovia, il bollettino neve e le previsioni che consultiamo prima di salire.",
+        keywords: [
+          "webcam Albiez-Montrond",
+          "bollettino neve Albiez-Montrond",
+          "altezza neve Albiez",
+          "meteo Albiez-Montrond",
+          "stazione sciistica Albiez-Montrond"
+        ]
+      },
+    },
+  },
+  {
     slug: "venir-a-albiez-montrond",
     stage: "preparer",
     date: "2026-12-06",
