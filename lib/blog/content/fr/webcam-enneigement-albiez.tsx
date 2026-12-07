@@ -17,6 +17,12 @@ import { formatPeriode, WINTER_OPENING } from "@/lib/seasons";
  *   deux fronts de neige, au Mollard et au Chef-Lieu, d'où part le télésiège du Grand Loup.
  * Dates d'ouverture : WINTER_OPENING, jamais recopiées.
  */
+/** La nuit, les webcams s'ouvrent sur la vue de midi (`WebcamEmbed`). */
+const MIDI = {
+  today: "Il fait nuit à Albiez : voici la vue d'aujourd'hui à midi.",
+  yesterday: "Il fait encore nuit à Albiez : voici la vue d'hier à midi.",
+};
+
 export default function Article() {
   const { du, au } = formatPeriode(LOCALE_META.fr.bcp47, WINTER_OPENING.from, WINTER_OPENING.to);
   return (
@@ -33,7 +39,8 @@ export default function Article() {
         La première filme depuis le <strong>haut des Échaux</strong>, à 1 790 m : c&apos;est le
         sommet du télésiège des Échaux, celui qui part du front de neige du Mollard, le plus
         proche de l&apos;appartement. Ce que vous voyez là, c&apos;est la neige que vous
-        skierez en sortant de chez vous.
+        skierez en sortant de chez vous. On y aperçoit d&apos;ailleurs la résidence du Hameau
+        des Aiguilles et le chalet de l&apos;appartement.
       </p>
       <WebcamEmbed
         src={PROPERTY.links.webcam}
@@ -41,6 +48,8 @@ export default function Article() {
         title="Webcam en direct du haut des Échaux, Albiez-Montrond"
         caption="Haut des Échaux, 1 790 m, au sommet du télésiège le plus proche de l'appartement."
         openLabel="Ouvrir la webcam en grand"
+        middayLabels={MIDI}
+        liveLabel="Voir le direct"
       />
       <p>
         La seconde filme l&apos;autre front de neige d&apos;Albiez, au Chef-Lieu, d&apos;où
@@ -52,6 +61,8 @@ export default function Article() {
         title="Webcam en direct du front de neige du Chef-Lieu, télésiège du Grand Loup, Albiez-Montrond"
         caption="Front de neige du Chef-Lieu, au départ du télésiège du Grand Loup."
         openLabel="Ouvrir la webcam en grand"
+        middayLabels={MIDI}
+        liveLabel="Voir le direct"
       />
       <p>
         Les images se rafraîchissent seules. Le lecteur garde aussi un{" "}
