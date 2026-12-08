@@ -42,6 +42,13 @@ import {
 type ContentLoader = () => Promise<{ default: React.ComponentType }>;
 
 const CONTENT: Record<string, Record<Locale, ContentLoader>> = {
+  "patrimoine-baroque-albiez": {
+    fr: () => import("@/lib/blog/content/fr/patrimoine-baroque-albiez"),
+    en: () => import("@/lib/blog/content/en/patrimoine-baroque-albiez"),
+    de: () => import("@/lib/blog/content/de/patrimoine-baroque-albiez"),
+    es: () => import("@/lib/blog/content/es/patrimoine-baroque-albiez"),
+    it: () => import("@/lib/blog/content/it/patrimoine-baroque-albiez"),
+  },
   "ski-de-fond-albiez": {
     fr: () => import("@/lib/blog/content/fr/ski-de-fond-albiez"),
     en: () => import("@/lib/blog/content/en/ski-de-fond-albiez"),

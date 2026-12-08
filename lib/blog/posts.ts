@@ -93,7 +93,56 @@ const STATIONS_FR: LocalizedPost = {
   keywords: ["stations proches Albiez-Montrond", "forfait Albiez Sybelles", "prix forfait ski Maurienne", "Karellis Albiez", "stations de ski Maurienne"],
 };
 
+const PATRIMOINE_FR: LocalizedPost = {
+  title: "Le patrimoine d'Albiez : églises, chapelles et baroque",
+  description: "Les églises Saint-Michel et Saint-Nicolas, le retable baroque de Montrond (1688), les chapelles des hameaux et le tour du Rival : le patrimoine d'Albiez-Montrond à quelques minutes de l'appartement.",
+  excerpt: "Deux églises, un maître-autel baroque classé à Montrond, les chapelles des hameaux et le four à pain du Chef-Lieu : le patrimoine d'Albiez.",
+  keywords: ["patrimoine Albiez-Montrond", "église Saint-Nicolas Montrond", "église Albiez", "chapelles Albiez", "baroque Maurienne"],
+};
+
 export const BLOG_POSTS: BlogPostMeta[] = [
+  {
+    slug: "patrimoine-baroque-albiez",
+    stage: "sur-place",
+    date: "2026-12-08",
+    // Sources dans lib/heritage.ts. Couverture : Saint-Nicolas de Montrond et les Aiguilles
+    // d'Arves en hiver, Wikimedia Commons, CC BY-SA 2.0.
+    image: "blog/eglise-saint-nicolas-montrond-pierre-bn.jpg",
+    imageCredit: {
+      author: "Pierre_Bn",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Montrond_(32923553855).jpg",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+    },
+    season: null,
+    locales: {
+      fr: PATRIMOINE_FR,
+      en: {
+        title: "Albiez heritage: churches, chapels and Baroque art",
+        description: "Saint-Michel and Saint-Nicolas churches, the Baroque altarpiece of Montrond (1688), the hamlet chapels, the Mollard ecomuseum and the Rival loop: the heritage of Albiez-Montrond near the apartment.",
+        excerpt: "Two churches, a listed Baroque high altar in Montrond, the hamlet chapels and the Mollard ecomuseum: the heritage of Albiez.",
+        keywords: ["Albiez-Montrond heritage", "Saint-Nicolas church Montrond", "Albiez church", "Albiez chapels", "Baroque Maurienne"],
+      },
+      de: {
+        title: "Kulturerbe in Albiez: Kirchen, Kapellen und Barock",
+        description: "Die Kirchen Saint-Michel und Saint-Nicolas, der Barockaltar von Montrond (1688), die Kapellen der Weiler, das Ökomuseum von Le Mollard und der Tour du Rival: das Kulturerbe von Albiez-Montrond.",
+        excerpt: "Zwei Kirchen, ein denkmalgeschützter Barockaltar in Montrond, die Kapellen der Weiler und das Ökomuseum von Le Mollard: das Kulturerbe von Albiez.",
+        keywords: ["Kulturerbe Albiez-Montrond", "Kirche Saint-Nicolas Montrond", "Kirche Albiez", "Kapellen Albiez", "Barock Maurienne"],
+      },
+      es: {
+        title: "El patrimonio de Albiez: iglesias, capillas y barroco",
+        description: "Las iglesias Saint-Michel y Saint-Nicolas, el retablo barroco de Montrond (1688), las capillas de las aldeas, el ecomuseo del Mollard y la vuelta del Rival: el patrimonio de Albiez-Montrond.",
+        excerpt: "Dos iglesias, un altar mayor barroco catalogado en Montrond, las capillas de las aldeas y el ecomuseo del Mollard: el patrimonio de Albiez.",
+        keywords: ["patrimonio Albiez-Montrond", "iglesia Saint-Nicolas Montrond", "iglesia Albiez", "capillas Albiez", "barroco Maurienne"],
+      },
+      it: {
+        title: "Il patrimonio di Albiez: chiese, cappelle e barocco",
+        description: "Le chiese di Saint-Michel e Saint-Nicolas, il retablo barocco di Montrond (1688), le cappelle delle frazioni, l'ecomuseo del Mollard e il giro del Rival: il patrimonio di Albiez-Montrond.",
+        excerpt: "Due chiese, un altare maggiore barocco tutelato a Montrond, le cappelle delle frazioni e l'ecomuseo del Mollard: il patrimonio di Albiez.",
+        keywords: ["patrimonio Albiez-Montrond", "chiesa Saint-Nicolas Montrond", "chiesa Albiez", "cappelle Albiez", "barocco Maurienne"],
+      },
+    },
+  },
   {
     slug: "ski-de-fond-albiez",
     stage: "sur-place",
