@@ -86,7 +86,51 @@ export interface BlogPostMeta {
  * slug est volontairement identique dans toutes les langues — une URL par article et
  * par langue, qui se déclarent mutuellement en hreflang.
  */
+const STATIONS_FR: LocalizedPost = {
+  title: "Les stations voisines d'Albiez et le prix de leurs forfaits",
+  description: "Les domaines skiables à moins d'une heure d'Albiez-Montrond, avec la distance par la route et le prix du forfait : Sybelles, Karellis, Valloire, Val Thorens par Orelle, Saint-François-Longchamp.",
+  excerpt: "Sybelles, Karellis, Valloire, Orelle : les grands domaines voisins, la route depuis l'appartement, et le prix des forfaits face à celui d'Albiez.",
+  keywords: ["stations proches Albiez-Montrond", "forfait Albiez Sybelles", "prix forfait ski Maurienne", "Karellis Albiez", "stations de ski Maurienne"],
+};
+
 export const BLOG_POSTS: BlogPostMeta[] = [
+  {
+    slug: "stations-voisines-albiez",
+    stage: "reserver",
+    date: "2026-12-08",
+    // Thème « stations voisines » des suggestions de Google. Prix et routes dans
+    // lib/neighbour-resorts.ts. Couverture : la photo des Sybelles de la page ski (choix de
+    // l'hôte, 2026-12-08).
+    image: "activites-hiver/05-les-sybelles.jpg",
+    season: "hiver",
+    locales: {
+      fr: STATIONS_FR,
+      en: {
+        title: "Ski areas near Albiez and what their lift passes cost",
+        description: "The ski areas within an hour of Albiez-Montrond, with the road distance and the lift pass price: Les Sybelles, Les Karellis, Valloire, Val Thorens via Orelle, Saint-François-Longchamp.",
+        excerpt: "Les Sybelles, Les Karellis, Valloire, Orelle: the large neighbouring ski areas, the drive from the apartment, and their lift pass prices next to Albiez's.",
+        keywords: ["ski resorts near Albiez-Montrond", "Albiez Sybelles lift pass", "Maurienne ski pass prices", "Les Karellis", "cheap ski pass Savoie"],
+      },
+      de: {
+        title: "Skigebiete rund um Albiez und ihre Skipasspreise",
+        description: "Die Skigebiete höchstens eine Stunde von Albiez-Montrond, mit Entfernung auf der Straße und Skipasspreis: Les Sybelles, Les Karellis, Valloire, Val Thorens über Orelle, Saint-François-Longchamp.",
+        excerpt: "Les Sybelles, Les Karellis, Valloire, Orelle: die großen Nachbarskigebiete, die Fahrt ab der Wohnung und ihre Skipasspreise im Vergleich zu Albiez.",
+        keywords: ["Skigebiete bei Albiez-Montrond", "Skipass Albiez Sybelles", "Skipass Preise Maurienne", "Les Karellis", "günstiger Skipass Savoyen"],
+      },
+      es: {
+        title: "Estaciones vecinas de Albiez y el precio de sus forfaits",
+        description: "Los dominios esquiables a menos de una hora de Albiez-Montrond, con la distancia por carretera y el precio del forfait: Les Sybelles, Les Karellis, Valloire, Val Thorens por Orelle, Saint-François-Longchamp.",
+        excerpt: "Les Sybelles, Les Karellis, Valloire, Orelle: los grandes dominios vecinos, el trayecto desde el apartamento y el precio de sus forfaits frente al de Albiez.",
+        keywords: ["estaciones cerca de Albiez-Montrond", "forfait Albiez Sybelles", "precio forfait esquí Maurienne", "Les Karellis", "forfait barato Saboya"],
+      },
+      it: {
+        title: "Le stazioni vicine ad Albiez e il prezzo dei loro skipass",
+        description: "I comprensori sciistici a meno di un'ora da Albiez-Montrond, con la distanza su strada e il prezzo dello skipass: Les Sybelles, Les Karellis, Valloire, Val Thorens da Orelle, Saint-François-Longchamp.",
+        excerpt: "Les Sybelles, Les Karellis, Valloire, Orelle: i grandi comprensori vicini, il tragitto dall'appartamento e il prezzo dei loro skipass rispetto ad Albiez.",
+        keywords: ["stazioni vicino ad Albiez-Montrond", "skipass Albiez Sybelles", "prezzi skipass Maurienne", "Les Karellis", "skipass economico Savoia"],
+      },
+    },
+  },
   {
     slug: "neige-de-culture-albiez",
     stage: "sur-place",
