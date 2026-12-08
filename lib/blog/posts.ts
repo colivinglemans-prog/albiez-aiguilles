@@ -100,7 +100,52 @@ const PATRIMOINE_FR: LocalizedPost = {
   keywords: ["patrimoine Albiez-Montrond", "église Saint-Nicolas Montrond", "église Albiez", "chapelles Albiez", "baroque Maurienne"],
 };
 
+const SYLVESTRE_FR: LocalizedPost = {
+  title: "La Saint-Sylvestre à Albiez : le programme du 31 décembre",
+  description: "Le 31 décembre 2026 à Albiez-Montrond : spectacle de feu et feu d'artifice place Opinel, bal gratuit, le C'Show de la semaine au Mollard et le réveillon à l'appartement.",
+  excerpt: "Spectacle de feu, feu d'artifice et bal gratuits au Chef-Lieu, le C'Show au Mollard, le réveillon à l'appartement : le Nouvel An à Albiez.",
+  keywords: ["Saint-Sylvestre Albiez-Montrond", "Nouvel An Albiez", "réveillon station de ski Maurienne", "feu d'artifice 31 décembre Albiez", "Nouvel An ski Savoie"],
+};
+
 export const BLOG_POSTS: BlogPostMeta[] = [
+  {
+    slug: "saint-sylvestre-albiez",
+    stage: "sur-place",
+    date: "2026-12-08",
+    // Programme 2026 dans lib/new-year.ts, événement `saint-sylvestre-albiez` de EVENTS.
+    // Couverture : la descente aux flambeaux du C'Show (copie de activites-hiver), choix de
+    // l'hôte le 2026-12-08.
+    image: "activites-hiver/04-soiree-albiez-c-show-descente-aux-flambeaux.jpg",
+    season: "hiver",
+    event: "saint-sylvestre-albiez",
+    locales: {
+      fr: SYLVESTRE_FR,
+      en: {
+        title: "New Year's Eve in Albiez: the 31 December programme",
+        description: "31 December 2026 in Albiez-Montrond: fire show and fireworks on Place Opinel, free ball, the week's C'Show in Le Mollard, and New Year's Eve dinner at the apartment.",
+        excerpt: "Free fire show, fireworks and ball in the Chef-Lieu, the C'Show in Le Mollard, dinner at the apartment: New Year in Albiez.",
+        keywords: ["New Year's Eve Albiez-Montrond", "New Year Albiez", "New Year ski resort Maurienne", "fireworks 31 December Albiez", "New Year skiing Savoie"],
+      },
+      de: {
+        title: "Silvester in Albiez: das Programm am 31. Dezember",
+        description: "31. Dezember 2026 in Albiez-Montrond: Feuershow und Feuerwerk auf der Place Opinel, kostenloser Ball, die C'Show der Woche in Le Mollard und das Silvesteressen in der Wohnung.",
+        excerpt: "Kostenlose Feuershow, Feuerwerk und Ball im Chef-Lieu, die C'Show in Le Mollard, Silvesteressen in der Wohnung: Neujahr in Albiez.",
+        keywords: ["Silvester Albiez-Montrond", "Neujahr Albiez", "Silvester Skiort Maurienne", "Feuerwerk Silvester Albiez", "Silvester Skiurlaub Savoyen"],
+      },
+      es: {
+        title: "Nochevieja en Albiez: el programa del 31 de diciembre",
+        description: "El 31 de diciembre de 2026 en Albiez-Montrond: espectáculo de fuego y fuegos artificiales en la plaza Opinel, baile gratuito, el C'Show de la semana en Le Mollard y la cena en el apartamento.",
+        excerpt: "Espectáculo de fuego, fuegos artificiales y baile gratuitos en el Chef-Lieu, el C'Show en Le Mollard, la cena en el apartamento: Año Nuevo en Albiez.",
+        keywords: ["Nochevieja Albiez-Montrond", "Año Nuevo Albiez", "Nochevieja estación de esquí Maurienne", "fuegos artificiales 31 diciembre Albiez", "Año Nuevo esquí Saboya"],
+      },
+      it: {
+        title: "Capodanno ad Albiez: il programma del 31 dicembre",
+        description: "Il 31 dicembre 2026 ad Albiez-Montrond: spettacolo di fuoco e fuochi d'artificio in place Opinel, ballo gratuito, il C'Show della settimana al Mollard e il cenone in appartamento.",
+        excerpt: "Spettacolo di fuoco, fuochi d'artificio e ballo gratuiti al Chef-Lieu, il C'Show al Mollard, il cenone in appartamento: Capodanno ad Albiez.",
+        keywords: ["Capodanno Albiez-Montrond", "Capodanno Albiez", "Capodanno stazione sciistica Maurienne", "fuochi d'artificio 31 dicembre Albiez", "Capodanno sulla neve Savoia"],
+      },
+    },
+  },
   {
     slug: "patrimoine-baroque-albiez",
     stage: "sur-place",

@@ -25,6 +25,17 @@ export type { LocalEvent };
 
 export const EVENTS: LocalEvent[] = [
   {
+    // « Le Before du Réveillon », place Opinel, puis le bal du Nouvel An (fiches Maurienne
+    // Tourisme 6920828 et 5983255, relevées le 2026-12-08). À retirer après le 31/12/2026.
+    key: "saint-sylvestre-albiez",
+    name: "Le Before du Réveillon et le bal du Nouvel An",
+    start: "2026-12-31",
+    end: "2026-12-31",
+    commune: "Albiez-Montrond",
+    confirmed: true,
+    url: "http://www.maurienne-tourisme.com/fetes_et_manifestations/le-before-du-reveillon-spectacle-de-feu-soiree-musicale-et-feu-d-artifice-6920828/",
+  },
+  {
     key: "charoc",
     name: "Festival Le Charoc",
     start: "2027-06-05",

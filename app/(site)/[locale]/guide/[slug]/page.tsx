@@ -42,6 +42,13 @@ import {
 type ContentLoader = () => Promise<{ default: React.ComponentType }>;
 
 const CONTENT: Record<string, Record<Locale, ContentLoader>> = {
+  "saint-sylvestre-albiez": {
+    fr: () => import("@/lib/blog/content/fr/saint-sylvestre-albiez"),
+    en: () => import("@/lib/blog/content/en/saint-sylvestre-albiez"),
+    de: () => import("@/lib/blog/content/de/saint-sylvestre-albiez"),
+    es: () => import("@/lib/blog/content/es/saint-sylvestre-albiez"),
+    it: () => import("@/lib/blog/content/it/saint-sylvestre-albiez"),
+  },
   "patrimoine-baroque-albiez": {
     fr: () => import("@/lib/blog/content/fr/patrimoine-baroque-albiez"),
     en: () => import("@/lib/blog/content/en/patrimoine-baroque-albiez"),
