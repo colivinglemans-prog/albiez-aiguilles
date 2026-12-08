@@ -116,7 +116,7 @@ export default function Article() {
       <h2>6. L'altopiano di Montrond da Le Chalmieu — 3 h 30</h2>
       <p>
         Il più lungo dei sei, e il solo che richiede di prendere l'auto: 7,5 km dall'alloggio, circa 15 minuti. È anche un
-        itinerario da <strong>ciaspole e sci nordico</strong> d'inverno.
+        itinerario da <strong>ciaspole</strong> d'inverno.
       </p>
       <p>
         Dal parcheggio della borgata di Le Chalmieu, individuate il cartello di partenza viola. Il sentiero sale in

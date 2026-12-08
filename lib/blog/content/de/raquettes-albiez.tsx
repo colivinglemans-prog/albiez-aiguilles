@@ -54,7 +54,7 @@ export default function Article() {
 
       <h3>Das Plateau von Montrond, ab Le Chalmieu</h3>
       <p>
-        Die große Tour der Woche, und im Winter eine Route für Schneeschuhe und Langlauf.
+        Die große Tour der Woche.
         Start ist der Parkplatz des Weilers Le Chalmieu, 7,5 km von der Wohnung (etwa 15
         Minuten mit dem Auto). Der Weg steigt Richtung Relai TV und dann zu den Chabottes
         an, mitten durch die Almen am Fuß der Aiguilles d'Arves, mit Orientierungstafeln, um
@@ -179,9 +179,6 @@ export default function Article() {
         <li>
           <strong>Informieren Sie sich vorher</strong> im Tourismusbüro über den Zustand der
           Routen, und gehen Sie mit einem Profi, wenn Sie die Dorfwege verlassen wollen.
-        </li>
-        <li>
-          <strong>Teilen Sie die Spur</strong>: Langläufer am Chalmieu.
         </li>
         <li>
           Um die Lawinengefahr besser zu verstehen, bietet die ESF eine{" "}

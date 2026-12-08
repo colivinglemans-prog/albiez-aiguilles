@@ -116,7 +116,7 @@ export default function Article() {
       <h2>6. Das Plateau von Montrond ab Le Chalmieu — 3½ Std.</h2>
       <p>
         Die längste der sechs, und die einzige, die das Auto verlangt: 7,5 km von der Wohnung, etwa 15 Minuten. Es ist im
-        Winter auch eine Route für <strong>Schneeschuhe und Langlauf</strong>.
+        Winter auch eine Route für <strong>Schneeschuhe</strong>.
       </p>
       <p>
         Suchen Sie vom Parkplatz des Weilers Le Chalmieu die violette Starttafel. Der Pfad steigt in Richtung „Relai TV“

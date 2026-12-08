@@ -125,7 +125,7 @@ export default function Article() {
       <p>
         The longest of the six, and the only one requiring a car: 7.5 km from the
         apartment, about 15 minutes. In winter it doubles as a{" "}
-        <strong>snowshoe and cross-country ski route</strong>.
+        <strong>snowshoe route</strong>.
       </p>
       <p>
         From the Chalmieu hamlet car park, look for the purple start sign. The path climbs

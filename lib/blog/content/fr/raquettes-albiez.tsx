@@ -61,8 +61,7 @@ export default function Article() {
 
       <h3>Le plateau de Montrond, depuis le Chalmieu</h3>
       <p>
-        La grande sortie de la semaine, et un itinéraire de raquettes et de ski nordique
-        l'hiver. Le départ est au parking du hameau du Chalmieu, à 7,5 km de l'appartement
+        La grande sortie de la semaine. Le départ est au parking du hameau du Chalmieu, à 7,5 km de l'appartement
         (environ 15 minutes de voiture). Le sentier monte vers le Relai TV puis les
         Chabottes, en plein cœur d'alpage, au pied des Aiguilles d'Arves, avec des tables
         d'orientation pour identifier les sommets. Retour par le même itinéraire.
@@ -187,9 +186,6 @@ export default function Article() {
           <strong>Renseignez-vous avant de partir</strong> à l'office de tourisme sur l'état
           des itinéraires, et partez avec un professionnel si vous voulez sortir des sentiers
           du village.
-        </li>
-        <li>
-          <strong>Partagez la trace</strong> : skieurs nordiques au Chalmieu.
         </li>
         <li>
           Pour comprendre le risque d'avalanche, l'ESF propose une{" "}

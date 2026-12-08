@@ -55,8 +55,7 @@ export default function Article() {
 
       <h3>La meseta de Montrond, desde el Chalmieu</h3>
       <p>
-        La gran salida de la semana, y en invierno un itinerario de raquetas y esquí
-        nórdico. Se sale del aparcamiento de la aldea del Chalmieu, a 7,5 km del apartamento
+        La gran salida de la semana. Se sale del aparcamiento de la aldea del Chalmieu, a 7,5 km del apartamento
         (unos 15 minutos en coche). El sendero sube hacia el Relai TV y luego les Chabottes,
         en pleno pasto de altura al pie de las Aiguilles d'Arves, con mesas de orientación
         para identificar las cumbres. Vuelta por el mismo camino.
@@ -182,9 +181,6 @@ export default function Article() {
           <strong>Infórmese antes de salir</strong> en la oficina de turismo sobre el estado
           de los itinerarios, y salga con un profesional si quiere dejar los senderos del
           pueblo.
-        </li>
-        <li>
-          <strong>Comparta la huella</strong>: esquiadores de fondo en el Chalmieu.
         </li>
         <li>
           Para entender el riesgo de aludes, la ESF propone una{" "}

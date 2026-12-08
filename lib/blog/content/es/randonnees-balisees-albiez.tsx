@@ -117,7 +117,7 @@ export default function Article() {
       <h2>6. La meseta de Montrond desde el Chalmieu — 3 h 30</h2>
       <p>
         El más largo de los seis, y el único que exige coger el coche: 7,5 km desde el alojamiento, unos 15 minutos. Es
-        también un itinerario de <strong>raquetas de nieve y de esquí nórdico</strong> en invierno.
+        también un itinerario de <strong>raquetas de nieve</strong> en invierno.
       </p>
       <p>
         Desde el aparcamiento de la aldea del Chalmieu, localice el panel de salida violeta. El sendero sube en dirección

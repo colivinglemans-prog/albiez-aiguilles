@@ -95,6 +95,55 @@ const STATIONS_FR: LocalizedPost = {
 
 export const BLOG_POSTS: BlogPostMeta[] = [
   {
+    slug: "ski-de-fond-albiez",
+    stage: "sur-place",
+    date: "2026-12-08",
+    // Albiez n'a pas de piste de fond damée (FAQ de l'office de tourisme) : l'article dit où
+    // aller. Chiffres dans lib/nordic-areas.ts. Couverture : piste de fond à Bessans,
+    // Wikimedia Commons, CC BY-SA 2.0 (choisie le 2026-12-08, l'hôte ayant demandé une photo
+    // de ski de fond).
+    image: "blog/ski-de-fond-bessans-pierre-bn.jpg",
+    imageCredit: {
+      author: "Pierre_Bn",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Bessans_(32979231912).jpg",
+      license: "CC BY-SA 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+    },
+    season: "hiver",
+    locales: {
+      fr: {
+        title: "Ski de fond près d'Albiez : où aller",
+        description: "Albiez n'a pas de piste de ski de fond damée. Où aller depuis l'appartement : Saint-Sorlin-d'Arves, Les Karellis (gratuit), le Grand Coin, Bessans, et où louer ses skis de fond au Mollard.",
+        excerpt: "Pas de piste de fond à Albiez, mais quatre sites à une heure ou moins : Saint-Sorlin, Les Karellis gratuites, le Grand Coin, et Bessans pour une journée entière.",
+        keywords: ["ski de fond Albiez-Montrond", "ski de fond Maurienne", "Grand Coin ski de fond", "Karellis ski nordique", "Bessans ski de fond"],
+      },
+      en: {
+        title: "Cross-country skiing near Albiez: where to go",
+        description: "Albiez has no groomed cross-country trail. Where to go from the apartment: Saint-Sorlin-d'Arves, Les Karellis (free), Le Grand Coin, Bessans, and where to rent cross-country skis in Le Mollard.",
+        excerpt: "No cross-country trail in Albiez, but four sites within an hour or less: Saint-Sorlin, free Les Karellis, Le Grand Coin, and Bessans for a full day.",
+        keywords: ["cross-country skiing Albiez-Montrond", "cross-country skiing Maurienne", "Grand Coin nordic skiing", "Karellis nordic skiing", "Bessans cross-country skiing"],
+      },
+      de: {
+        title: "Langlauf bei Albiez: wohin?",
+        description: "Albiez hat keine präparierte Langlaufloipe. Wohin von der Wohnung aus: Saint-Sorlin-d'Arves, Les Karellis (kostenlos), Le Grand Coin, Bessans, und wo man in Le Mollard Langlaufski leiht.",
+        excerpt: "Keine Loipe in Albiez, aber vier Gebiete in höchstens einer Stunde: Saint-Sorlin, die kostenlosen Karellis, Le Grand Coin und Bessans für einen ganzen Tag.",
+        keywords: ["Langlauf Albiez-Montrond", "Langlauf Maurienne", "Grand Coin Langlauf", "Karellis Langlauf", "Bessans Langlauf"],
+      },
+      es: {
+        title: "Esquí de fondo cerca de Albiez: adónde ir",
+        description: "Albiez no tiene pista de esquí de fondo pisada. Adónde ir desde el apartamento: Saint-Sorlin-d'Arves, Les Karellis (gratis), Le Grand Coin, Bessans, y dónde alquilar esquís de fondo en Le Mollard.",
+        excerpt: "Ninguna pista de fondo en Albiez, pero cuatro sitios a una hora o menos: Saint-Sorlin, Les Karellis gratuitas, Le Grand Coin y Bessans para un día entero.",
+        keywords: ["esquí de fondo Albiez-Montrond", "esquí de fondo Maurienne", "Grand Coin esquí de fondo", "Karellis esquí nórdico", "Bessans esquí de fondo"],
+      },
+      it: {
+        title: "Sci di fondo vicino ad Albiez: dove andare",
+        description: "Albiez non ha piste di sci di fondo battute. Dove andare dall'appartamento: Saint-Sorlin-d'Arves, Les Karellis (gratis), Le Grand Coin, Bessans, e dove noleggiare gli sci da fondo a Le Mollard.",
+        excerpt: "Nessuna pista da fondo ad Albiez, ma quattro siti a un'ora o meno: Saint-Sorlin, Les Karellis gratuite, Le Grand Coin e Bessans per una giornata intera.",
+        keywords: ["sci di fondo Albiez-Montrond", "sci di fondo Maurienne", "Grand Coin sci di fondo", "Karellis sci nordico", "Bessans sci di fondo"],
+      },
+    },
+  },
+  {
     slug: "stations-voisines-albiez",
     stage: "reserver",
     date: "2026-12-08",

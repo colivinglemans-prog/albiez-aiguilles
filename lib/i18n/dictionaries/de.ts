@@ -126,7 +126,7 @@ export const de: Dictionary = {
         {
           title: "Winter abseits der Pisten",
           description:
-            "Die Rodelbahn am Mollard liegt direkt neben der Residenz, in voller Sonne – Schneesicherheit gibt es keine, aber wenn sie offen ist, füllt sie einen ganzen Nachmittag. Rund um das Chalet gibt es Grünflächen, auf denen Kinder sicher spielen und sogar rodeln können. Dazu: Schneeschuhe, Langlauf, Hundeschlitten, Motorschlitten, Gleitschirm, Aperitif im Iglu. Kinderschlitten warten im Skischrank auf dem Treppenabsatz.",
+            "Die Rodelbahn am Mollard liegt direkt neben der Residenz, in voller Sonne – Schneesicherheit gibt es keine, aber wenn sie offen ist, füllt sie einen ganzen Nachmittag. Rund um das Chalet gibt es Grünflächen, auf denen Kinder sicher spielen und sogar rodeln können. Dazu: Schneeschuhe, Langlauf in den Nachbarorten, Hundeschlitten, Motorschlitten, Gleitschirm, Aperitif im Iglu. Kinderschlitten warten im Skischrank auf dem Treppenabsatz.",
           link: {
             href: "/de/guide/chiens-de-traineau-albiez",
             label: "Hundeschlittenfahrten in Albiez",

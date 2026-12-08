@@ -126,7 +126,7 @@ export default function Article() {
       <p>
         Le plus long des six, et le seul qui demande de prendre la voiture : 7,5 km depuis
         le logement, environ 15 minutes. C'est aussi un itinéraire de{" "}
-        <strong>raquettes et de ski nordique</strong> l'hiver.
+        <strong>raquettes</strong> l'hiver.
       </p>
       <p>
         Depuis le parking du hameau du Chalmieu, repérez le panneau de départ violet. Le

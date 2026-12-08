@@ -55,8 +55,7 @@ export default function Article() {
 
       <h3>L'altopiano di Montrond, dal Chalmieu</h3>
       <p>
-        La grande uscita della settimana, e d'inverno un itinerario per ciaspole e sci
-        nordico. Si parte dal parcheggio della frazione del Chalmieu, a 7,5 km
+        La grande uscita della settimana. Si parte dal parcheggio della frazione del Chalmieu, a 7,5 km
         dall'appartamento (circa 15 minuti di auto). Il sentiero sale verso il Relai TV e
         poi les Chabottes, in pieno alpeggio ai piedi delle Aiguilles d'Arves, con tavole
         di orientamento per riconoscere le cime. Ritorno per la stessa strada.
@@ -180,9 +179,6 @@ export default function Article() {
           <strong>Informatevi prima di partire</strong> all'ufficio del turismo sullo stato
           degli itinerari, e uscite con un professionista se volete lasciare i sentieri del
           paese.
-        </li>
-        <li>
-          <strong>Condividete la traccia</strong>: fondisti al Chalmieu.
         </li>
         <li>
           Per capire il rischio valanghe, l'ESF propone un'

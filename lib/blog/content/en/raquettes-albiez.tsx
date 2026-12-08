@@ -55,7 +55,7 @@ export default function Article() {
 
       <h3>The Montrond plateau, from Le Chalmieu</h3>
       <p>
-        The big outing of the week, and a snowshoe and Nordic ski route in winter. It starts
+        The big outing of the week. It starts
         from the car park in the hamlet of Le Chalmieu, 7.5 km from the apartment (about 15
         minutes by car). The trail climbs towards the Relai TV and then Les Chabottes,
         right through the high pastures at the foot of the Aiguilles d'Arves, with
@@ -175,9 +175,6 @@ export default function Article() {
         <li>
           <strong>Ask before you go</strong>: the tourist office can tell you about trail
           conditions, and go with a professional if you want to leave the village trails.
-        </li>
-        <li>
-          <strong>Share the track</strong>: Nordic skiers at Le Chalmieu.
         </li>
         <li>
           To understand avalanche risk, the ESF offers an{" "}

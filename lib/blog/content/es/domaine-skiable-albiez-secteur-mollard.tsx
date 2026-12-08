@@ -103,7 +103,8 @@ export default function Article() {
       <p>
         La <Link href="/es/guide/albiez-en-famille">pista de trineos del Mollard</Link> está justo al lado de la
         residencia, muy bien orientada al sol (la nieve no está garantizada). Por lo demás, la estación ofrece
-        raquetas, esquí de fondo, moto de nieve y tardes en iglú. Los{" "}
+        raquetas, moto de nieve y tardes en iglú; para el esquí de fondo, ver{" "}
+        <Link href="/es/guide/ski-de-fond-albiez">adónde ir desde Albiez</Link>. Los{" "}
         <Link href="/es/guide/chiens-de-traineau-albiez">trineos con perros</Link> están en La
         Toussuire, a 45 min.
       </p>
