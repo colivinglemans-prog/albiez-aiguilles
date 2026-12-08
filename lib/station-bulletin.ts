@@ -123,6 +123,30 @@ export function parseStationBulletin(html: string): StationBulletin | null {
   };
 }
 
+/**
+ * Jours sans chute au-delà desquels, domaine fermé, les relevés ne décrivent plus l'hiver
+ * en cours.
+ */
+export const STALE_AFTER_DAYS = 30;
+
+/**
+ * Le bulletin est-il encore celui de l'hiver passé ?
+ *
+ * L'heure de mise à jour ne le dit pas : Lumiplan la renouvelle chaque soir même quand rien
+ * n'a été saisi (relevé le 2026-12-08 : « mis à jour le 7 décembre à 22 h 59 », dernière
+ * chute au 19 février, 0 cm au sol). On tient donc le bulletin pour périmé tant que le
+ * domaine est fermé (aucun total de remontées ni de pistes) **et** qu'aucun point n'a de
+ * chute datée de moins de `STALE_AFTER_DAYS` jours. Le composant n'affiche alors aucun
+ * chiffre, à la demande de l'hôte : mieux vaut rien qu'un relevé faux.
+ */
+export function isBulletinStale(b: StationBulletin, todayIso: string): boolean {
+  if (b.lifts || b.slopes) return false;
+  const cutoff = new Date(`${todayIso}T00:00:00Z`);
+  cutoff.setUTCDate(cutoff.getUTCDate() - STALE_AFTER_DAYS);
+  const limit = cutoff.toISOString().slice(0, 10);
+  return !b.points.some((p) => p.lastSnowfallDate !== null && p.lastSnowfallDate >= limit);
+}
+
 /** Quinze minutes : la station met son bulletin à jour une ou deux fois par jour. */
 export const BULLETIN_REVALIDATE_SECONDS = 900;
 

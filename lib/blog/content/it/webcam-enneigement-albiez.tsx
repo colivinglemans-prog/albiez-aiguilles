@@ -24,6 +24,7 @@ const BULLETIN: StationBulletinLabels = {
   slopes: "Piste aperte",
   colors: { green: "verdi", blue: "blu", red: "rosse", black: "nere" },
   closed: "Il comprensorio è chiuso: piste e impianti aperti compariranno qui non appena apre.",
+  stale: "Il bollettino neve della stazione non è ancora aggiornato per questo inverno: l'altezza della neve e le piste aperte compariranno qui appena lo sarà. Nel frattempo, le webcam qui sopra mostrano la neve com'è davvero.",
   loading: "Lettura del bollettino neve della stazione…",
   error: "Il bollettino neve della stazione non è leggibile al momento: resta consultabile sul suo sito, tramite il link qui sotto.",
   source: "Vedi il bollettino neve completo della stazione (in inglese)",
@@ -97,9 +98,9 @@ export default function Article() {
         labels={BULLETIN}
       />
       <p>
-        Il comprensorio è aperto <strong>dal {du} al {au}</strong>. Fuori stagione, la stazione
-        azzera la neve al suolo e conserva l&apos;ultima nevicata dell&apos;inverno passato.
-        Sul comprensorio, vedi{" "}
+        Il comprensorio è aperto <strong>dal {du} al {au}</strong>. Finché la stazione non avrà
+        aggiornato il bollettino per l&apos;inverno, non mostriamo i suoi dati: sarebbero
+        ancora quelli dell&apos;inverno passato. Sul comprensorio, vedi{" "}
         <Link href="/it/guide/domaine-skiable-albiez-secteur-mollard">
           il comprensorio sciistico di Albiez
         </Link>

@@ -36,6 +36,7 @@ const BULLETIN: StationBulletinLabels = {
   slopes: "Pistes ouvertes",
   colors: { green: "vertes", blue: "bleues", red: "rouges", black: "noires" },
   closed: "Le domaine est fermé : les pistes et remontées ouvertes s'afficheront ici dès l'ouverture.",
+  stale: "Le bulletin de la station n'est pas encore à jour pour cet hiver : la hauteur de neige et les pistes ouvertes s'afficheront ici dès sa mise à jour. En attendant, les webcams ci-dessus montrent la neige telle qu'elle est.",
   loading: "Lecture du bulletin de la station…",
   error: "Le bulletin de la station n'a pas pu être lu pour l'instant : il reste consultable sur son site, par le lien ci-dessous.",
   source: "Voir le bulletin complet de la station",
@@ -111,8 +112,9 @@ export default function Article() {
         labels={BULLETIN}
       />
       <p>
-        Le domaine ouvre <strong>du {du} au {au}</strong>. Hors saison, la station remet la
-        neige au sol à zéro et garde la dernière chute de l&apos;hiver passé. Pour le domaine
+        Le domaine ouvre <strong>du {du} au {au}</strong>. Tant que la station n&apos;a pas
+        mis son bulletin à jour pour l&apos;hiver, nous n&apos;affichons pas ses chiffres :
+        ce seraient encore ceux de l&apos;hiver passé. Pour le domaine
         lui-même, voir{" "}
         <Link href="/fr/guide/domaine-skiable-albiez-secteur-mollard">
           le domaine skiable d&apos;Albiez

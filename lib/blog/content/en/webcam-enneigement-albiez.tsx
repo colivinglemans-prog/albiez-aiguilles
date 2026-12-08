@@ -21,6 +21,7 @@ const BULLETIN: StationBulletinLabels = {
   slopes: "Open slopes",
   colors: { green: "green", blue: "blue", red: "red", black: "black" },
   closed: "The ski area is closed: open slopes and lifts will appear here as soon as it opens.",
+  stale: "The resort's snow report has not been updated for this winter yet: snow depth and open slopes will appear here as soon as it is. In the meantime, the webcams above show the snow as it really is.",
   loading: "Reading the resort's snow report…",
   error: "The resort's snow report could not be read right now: it is still available on its website, through the link below.",
   source: "See the resort's full snow report",
@@ -93,8 +94,9 @@ export default function Article() {
         labels={BULLETIN}
       />
       <p>
-        The ski area is open <strong>from {du} to {au}</strong>. Out of season, the resort
-        resets the snow on the ground to zero and keeps last winter&apos;s final snowfall. For
+        The ski area is open <strong>from {du} to {au}</strong>. Until the resort has updated
+        its snow report for the winter, we do not show its figures: they would still be last
+        winter&apos;s. For
         the ski area itself, see{" "}
         <Link href="/en/guide/domaine-skiable-albiez-secteur-mollard">
           the Albiez ski area

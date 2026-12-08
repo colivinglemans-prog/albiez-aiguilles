@@ -2,7 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { LOCALE_META, type Locale } from "@/lib/i18n/locales";
-import type { OpenCount, StationBulletin as Bulletin } from "@/lib/station-bulletin";
+import {
+  isBulletinStale,
+  type OpenCount,
+  type StationBulletin as Bulletin,
+} from "@/lib/station-bulletin";
+
+/** Le jour à Paris, `YYYY-MM-DD`. */
+const todayParis = () =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Paris",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
 
 export interface StationBulletinLabels {
   updated: string;
@@ -14,6 +27,8 @@ export interface StationBulletinLabels {
   colors: { green: string; blue: string; red: string; black: string };
   /** Hors saison : le bloc des pistes et remontées est vide. */
   closed: string;
+  /** Bulletin resté sur l'hiver passé (`isBulletinStale`) : aucun chiffre n'est affiché. */
+  stale: string;
   loading: string;
   error: string;
   source: string;
@@ -82,6 +97,8 @@ export default function StationBulletin({
           <p className="m-0 text-sm text-secondary">{labels.error}</p>
         ) : !data ? (
           <p className="m-0 text-sm text-secondary">{labels.loading}</p>
+        ) : isBulletinStale(data, todayParis()) ? (
+          <p className="m-0 text-sm text-secondary">{labels.stale}</p>
         ) : (
           <>
             <div className="grid gap-4 sm:grid-cols-2">

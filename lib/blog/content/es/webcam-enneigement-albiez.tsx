@@ -21,6 +21,7 @@ const BULLETIN: StationBulletinLabels = {
   slopes: "Pistas abiertas",
   colors: { green: "verdes", blue: "azules", red: "rojas", black: "negras" },
   closed: "La estación está cerrada: las pistas y remontes abiertos aparecerán aquí en cuanto abra.",
+  stale: "El parte de nieve de la estación aún no está actualizado para este invierno: la altura de nieve y las pistas abiertas aparecerán aquí en cuanto lo esté. Mientras tanto, las webcams de arriba muestran la nieve tal como está.",
   loading: "Leyendo el parte de nieve de la estación…",
   error: "El parte de nieve de la estación no se ha podido leer por ahora: sigue disponible en su web, en el enlace de abajo.",
   source: "Ver el parte de nieve completo de la estación",
@@ -93,8 +94,9 @@ export default function Article() {
         labels={BULLETIN}
       />
       <p>
-        El dominio abre <strong>del {du} al {au}</strong>. Fuera de temporada, la estación
-        pone la nieve en el suelo a cero y conserva la última nevada del invierno pasado. Sobre
+        El dominio abre <strong>del {du} al {au}</strong>. Mientras la estación no haya
+        actualizado su parte de nieve para el invierno, no mostramos sus cifras: serían aún las
+        del invierno pasado. Sobre
         el dominio en sí, ver{" "}
         <Link href="/es/guide/domaine-skiable-albiez-secteur-mollard">
           el dominio esquiable de Albiez

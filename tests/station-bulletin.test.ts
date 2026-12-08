@@ -7,7 +7,7 @@
  * d'Albiez.
  */
 import { describe, expect, it } from "vitest";
-import { parseStationBulletin } from "@/lib/station-bulletin";
+import { isBulletinStale, parseStationBulletin } from "@/lib/station-bulletin";
 
 const ALBIEZ_HORS_SAISON = `
 <span class="intro_maj">Mis à jour le 07/12/2026 à 19:32</span>
@@ -77,5 +77,28 @@ describe("bulletin Lumiplan", () => {
 
   it("rend null sur une page qu'il ne reconnaît plus, plutôt que des zéros", () => {
     expect(parseStationBulletin("<html><body>Maintenance</body></html>")).toBeNull();
+  });
+});
+
+describe("isBulletinStale", () => {
+  const horsSaison = parseStationBulletin(ALBIEZ_HORS_SAISON)!;
+  const ouverte = parseStationBulletin(STATION_OUVERTE)!;
+
+  it("tient pour périmé le bulletin d'Albiez resté sur février, malgré une heure de mise à jour récente", () => {
+    expect(horsSaison.updatedAt).toBe("2026-12-07T19:32");
+    expect(isBulletinStale(horsSaison, "2026-12-08")).toBe(true);
+  });
+
+  it("le reprend dès qu'une chute de moins de 30 jours est saisie, domaine encore fermé", () => {
+    const fraiche = {
+      ...horsSaison,
+      points: horsSaison.points.map((p, i) => (i === 0 ? { ...p, lastSnowfallDate: "2026-11-20" } : p)),
+    };
+    expect(isBulletinStale(fraiche, "2026-12-08")).toBe(false);
+    expect(isBulletinStale(fraiche, "2026-12-21")).toBe(true);
+  });
+
+  it("ne cache jamais le bulletin d'un domaine ouvert", () => {
+    expect(isBulletinStale(ouverte, "2027-06-01")).toBe(false);
   });
 });

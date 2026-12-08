@@ -21,6 +21,7 @@ const BULLETIN: StationBulletinLabels = {
   slopes: "Geöffnete Pisten",
   colors: { green: "grün", blue: "blau", red: "rot", black: "schwarz" },
   closed: "Das Skigebiet ist geschlossen: Geöffnete Pisten und Lifte erscheinen hier, sobald es öffnet.",
+  stale: "Der Schneebericht des Skigebiets ist für diesen Winter noch nicht aktualisiert: Schneehöhe und geöffnete Pisten erscheinen hier, sobald er es ist. Bis dahin zeigen die Webcams oben den Schnee, wie er wirklich ist.",
   loading: "Schneebericht des Skigebiets wird gelesen…",
   error: "Der Schneebericht des Skigebiets konnte gerade nicht gelesen werden: Er ist weiterhin auf dessen Website abrufbar, über den Link unten.",
   source: "Den vollständigen Schneebericht des Skigebiets ansehen",
@@ -94,9 +95,9 @@ export default function Article() {
         labels={BULLETIN}
       />
       <p>
-        Das Skigebiet ist <strong>vom {du} bis {au}</strong> geöffnet. Außerhalb der Saison
-        setzt das Skigebiet die Schneehöhe auf null und behält den letzten Schneefall des
-        vergangenen Winters. Zum Skigebiet selbst siehe{" "}
+        Das Skigebiet ist <strong>vom {du} bis {au}</strong> geöffnet. Solange das Skigebiet
+        seinen Schneebericht nicht für den Winter aktualisiert hat, zeigen wir seine Zahlen
+        nicht an: Es wären noch die des vergangenen Winters. Zum Skigebiet selbst siehe{" "}
         <Link href="/de/guide/domaine-skiable-albiez-secteur-mollard">
           das Skigebiet von Albiez
         </Link>
