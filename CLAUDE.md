@@ -1791,7 +1791,12 @@ Marmotte, les grands cols) et une excursion à Turin. Soit 190 pages d'article.
 **Liens vers les pages qui vendent** (2026-12-06, socle v4.1.0) : chaque article renvoie **au
 moins une fois, au plus deux** dans son corps vers l'accueil (`/{l}`), la page de sa saison
 (`/{l}/ski`, `/{l}/ete` et leurs slugs localisés) ou `#reserver` sur la page de sa saison —
-jamais `#reserver` de l'accueil pour un article d'hiver ou d'été. Le lien porte sur un groupe
+jamais `#reserver` de l'accueil pour un article d'hiver ou d'été. **Le premier de ces liens va
+dans le chapeau** (premier paragraphe), vers l'accueil `/{l}` ; le second dans la première
+section (page de la saison ou son `#reserver`) : un lien vers l'accueil dès le début de
+l'article, et pas seulement à la fin, aide le référencement (conseil de l'IA de Google relayé
+par l'hôte, 2026-12-09 ; même règle à Barbusse). Les 38 articles existants n'ont pas été
+repris. Le lien porte sur un groupe
 nominal (« l'appartement », « notre appartement », « Loger au Mollard ») ou sur une courte
 phrase de fin, avec des ancres **variées** : pas la même expression mot-clé sur 38 pages.
 `tests/blog-links.test.ts` (`@sejour/socle/testing/blog-links`) l'impose et contrôle aussi
