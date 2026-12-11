@@ -1,6 +1,10 @@
 import type { Dictionary } from "../types";
 import { PROPERTY, RESORT } from "../../property";
 import { LOCALE_META } from "../locales";
+import { LA_CHAL, NEIGHBOURS } from "../../neighbour-resorts";
+
+/** Les Sybelles : Saint-Sorlin-d'Arves, l'entrée la plus proche (`neighbour-resorts.ts`). */
+const SYBELLES_MIN = NEIGHBOURS.find((r) => r.key === "sybelles")!.minutes![0];
 
 /** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
 const n = (v: number) => v.toLocaleString(LOCALE_META.es.bcp47);
@@ -126,10 +130,10 @@ export const es: Dictionary = {
         {
           title: "El invierno fuera de las pistas",
           description:
-            "La pista de trineos del Mollard está junto a la residencia, a pleno sol; su nieve no está garantizada, pero cuando abre llena una tarde entera. Alrededor del chalé hay zonas verdes donde los niños juegan seguros, e incluso se tiran en trineo. Además: raquetas de nieve, esquí de fondo en las estaciones vecinas, trineos tirados por perros, motos de nieve, parapente, aperitivo en un iglú. En el guardaesquís, en el rellano, le esperan trineos para niños.",
+            "La pista de trineos del Mollard está junto a la residencia, a pleno sol; su nieve no está garantizada, pero cuando abre llena una tarde entera. Alrededor del chalé hay zonas verdes donde los niños juegan seguros, e incluso se tiran en trineo. Además: raquetas de nieve, esquí de fondo en las estaciones vecinas, trineos tirados por perros en La Toussuire, motos de nieve, parapente, aperitivo en un iglú. En el guardaesquís, en el rellano, le esperan trineos para niños.",
           link: {
             href: "/es/guide/chiens-de-traineau-albiez",
-            label: "Los trineos tirados por perros en Albiez",
+            label: "Los trineos tirados por perros, en La Toussuire",
             internal: true,
           },
         },
@@ -144,9 +148,9 @@ export const es: Dictionary = {
           },
         },
         {
-          title: "Les Sybelles, a 20 min en coche",
+          title: "Les Sybelles, el gran dominio vecino",
           description:
-            "Albiez ofrece forfaits de 5 días más una jornada en Les Sybelles, cuyo acceso se hace por Saint-Jean-d'Arves. Es el cuarto dominio esquiable conectado de Francia y el primero de la Maurienne: 393 ha, 136 pistas de todos los niveles y seis estaciones unidas, de 1300 a 2620 m. Suficiente para cambiar de paisaje a mitad de semana sin cambiar de alojamiento.",
+            `Albiez ofrece forfaits de 5 días más una jornada en Les Sybelles, válidos solo desde La Chal, en Saint-Jean-d'Arves, a unos ${LA_CHAL.minutes} min en coche. Sin ese forfait, el acceso más cercano es Saint-Sorlin-d'Arves, a ${SYBELLES_MIN} min. Es el cuarto dominio esquiable conectado de Francia y el primero de la Maurienne: 393 ha, 136 pistas de todos los niveles y seis estaciones unidas, de 1100 a 2620 m. Suficiente para cambiar de paisaje a mitad de semana sin cambiar de alojamiento.`,
           link: {
             href: PROPERTY.links.sybelles,
             label: "Esquiar en Les Sybelles",
@@ -154,7 +158,7 @@ export const es: Dictionary = {
         },
       ],
       activitiesMore: {
-        text: "Dominio esquiable, alquiler de esquís, clases en la ESF, trineos tirados por perros, fiestas del martes: la guía lo detalla artículo por artículo, con las direcciones y la información práctica.",
+        text: "Dominio esquiable, alquiler de esquís, clases en la ESF, trineos tirados por perros en La Toussuire, fiestas del martes: la guía lo detalla artículo por artículo, con las direcciones y la información práctica.",
         label: "Ver la guía de Albiez",
       },
       distanceLabels: {
@@ -715,7 +719,7 @@ export const es: Dictionary = {
       `La estación de esquí abre del ${ouverture} al ${fermeture}. Quedan dos ventanas tranquilas: del cierre de la estación a finales de junio, y de septiembre a la reapertura de diciembre. En esos periodos, y solo en esos, ofrecemos la estancia larga.`,
     worksiteTitle: "Las obras del Lyon-Turín",
     worksiteText:
-      "El túnel de base del Lyon-Turín emplea a más de tres mil personas en la Maurienne, hasta 2030, y cada semana llegan unas treinta más. Encontrar alojamiento es el primer problema de todas ellas. Las galerías de acceso de Saint-Martin-la-Porte y La Praz están algo más arriba en el mismo valle, sobre el mismo eje: no hemos medido esos trayectos, pero siguen siendo desplazamientos de valle.",
+      "Las obras del túnel de base del Lyon-Turín traen a la Maurienne a muchos trabajadores, a menudo durante varias semanas o varios meses. Para ellos, encontrar alojamiento en el valle es una de las primeras preguntas. Las galerías de acceso de Saint-Martin-la-Porte y La Praz están algo más arriba en el mismo valle, sobre el mismo eje: no hemos medido esos trayectos, pero siguen siendo desplazamientos de valle.",
     commute: (km, minutes) =>
       `Saint-Jean-de-Maurienne está a ${km} km, unos veinte minutos de bajada — ${minutes} minutos exactamente, por una carretera despejada todo el invierno.`,
     flatTitle: "Lo que vale el apartamento durante varias semanas",

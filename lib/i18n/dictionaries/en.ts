@@ -1,6 +1,10 @@
 import type { Dictionary } from "../types";
 import { PROPERTY, RESORT } from "../../property";
 import { LOCALE_META } from "../locales";
+import { LA_CHAL, NEIGHBOURS } from "../../neighbour-resorts";
+
+/** Les Sybelles : Saint-Sorlin-d'Arves, l'entrée la plus proche (`neighbour-resorts.ts`). */
+const SYBELLES_MIN = NEIGHBOURS.find((r) => r.key === "sybelles")!.minutes![0];
 
 /** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
 const n = (v: number) => v.toLocaleString(LOCALE_META.en.bcp47);
@@ -123,10 +127,10 @@ export const en: Dictionary = {
         {
           title: "Winter off the pistes",
           description:
-            "The Le Mollard sledging run is right next to the residence, in full sun — snow cover there is not guaranteed, but when it is open it fills a whole late afternoon. Around the chalet, green spaces where children can play safely, and even sledge. Otherwise: snowshoe walks, cross-country skiing in the neighbouring resorts, dog sledding, snowmobiling, paragliding, drinks in an igloo. Children's sledges are kept for you in the ski locker, on the landing.",
+            "The Le Mollard sledging run is right next to the residence, in full sun — snow cover there is not guaranteed, but when it is open it fills a whole late afternoon. Around the chalet, green spaces where children can play safely, and even sledge. Otherwise: snowshoe walks, cross-country skiing in the neighbouring resorts, dog sledding in La Toussuire, snowmobiling, paragliding, drinks in an igloo. Children's sledges are kept for you in the ski locker, on the landing.",
           link: {
             href: "/en/guide/chiens-de-traineau-albiez",
-            label: "Dog sledding in Albiez",
+            label: "Dog sledding, in La Toussuire",
             internal: true,
           },
         },
@@ -141,9 +145,9 @@ export const en: Dictionary = {
           },
         },
         {
-          title: "Les Sybelles, 20 minutes by car",
+          title: "Les Sybelles, the big neighbouring ski area",
           description:
-            "Albiez sells a 5-day pass plus one day in Les Sybelles, reached via Saint-Jean-d'Arves. It is France's 4th largest linked ski area and the largest in the Maurienne: 393 hectares, 136 pistes for every level and six linked resorts, from 1,300 to 2,620 m. A change of scene mid-week without changing where you sleep.",
+            `Albiez sells a 5-day pass plus one day in Les Sybelles, valid only from La Chal, in Saint-Jean-d'Arves, about ${LA_CHAL.minutes} minutes' drive away. Without that pass, the nearest way in is Saint-Sorlin-d'Arves, ${SYBELLES_MIN} minutes away. It is France's 4th largest linked ski area and the largest in the Maurienne: 393 hectares, 136 pistes for every level and six linked resorts, from 1,100 to 2,620 m. A change of scene mid-week without changing where you sleep.`,
           link: {
             href: PROPERTY.links.sybelles,
             label: "Skiing in Les Sybelles",
@@ -151,7 +155,7 @@ export const en: Dictionary = {
         },
       ],
       activitiesMore: {
-        text: "The ski area, ski hire, ESF lessons, husky rides, Tuesday evenings on the snow front: the guide covers all of it article by article, with addresses and practical details.",
+        text: "The ski area, ski hire, ESF lessons, dog sledding in La Toussuire, Tuesday evenings on the snow front: the guide covers all of it article by article, with addresses and practical details.",
         label: "Read the Albiez guide",
       },
       distanceLabels: {
@@ -693,7 +697,7 @@ export const en: Dictionary = {
       `The ski area opens from ${ouverture} to ${fermeture}. That leaves two quiet windows: from the area closing until the end of June, then from September until the December re-opening. Those periods, and only those, are when we offer long stays.`,
     worksiteTitle: "The Lyon-Turin project",
     worksiteText:
-      "The Lyon-Turin base tunnel employs more than three thousand people in the Maurienne, through to 2030, with around thirty arriving every week. Finding somewhere to live is the first problem every one of them faces. The access adits at Saint-Martin-la-Porte and La Praz are a little further up the same valley, on the same road — we have not measured those journeys ourselves, but they remain valley commutes.",
+      "The Lyon-Turin base tunnel brings many workers to the Maurienne, often for several weeks or several months. For them, finding somewhere to live in the valley is one of the first questions. The access adits at Saint-Martin-la-Porte and La Praz are a little further up the same valley, on the same road — we have not measured those journeys ourselves, but they remain valley commutes.",
     commute: (km, minutes) =>
       `Saint-Jean-de-Maurienne is ${km} km away, about twenty minutes downhill — ${minutes} minutes to be exact, on a road cleared all winter.`,
     flatTitle: "What the flat is worth over several weeks",

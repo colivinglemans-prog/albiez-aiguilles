@@ -1,6 +1,10 @@
 import type { Dictionary } from "../types";
 import { PROPERTY, RESORT } from "../../property";
 import { LOCALE_META } from "../locales";
+import { LA_CHAL, NEIGHBOURS } from "../../neighbour-resorts";
+
+/** Les Sybelles : Saint-Sorlin-d'Arves, l'entrée la plus proche (`neighbour-resorts.ts`). */
+const SYBELLES_MIN = NEIGHBOURS.find((r) => r.key === "sybelles")!.minutes![0];
 
 /** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
 const n = (v: number) => v.toLocaleString(LOCALE_META.it.bcp47);
@@ -126,10 +130,10 @@ export const it: Dictionary = {
         {
           title: "L'inverno fuori pista",
           description:
-            "La pista da slittino del Mollard è proprio accanto alla residenza, in pieno sole: l'innevamento non è garantito, ma quando è aperta occupa un intero pomeriggio. Intorno allo chalet ci sono spazi verdi dove i bambini giocano in sicurezza, e d'inverno vanno perfino in slittino. Per il resto: ciaspole, sci di fondo nelle stazioni vicine, cani da slitta, motoslitta, parapendio, aperitivo in un igloo. Nell'armadietto per gli sci, sul pianerottolo, vi attendono slittini per bambini.",
+            "La pista da slittino del Mollard è proprio accanto alla residenza, in pieno sole: l'innevamento non è garantito, ma quando è aperta occupa un intero pomeriggio. Intorno allo chalet ci sono spazi verdi dove i bambini giocano in sicurezza, e d'inverno vanno perfino in slittino. Per il resto: ciaspole, sci di fondo nelle stazioni vicine, cani da slitta a La Toussuire, motoslitta, parapendio, aperitivo in un igloo. Nell'armadietto per gli sci, sul pianerottolo, vi attendono slittini per bambini.",
           link: {
             href: "/it/guide/chiens-de-traineau-albiez",
-            label: "I cani da slitta ad Albiez",
+            label: "I cani da slitta, a La Toussuire",
             internal: true,
           },
         },
@@ -144,9 +148,9 @@ export const it: Dictionary = {
           },
         },
         {
-          title: "Les Sybelles, a 20 min di auto",
+          title: "Les Sybelles, il grande comprensorio vicino",
           description:
-            "Albiez propone skipass di 5 giorni più una giornata a Les Sybelles, il cui accesso avviene da Saint-Jean-d'Arves. È il quarto comprensorio collegato di Francia e il primo della Maurienne: 393 ha, 136 piste per tutti i livelli e sei località collegate, da 1300 a 2620 m. Quanto basta per cambiare scenario a metà settimana senza cambiare alloggio.",
+            `Albiez propone skipass di 5 giorni più una giornata a Les Sybelles, validi solo con partenza da La Chal, a Saint-Jean-d'Arves, a circa ${LA_CHAL.minutes} min di auto. Senza questo skipass, l'accesso più vicino è Saint-Sorlin-d'Arves, a ${SYBELLES_MIN} min. È il quarto comprensorio collegato di Francia e il primo della Maurienne: 393 ha, 136 piste per tutti i livelli e sei località collegate, da 1100 a 2620 m. Quanto basta per cambiare scenario a metà settimana senza cambiare alloggio.`,
           link: {
             href: PROPERTY.links.sybelles,
             label: "Sciare a Les Sybelles",
@@ -154,7 +158,7 @@ export const it: Dictionary = {
         },
       ],
       activitiesMore: {
-        text: "Comprensorio sciistico, noleggio sci, corsi alla ESF, cani da slitta, serate del martedì: la guida approfondisce tutto questo articolo per articolo, con indirizzi e informazioni pratiche.",
+        text: "Comprensorio sciistico, noleggio sci, corsi alla ESF, cani da slitta a La Toussuire, serate del martedì: la guida approfondisce tutto questo articolo per articolo, con indirizzi e informazioni pratiche.",
         label: "Vedere la guida di Albiez",
       },
       distanceLabels: {
@@ -195,7 +199,7 @@ export const it: Dictionary = {
         title:
           "Settimana bianca Albiez-Montrond — 6 persone a 250 m dalle piste",
         description:
-          "Appartamento ad Albiez-Montrond, a 250 m da piste, scuola di sci e club per bambini. Da 4 a 6 persone, armadietto per gli sci, vista sulle Aiguilles d'Arves.",
+          "Appartamento ad Albiez-Montrond, a 250 m dalle piste e dalla scuola di sci. Da 4 a 6 persone, armadietto per gli sci, vista sulle Aiguilles d'Arves.",
         keywords: [
           "appartamento sci Albiez",
           "settimana bianca Maurienne",
@@ -715,7 +719,7 @@ export const it: Dictionary = {
       `Il comprensorio sciistico è aperto dal ${ouverture} al ${fermeture}. Restano due finestre tranquille: dalla chiusura degli impianti alla fine di giugno, e da settembre alla riapertura di dicembre. In questi periodi, e soltanto in questi, proponiamo il soggiorno lungo.`,
     worksiteTitle: "Il cantiere Torino-Lione",
     worksiteText:
-      "Il tunnel di base Torino-Lione impiega oltre tremila persone in Maurienne, fino al 2030, e ogni settimana ne arriva una trentina. Trovare alloggio è il primo problema di tutte. Le discenderie di Saint-Martin-la-Porte e di La Praz si trovano un po' più in alto nella stessa valle, sullo stesso asse: non abbiamo misurato quei tragitti, ma restano spostamenti di fondovalle.",
+      "Il cantiere del tunnel di base Torino-Lione porta in Maurienne molti lavoratori, spesso per diverse settimane o diversi mesi. Per loro, trovare alloggio nella valle è una delle prime questioni. Le discenderie di Saint-Martin-la-Porte e di La Praz si trovano un po' più in alto nella stessa valle, sullo stesso asse: non abbiamo misurato quei tragitti, ma restano spostamenti di fondovalle.",
     commute: (km, minutes) =>
       `Saint-Jean-de-Maurienne dista ${km} km, una ventina di minuti in discesa — ${minutes} minuti esatti, su una strada sgomberata tutto l'inverno.`,
     flatTitle: "Quanto vale l'appartamento su più settimane",
@@ -867,18 +871,18 @@ export const it: Dictionary = {
         text: "Salite l'ultima scala: l'appartamento è la seconda porta a destra sul pianerottolo.",
       },
       porte: {
-        title: "La porta e il armadietto per gli sci",
-        text: "Il armadietto per gli sci si trova sullo stesso pianerottolo, proprio accanto alla porta, e porta lo stesso numero.",
+        title: "La porta e l'armadietto per gli sci",
+        text: "L'armadietto per gli sci si trova sullo stesso pianerottolo, proprio accanto alla porta, e porta lo stesso numero.",
       },
       boiteAClef: {
         title: "La cassetta portachiavi",
-        text: "È fissata sullo stipite sinistro della porta. Fate scendere il coperchio nero, componete il codice che vi è stato trasmesso, poi abbassate il pulsante nero a sinistra delle rotelle per aprire. La chiave grande apre la porta, quella piccola il armadietto per gli sci.",
+        text: "È fissata sullo stipite sinistro della porta. Fate scendere il coperchio nero, componete il codice che vi è stato trasmesso, poi abbassate il pulsante nero a sinistra delle rotelle per aprire. La chiave grande apre la porta, quella piccola l'armadietto per gli sci.",
       },
     },
     stairsNote: (steps) =>
       `Circa ${steps} gradini in tutto tra il parcheggio e l'appartamento, a brevi rampe. La vista va meritata!`,
     unitNote: (unit) =>
-      `Porta ${unit} — anche il armadietto per gli sci porta il ${unit}.`,
+      `Porta ${unit} — anche l'armadietto per gli sci porta il ${unit}.`,
     keyBoxSecurity:
       "Ricordatevi di richiudere la cassetta e di scombinare il codice dopo ogni uso. Resta a vostra disposizione per tutto il soggiorno.",
     manualTitle: "Il manuale della casa",
@@ -918,7 +922,7 @@ export const it: Dictionary = {
       "Spegnere il riscaldamento.",
       "Chiudere le persiane.",
       "Spegnere luci e apparecchi.",
-      "Chiudere a chiave la porta e il armadietto per gli sci.",
+      "Chiudere a chiave la porta e l'armadietto per gli sci.",
     ],
     checkoutKeysNote:
       "Rimettete un mazzo di chiavi nella cassetta e scombinate il codice, poi lasciate il secondo bene in vista sul tavolo: la cassetta è troppo piccola per entrambi.",

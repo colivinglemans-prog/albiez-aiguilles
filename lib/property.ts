@@ -241,9 +241,11 @@ export const PROPERTY = {
     airbnbProfile: "https://www.airbnb.fr/users/profile/1465428634658451220",
     resort: "https://www.station-albiez.com/fr/",
     /**
-     * Les Sybelles, le grand domaine relié voisin. L'accès depuis Albiez se fait par
-     * Saint-Jean-d'Arves, à 20 min de voiture — c'est la sortie à la journée quand on
-     * a fait le tour du domaine d'Albiez en milieu de semaine.
+     * Les Sybelles, le grand domaine relié voisin. L'entrée la plus proche est
+     * Saint-Sorlin-d'Arves (environ 20 min) ; le forfait « 5 jours Albiez + 1 jour
+     * Sybelles » ne vaut qu'au départ de La Chal, à Saint-Jean-d'Arves (environ 30 min).
+     * Chiffres de route : `lib/neighbour-resorts.ts`. C'est la sortie à la journée quand
+     * on a fait le tour du domaine d'Albiez en milieu de semaine.
      */
     sybelles: "https://www.sybelles.ski/skier-aux-sybelles/",
     /**

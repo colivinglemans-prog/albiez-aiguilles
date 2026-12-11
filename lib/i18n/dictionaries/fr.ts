@@ -1,6 +1,10 @@
 import type { Dictionary } from "../types";
 import { PROPERTY, RESORT } from "../../property";
 import { LOCALE_META } from "../locales";
+import { LA_CHAL, NEIGHBOURS } from "../../neighbour-resorts";
+
+/** Les Sybelles : Saint-Sorlin-d'Arves, l'entrée la plus proche (`neighbour-resorts.ts`). */
+const SYBELLES_MIN = NEIGHBOURS.find((r) => r.key === "sybelles")!.minutes![0];
 
 /** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
 const n = (v: number) => v.toLocaleString(LOCALE_META.fr.bcp47);
@@ -126,10 +130,10 @@ export const fr: Dictionary = {
         {
           title: "L'hiver hors des pistes",
           description:
-            "La piste de luge du Mollard est juste à côté de la résidence, en plein soleil — son enneigement n'est pas garanti, mais quand elle est ouverte elle occupe une fin d'après-midi entière. Autour du chalet, des espaces verts où les enfants jouent en sécurité, et font même de la luge. Pour le reste : raquettes, ski de fond dans les stations voisines, chiens de traîneau, motoneige, parapente, apéro dans un igloo. Des luges pour enfants vous attendent dans le casier à skis, sur le palier.",
+            "La piste de luge du Mollard est juste à côté de la résidence, en plein soleil — son enneigement n'est pas garanti, mais quand elle est ouverte elle occupe une fin d'après-midi entière. Autour du chalet, des espaces verts où les enfants jouent en sécurité, et font même de la luge. Pour le reste : raquettes, ski de fond dans les stations voisines, chiens de traîneau à La Toussuire, motoneige, parapente, apéro dans un igloo. Des luges pour enfants vous attendent dans le casier à skis, sur le palier.",
           link: {
             href: "/fr/guide/chiens-de-traineau-albiez",
-            label: "Les chiens de traîneau à Albiez",
+            label: "Les chiens de traîneau, à La Toussuire",
             internal: true,
           },
         },
@@ -144,9 +148,9 @@ export const fr: Dictionary = {
           },
         },
         {
-          title: "Les Sybelles, à 20 min de voiture",
+          title: "Les Sybelles, le grand domaine voisin",
           description:
-            "Albiez propose des forfaits 5 jours + 1 journée aux Sybelles, dont l'accès se fait par Saint-Jean-d'Arves. C'est le 4e domaine skiable relié de France et le premier de Maurienne : 393 ha, 136 pistes tous niveaux et six stations reliées, de 1 300 à 2 620 m. De quoi changer de décor en milieu de semaine sans changer de logement.",
+            `Albiez propose des forfaits 5 jours + 1 journée aux Sybelles, valables uniquement au départ de La Chal, à Saint-Jean-d'Arves, à environ ${LA_CHAL.minutes} min de route. Sans ce forfait, l'entrée la plus proche est Saint-Sorlin-d'Arves, à ${SYBELLES_MIN} min. C'est le 4e domaine skiable relié de France et le premier de Maurienne : 393 ha, 136 pistes tous niveaux et six stations reliées, de 1 100 à 2 620 m. De quoi changer de décor en milieu de semaine sans changer de logement.`,
           link: {
             href: PROPERTY.links.sybelles,
             label: "Skier aux Sybelles",
@@ -154,7 +158,7 @@ export const fr: Dictionary = {
         },
       ],
       activitiesMore: {
-        text: "Domaine skiable, location de skis, cours à l'ESF, chiens de traîneau, soirées du mardi : le guide détaille tout ça article par article, avec les adresses et les infos pratiques.",
+        text: "Domaine skiable, location de skis, cours à l'ESF, chiens de traîneau à La Toussuire, soirées du mardi : le guide détaille tout ça article par article, avec les adresses et les infos pratiques.",
         label: "Voir le guide d'Albiez",
       },
       distanceLabels: {
@@ -711,7 +715,7 @@ export const fr: Dictionary = {
       `Le domaine skiable ouvre du ${ouverture} au ${fermeture}. Restent deux fenêtres creuses : de la fermeture du domaine à la fin juin, puis de septembre à la réouverture de décembre. C'est sur ces périodes-là, et seulement sur celles-là, que nous proposons le séjour long.`,
     worksiteTitle: "Le chantier Lyon-Turin",
     worksiteText:
-      "Le chantier du tunnel Lyon-Turin emploie plus de trois mille salariés en Maurienne, jusqu'en 2030, et une trentaine de personnes arrivent chaque semaine. Se loger est le premier problème de tous ceux qui arrivent. Les descenderies de Saint-Martin-la-Porte et de La Praz sont un peu plus haut dans la même vallée, sur le même axe — nous n'avons pas mesuré ces trajets-là, mais l'ordre de grandeur reste celui d'un trajet quotidien de vallée.",
+      "Le chantier du tunnel Lyon-Turin fait venir en Maurienne de nombreux salariés, souvent pour plusieurs semaines ou plusieurs mois. Pour eux, trouver où se loger dans la vallée est l'une des premières questions. Les descenderies de Saint-Martin-la-Porte et de La Praz sont un peu plus haut dans la même vallée, sur le même axe — nous n'avons pas mesuré ces trajets-là, mais l'ordre de grandeur reste celui d'un trajet quotidien de vallée.",
     commute: (km, minutes) =>
       `Saint-Jean-de-Maurienne est à ${km} km, une vingtaine de minutes de descente — ${minutes} minutes exactement, et la route est déneigée tout l'hiver.`,
     flatTitle: "Ce que vaut l'appartement sur plusieurs semaines",

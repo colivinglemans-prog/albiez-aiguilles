@@ -201,9 +201,9 @@ Albiez est une station familiale située dans la vallée de Maurienne.
 Son domaine s’étend de 1500 mètres à 2060 mètres d’altitude. Le domaine offre un espace de 40 kilomètres de pistes desservi par 13 remontées mécaniques.
 
 Situé dans les Alpes françaises, Albiez-Montrond comprend trois secteurs (Montrond, Chef-Lieu, Mollard) auxquels s’ajoute le village voisin d’Albiez le Jeune. Le plateau de Montrond jouit d’une faible pluviométrie et d’une luminosité exceptionnelle.
-La neige est garantie par un enneigement continu près de 6 mois par an. Le niveau de neige est complété au besoin par 50 enneigeurs. La station offre 22 pistes ensoleillées et bien aménagées, idéales pour l’apprentissage du ski.
+Le niveau de neige est complété au besoin par 50 enneigeurs. La station offre 22 pistes ensoleillées et bien aménagées, idéales pour l’apprentissage du ski.
 
-### Résidence Mona Lisa Chalets du Hameau des Aiguilles
+### Chalets du Hameau des Aiguilles
 *[Fiche Airbnb](https://www.airbnb.fr/things-to-do/places/t-g-ChIJQ5ZcZywlikcRJNZvON70okA)*
 
 Le chalet se trouve dans la résidence du Hameau des Aiguilles
@@ -404,7 +404,7 @@ Balade familiale au travers de l’étage montagnard, pour découvrir le travail
 
 Le tour des Contamines - Charmante boucle au départ du Chef-lieu d’Albiez-Montrond, cet itinéraire avec très peu de dénivelé permet de prendre un peu de distance avec le centre du village et ainsi de contempler les paysages environnants.
 
-Attention, cet itinéraire est partagé. Vous pourrez croiser des vélos et chiens de traineaux.
+Attention, cet itinéraire est partagé. Vous pourrez croiser des vélos.
 
 Durée 40 min, Dénivelé 37 m, Distance 2.2 km, Itinéraire balisé.
 
@@ -437,16 +437,9 @@ En plus de la garderie possible avec les cours ESF, vous pouvez aussi contacter 
 Activités artistiques, pratiques sportives encadrées, ateliers découvertes, minis-camps...
 La Halte-garderie "Le Chat Perché" propose un accueil régulier ou occasionnel en hiver et en été pour les enfants de 3 mois à 6 ans.
 
-### À ne pas manquer — Balade en traîneaux à chiens
+### À ne pas manquer — Balade en traîneaux à chiens, à La Toussuire
 
-Découvrez de nouvelles sensations et une douce aventure à Albiez. Installés dans un traîneau, laissez-vous porter par un grand attelage. Vous comprendrez l'organisation du travail des chiens et serez témoins de la grande complicité qui les unit au musher.
-Balade de 1/2 heure ou 1 heure.
-Départ à la Base de loisirs des Contamines, au Chef-lieu d'Albiez-Montrond.
-Réservation indispensable. Il est conseillé de réserver dès que possible.
-Du 17/12 au 01/04, tous les jours. Sous réserve de conditions d'enneigement.
-
-TARIFS — Adulte à partir de : 45 € / Enfant à partir de : 40 €
-Tél. 06 82 75 99 26
+Il n'y a pas de chiens de traîneau à Albiez. L'activité la plus proche est à La Toussuire, à environ 45 min en voiture, avec White Forest (https://www.whiteforest.fr/) : baptême de 30 min au départ du plateau de la route des Gorges. Réservation en ligne obligatoire, sous réserve de conditions d'enneigement. Dates et tarifs : voir l'article du guide « Chiens de traîneau près d'Albiez » sur le site.
 
 ### À ne pas manquer — ALBIEZ C SHOW
 

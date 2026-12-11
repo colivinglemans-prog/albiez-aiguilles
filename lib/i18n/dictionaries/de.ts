@@ -1,6 +1,10 @@
 import type { Dictionary } from "../types";
 import { PROPERTY, RESORT } from "../../property";
 import { LOCALE_META } from "../locales";
+import { LA_CHAL, NEIGHBOURS } from "../../neighbour-resorts";
+
+/** Les Sybelles : Saint-Sorlin-d'Arves, l'entrée la plus proche (`neighbour-resorts.ts`). */
+const SYBELLES_MIN = NEIGHBOURS.find((r) => r.key === "sybelles")!.minutes![0];
 
 /** Chiffres du domaine (`RESORT`), formatés pour la langue : jamais écrits ici. */
 const n = (v: number) => v.toLocaleString(LOCALE_META.de.bcp47);
@@ -126,10 +130,10 @@ export const de: Dictionary = {
         {
           title: "Winter abseits der Pisten",
           description:
-            "Die Rodelbahn am Mollard liegt direkt neben der Residenz, in voller Sonne – Schneesicherheit gibt es keine, aber wenn sie offen ist, füllt sie einen ganzen Nachmittag. Rund um das Chalet gibt es Grünflächen, auf denen Kinder sicher spielen und sogar rodeln können. Dazu: Schneeschuhe, Langlauf in den Nachbarorten, Hundeschlitten, Motorschlitten, Gleitschirm, Aperitif im Iglu. Kinderschlitten warten im Skischrank auf dem Treppenabsatz.",
+            "Die Rodelbahn am Mollard liegt direkt neben der Residenz, in voller Sonne – Schneesicherheit gibt es keine, aber wenn sie offen ist, füllt sie einen ganzen Nachmittag. Rund um das Chalet gibt es Grünflächen, auf denen Kinder sicher spielen und sogar rodeln können. Dazu: Schneeschuhe, Langlauf in den Nachbarorten, Hundeschlitten in La Toussuire, Motorschlitten, Gleitschirm, Aperitif im Iglu. Kinderschlitten warten im Skischrank auf dem Treppenabsatz.",
           link: {
             href: "/de/guide/chiens-de-traineau-albiez",
-            label: "Hundeschlittenfahrten in Albiez",
+            label: "Hundeschlittenfahrten, in La Toussuire",
             internal: true,
           },
         },
@@ -144,9 +148,9 @@ export const de: Dictionary = {
           },
         },
         {
-          title: "Les Sybelles, 20 Autominuten entfernt",
+          title: "Les Sybelles, das große Nachbarskigebiet",
           description:
-            "Albiez bietet Skipässe für 5 Tage plus einen Tag in Les Sybelles, dessen Zugang über Saint-Jean-d'Arves führt. Es ist das viertgrößte zusammenhängende Skigebiet Frankreichs und das größte der Maurienne: 393 ha, 136 Pisten für alle Niveaus und sechs verbundene Orte, von 1.300 bis 2.620 m. Genug, um mitten in der Woche die Kulisse zu wechseln, ohne die Wohnung zu wechseln.",
+            `Albiez bietet Skipässe für 5 Tage plus einen Tag in Les Sybelles, die nur ab La Chal in Saint-Jean-d'Arves gelten, rund ${LA_CHAL.minutes} Autominuten entfernt. Ohne diesen Skipass ist Saint-Sorlin-d'Arves der nächste Zugang, ${SYBELLES_MIN} Minuten entfernt. Es ist das viertgrößte zusammenhängende Skigebiet Frankreichs und das größte der Maurienne: 393 ha, 136 Pisten für alle Niveaus und sechs verbundene Orte, von 1.100 bis 2.620 m. Genug, um mitten in der Woche die Kulisse zu wechseln, ohne die Wohnung zu wechseln.`,
           link: {
             href: PROPERTY.links.sybelles,
             label: "Skifahren in Les Sybelles",
@@ -154,7 +158,7 @@ export const de: Dictionary = {
         },
       ],
       activitiesMore: {
-        text: "Skigebiet, Skiverleih, Kurse bei der ESF, Hundeschlitten, Dienstagabende: der Reiseführer behandelt all das Artikel für Artikel, mit Adressen und praktischen Hinweisen.",
+        text: "Skigebiet, Skiverleih, Kurse bei der ESF, Hundeschlitten in La Toussuire, Dienstagabende: der Reiseführer behandelt all das Artikel für Artikel, mit Adressen und praktischen Hinweisen.",
         label: "Den Reiseführer für Albiez ansehen",
       },
       distanceLabels: {
@@ -716,7 +720,7 @@ export const de: Dictionary = {
       `Das Skigebiet ist vom ${ouverture} bis zum ${fermeture} geöffnet. Es bleiben zwei ruhige Fenster: von der Schließung bis Ende Juni und von September bis zur Wiedereröffnung im Dezember. In diesen Zeiträumen, und nur in diesen, bieten wir Langzeitaufenthalte an.`,
     worksiteTitle: "Die Baustelle Lyon-Turin",
     worksiteText:
-      "Der Basistunnel Lyon-Turin beschäftigt in der Maurienne über dreitausend Menschen, und das bis 2030; jede Woche kommen rund dreißig hinzu. Eine Unterkunft zu finden ist für alle das erste Problem. Die Zugangsstollen von Saint-Martin-la-Porte und La Praz liegen etwas weiter oben im selben Tal, an derselben Achse — diese Fahrten haben wir nicht selbst gemessen, doch es bleiben Talwege.",
+      "Die Baustelle des Basistunnels Lyon-Turin holt viele Beschäftigte in die Maurienne, oft für mehrere Wochen oder Monate. Für sie ist eine Unterkunft im Tal eine der ersten Fragen. Die Zugangsstollen von Saint-Martin-la-Porte und La Praz liegen etwas weiter oben im selben Tal, an derselben Achse — diese Fahrten haben wir nicht selbst gemessen, doch es bleiben Talwege.",
     commute: (km, minutes) =>
       `Saint-Jean-de-Maurienne liegt ${km} km entfernt, etwa zwanzig Minuten bergab — genauer ${minutes} Minuten, auf einer den ganzen Winter geräumten Straße.`,
     flatTitle: "Was die Wohnung über mehrere Wochen wert ist",
