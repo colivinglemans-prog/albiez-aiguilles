@@ -1,8 +1,7 @@
 # Contrôles `full` après chaque déploiement Vercel réussi, preview comme production.
 #
-# Déclenché par l'événement `deployment_status` que publie l'intégration Git de Vercel —
-# **inactive à ce jour sur ce projet** (déploiement par la CLI) : tant qu'elle ne l'est pas, ce
-# workflow ne part jamais. Voir CLAUDE.md, « Déploiement ».
+# Déclenché par l'événement `deployment_status` que publie l'intégration Git de Vercel, active
+# depuis le 2026-11-08 (push sur main = prod). Voir CLAUDE.md, « Déploiement ».
 #
 # - `base_url` = `environment_url`, l'URL propre au déploiement (`*.vercel.app`).
 # - Alerte (issue `surveillance-ko` + ntfy) en **production seulement** : une preview cassée
@@ -12,7 +11,12 @@
 #   Les previews n'ont de toute façon pas `DASHBOARD_SECRET`. Le contrôle viewer reste au
 #   passage quotidien de surveillance.yml, sur le domaine.
 #
-# Workflow du socle appelé par SHA (v3.9.0), comme surveillance.yml.
+# - `BEDS24_MONITOR_TOKEN` n'est transmis qu'en **production** (11/12/2026) : un post-deploy
+#   de preview qui tournait en même temps que celui de la prod épuisait le quota Beds24 de
+#   5 min, et la prod échouait sur `calendar.matchesBeds24` (fausses alertes n°21 et n°22).
+#   Sans jeton, le contrôle se met en `skip`.
+#
+# Workflow du socle appelé par SHA (v3.32.0), comme surveillance.yml.
 
 name: post-deploy
 
@@ -45,7 +49,7 @@ jobs:
       alert: ${{ github.event.deployment_status.environment == 'Production' }}
       run_label: post-deploy
     secrets:
-      BEDS24_MONITOR_TOKEN: ${{ secrets.BEDS24_MONITOR_TOKEN }}
+      BEDS24_MONITOR_TOKEN: ${{ github.event.deployment_status.environment == 'Production' && secrets.BEDS24_MONITOR_TOKEN || '' }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       # Préversions derrière la protection SSO de Vercel : sans ce jeton, les contrôles lisent la
       # page de connexion Vercel (302). Resynchronisé avec Vercel le 2026-11-20.
