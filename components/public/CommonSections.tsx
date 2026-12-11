@@ -39,19 +39,19 @@ export default function CommonSections({
 
   // La galerie suit la visite : un groupe par espace, dans l'ordre de `SPACES`, et
   // à l'intérieur de chaque espace la saison de la page d'abord.
-  const spaces = galleryGroups(season ?? currentSeason(), t);
+  const spaces = galleryGroups(season ?? currentSeason(), locale);
 
   // Chaque couchage est illustré par une photo précise, désignée par nom de fichier.
   const resolve = (files: readonly string[]) =>
-    files.map((f) => getPhoto("commun", f)).filter((p) => p !== undefined);
+    files.map((f) => getPhoto("commun", f, locale)).filter((p) => p !== undefined);
   const sleepingPhotos = {
     bedroom: resolve(SLEEPING_PHOTOS.bedroom),
     alcove: resolve(SLEEPING_PHOTOS.alcove),
     living: resolve(SLEEPING_PHOTOS.living),
   };
   const linenPhotos = {
-    with: getPhoto("commun", LINEN_PHOTOS.with),
-    without: getPhoto("commun", LINEN_PHOTOS.without),
+    with: getPhoto("commun", LINEN_PHOTOS.with, locale),
+    without: getPhoto("commun", LINEN_PHOTOS.without, locale),
   };
 
   return (
@@ -70,7 +70,7 @@ export default function CommonSections({
           skieurs convainquent les skieurs — sans empêcher d'aller voir le reste. */}
       <Reviews season={season} />
 
-      <PracticalSection babyKitPhoto={getPhoto("commun", BABY_KIT_PHOTO)} />
+      <PracticalSection babyKitPhoto={getPhoto("commun", BABY_KIT_PHOTO, locale)} />
       <LocationSection />
       <HostSection />
       <OffSeasonSection />

@@ -1,5 +1,4 @@
 import { galleryGroups } from "@/lib/gallery";
-import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { getPhoto } from "@/lib/photos";
 import { HERO_PHOTOS, SITE_URL } from "@/lib/property";
@@ -29,8 +28,8 @@ const ALT: Record<Locale, string> = {
 
 export function ogImage(locale: Locale, season: Season = currentSeason()) {
   const photo =
-    getPhoto(season, HERO_PHOTOS[season]) ??
-    galleryGroups(season, getDictionary(locale))[0]?.photos[0];
+    getPhoto(season, HERO_PHOTOS[season], locale) ??
+    galleryGroups(season, locale)[0]?.photos[0];
   if (!photo) return [];
   return [
     {

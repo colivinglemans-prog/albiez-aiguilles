@@ -1806,7 +1806,7 @@ oublie ce lien fait échouer `npm test`.
 
 | Fichier | Rôle |
 |---------|------|
-| `lib/blog/posts.ts` | `BLOG_POSTS` — slug, date, photo, saison, et les métadonnées par langue (titre, description, excerpt, keywords). Plus `relatedPosts()` et `splitImagePath()`. |
+| `lib/blog/posts.ts` | `BLOG_POSTS` — slug, date, `updated` (date du dernier changement réel du contenu, facultative), photo, saison, et les métadonnées par langue (titre, description, `metaDescription`, excerpt, keywords). `description` est le chapeau sous le H1 ; `metaDescription` (120–155 caractères, titre ≤ 65) sert à la balise meta, à l'Open Graph et aux JSON-LD `Article` et `Event` — `tests/blog-meta.test.ts` vérifie les longueurs. `updated` alimente le `lastmod` du sitemap (donc le renvoi à IndexNow/Bing) et `dateModified` : à poser à la main quand on modifie le contenu d'un article, jamais `new Date()`. Plus `relatedPosts()` et `splitImagePath()`. |
 | `lib/blog/content/{fr,en,de,es,it}/<slug>.tsx` | Le corps de l'article, en JSX presque nu. Les `<Link>` internes sont préfixés en dur par la langue du fichier — y compris les liens de saison, qui prennent le slug localisé (`/de/sommer`, `/es/verano`, `/it/estate`). |
 | `app/[locale]/guide/page.tsx` | Index — résout les photos côté serveur et passe les cartes au filtre. |
 | `components/public/GuideFilter.tsx` | Filtre de saison + grille de cartes (composant **client**). |
@@ -1916,7 +1916,7 @@ poser le nœud quand on lui en rend un.
 **Socle v3.2.0 (2026-09-13) : les champs que Google recommande.** La Search Console de
 Barbusse réclamait `organizer`, `performer`, `offers`, `description` et `image` sur le nœud
 `Event` ; Albiez l'émet par la même fonction. La page passe désormais un troisième argument
-`{ description: loc.description, imageUrl }` — la description de l'article dans la langue de
+`{ description: loc.metaDescription, imageUrl }` (depuis le 11/12/2026 ; avant, `loc.description`) — la description de l'article dans la langue de
 la page, la couverture en URL absolue. Le catalogue peut porter `organizer`, `performer` et
 `tickets`, optionnels : seule la Marmotte, unique entrée confirmée, a son `organizer`
 (Top Club France, déclaré à la FFC). Pas de `tickets` pour elle — les dossards partent en une
@@ -2156,7 +2156,8 @@ d'hiver regroupées sous un seul titre dans la galerie.
 | Fichier | Rôle |
 |---------|------|
 | `lib/spaces.ts` | `SPACES` — les espaces **dans l'ordre de la visite**, sans dépendance (importé aussi par le typage i18n). |
-| `lib/photos.ts` | `listSpaces(dir)` lit les sous-dossiers ; `gallerySpaces(season)` fusionne les trois dossiers espace par espace. |
+| `lib/photos.ts` | `listSpaces(dir, locale)` lit les sous-dossiers ; `gallerySpaces(season, locale)` fusionne les trois dossiers espace par espace. |
+| `lib/photo-alts.ts` | `PHOTO_ALTS` : texte alternatif de chaque photo affichée, dans les 5 langues (le nom de fichier n'est plus qu'un repli). Une photo ajoutée à une galerie sans ses 5 textes fait échouer `tests/photo-alts.test.ts`. |
 | `lib/gallery.ts` | Rapproche les photos (système de fichiers) des titres et équipements (dictionnaires). Côté serveur : la galerie reçoit des groupes déjà traduits. |
 | `spaces.list` (dictionnaires) | Titre et équipements de chaque espace, exhaustif sur `SPACES` — un espace sans libellé ne compile pas. |
 

@@ -1,6 +1,7 @@
 import { gallerySpaces } from "./photos";
 import type { Season } from "./seasons";
-import type { Dictionary } from "./i18n/types";
+import { getDictionary } from "./i18n/dictionaries";
+import type { Locale } from "./i18n/locales";
 import type { GalleryGroup } from "@/components/public/PhotoGallery";
 
 /**
@@ -15,11 +16,12 @@ import type { GalleryGroup } from "@/components/public/PhotoGallery";
  * est exhaustive sur `SPACES` — mais s'il apparaît quand même, il s'affiche sous sa
  * clé plutôt que sans titre.
  */
-export function galleryGroups(season: Season, t: Dictionary): GalleryGroup[] {
+export function galleryGroups(season: Season, locale: Locale): GalleryGroup[] {
   const labels: Record<string, { title: string; amenities: string[] } | undefined> =
-    t.spaces.list;
+    getDictionary(locale).spaces.list;
 
-  return gallerySpaces(season).map(({ key, photos }) => ({
+  // La langue sert aussi aux photos : leurs textes alternatifs sont traduits (`PHOTO_ALTS`).
+  return gallerySpaces(season, locale).map(({ key, photos }) => ({
     key,
     title: labels[key]?.title ?? key,
     amenities: labels[key]?.amenities ?? [],

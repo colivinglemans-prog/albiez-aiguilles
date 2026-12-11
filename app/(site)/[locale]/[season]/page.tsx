@@ -73,8 +73,8 @@ export default async function SeasonPage({
   // Le hero porte une photo désignée, pas la première du dossier ; à défaut on
   // retombe sur la première de la visite, puis sur un dégradé (géré par Hero).
   const heroPhoto =
-    getPhoto(season, HERO_PHOTOS[season]) ??
-    galleryGroups(season, t)[0]?.photos[0];
+    getPhoto(season, HERO_PHOTOS[season], locale) ??
+    galleryGroups(season, locale)[0]?.photos[0];
 
   return (
     <div data-season={season}>

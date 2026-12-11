@@ -83,10 +83,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: alternates((l) => `/${l}/guide`),
     });
 
+    // `lastModified` : la dernière modification du contenu (`updated`, relevée dans
+    // l'historique git), à défaut la publication. Jamais la date du build.
     for (const post of BLOG_POSTS) {
       entries.push({
         url: `${SITE_URL}/${locale}/guide/${post.slug}`,
-        lastModified: post.date,
+        lastModified: post.updated ?? post.date,
         changeFrequency: "yearly",
         priority: 0.7,
         alternates: alternates((l) => `/${l}/guide/${post.slug}`),

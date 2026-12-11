@@ -385,17 +385,20 @@ export async function generateMetadata({
 
   const loc = getLocalizedPost(post, locale);
 
+  // `metaDescription` et non `description` : le chapeau affiché sous le titre peut être long,
+  // la balise meta est tenue entre 120 et 155 caractères (`tests/blog-meta.test.ts`).
   return {
     title: loc.title,
-    description: loc.description,
+    description: loc.metaDescription,
     keywords: loc.keywords,
     alternates: alternatesFor(locale, blogPostPath(post.slug)),
     openGraph: {
       title: loc.title,
-      description: loc.description,
+      description: loc.metaDescription,
       url: blogPostPath(post.slug)(locale),
       type: "article",
       publishedTime: post.date,
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
       images: [{ url: `${SITE_URL}/images/${post.image}`, alt: loc.title }],
       ...openGraphLocales(locale),
     },
@@ -424,9 +427,10 @@ export default async function GuidePost({
     locale,
     slug: post.slug,
     title: loc.title,
-    description: loc.description,
+    description: loc.metaDescription,
     imageUrl: `${SITE_URL}/images/${post.image}`,
     date: post.date,
+    updated: post.updated,
   });
 
   const related = relatedPosts(post);
@@ -444,7 +448,7 @@ export default async function GuidePost({
         { region: PROPERTY.address.region },
         // La description et l'image sont celles de l'article, dans la langue de la page : le socle
         // ne connaît pas l'i18n, c'est ici qu'on sait ce qu'on rend.
-        { description: loc.description, imageUrl: `${SITE_URL}/images/${post.image}` },
+        { description: loc.metaDescription, imageUrl: `${SITE_URL}/images/${post.image}` },
       )
     : null;
 

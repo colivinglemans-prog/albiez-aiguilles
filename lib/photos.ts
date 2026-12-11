@@ -3,13 +3,19 @@ import path from "node:path";
 import { imageSize } from "image-size";
 import { spaceOrder } from "./spaces";
 import type { Season } from "./seasons";
+import type { Locale } from "./i18n/locales";
+import { photoAlt } from "./photo-alts";
 
 const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 
 export interface Photo {
   /** Chemin public, utilisable directement dans `src`. */
   src: string;
-  /** Texte alternatif dérivé du nom de fichier, à surcharger si besoin. */
+  /**
+   * Texte alternatif dans la langue demandée, tiré de `PHOTO_ALTS` (lib/photo-alts.ts). Le nom
+   * de fichier ne sert qu'en repli — photo sans entrée dans la table, ou appel sans langue
+   * parce que le composant pose son propre `alt` (couvertures d'article, guide d'arrivée).
+   */
   alt: string;
   width: number;
   height: number;
@@ -28,7 +34,7 @@ export interface Photo {
  * entier) pour que l'affichage puisse respecter le format de chaque image plutôt que
  * de la recadrer dans un cadre imposé.
  */
-export function listPhotos(dir: string): Photo[] {
+export function listPhotos(dir: string, locale?: Locale): Photo[] {
   const abs = path.join(process.cwd(), "public", "images", dir);
 
   let entries: string[];
@@ -51,7 +57,7 @@ export function listPhotos(dir: string): Photo[] {
       return [
         {
           src: `/images/${dir}/${file}`,
-          alt: altFromFilename(file),
+          alt: resolveAlt(dir, file, locale),
           width: dimensions.width,
           height: dimensions.height,
           ratio: dimensions.width / dimensions.height,
@@ -67,14 +73,18 @@ export function listPhotos(dir: string): Photo[] {
  * les mosaïques des cartes de saison, par exemple, qui n'ont rien à faire dans
  * « En images » puisqu'elles ne montrent que des photos déjà présentes.
  */
-export function getPhoto(dir: string, fileName: string): Photo | undefined {
+export function getPhoto(
+  dir: string,
+  fileName: string,
+  locale?: Locale,
+): Photo | undefined {
   const abs = path.join(process.cwd(), "public", "images", dir, fileName);
   const dimensions = readDimensions(abs);
   if (!dimensions) return undefined;
 
   return {
     src: `/images/${dir}/${fileName}`,
-    alt: altFromFilename(fileName),
+    alt: resolveAlt(dir, fileName, locale),
     width: dimensions.width,
     height: dimensions.height,
     ratio: dimensions.width / dimensions.height,
@@ -96,7 +106,7 @@ export interface SpacePhotos {
  * équipements demandent une entrée dans les dictionnaires — un espace inconnu
  * s'affiche quand même, en fin de visite, plutôt que de disparaître en silence.
  */
-export function listSpaces(dir: string): SpacePhotos[] {
+export function listSpaces(dir: string, locale: Locale): SpacePhotos[] {
   const abs = path.join(process.cwd(), "public", "images", dir);
 
   let entries: fs.Dirent[];
@@ -108,7 +118,7 @@ export function listSpaces(dir: string): SpacePhotos[] {
 
   return entries
     .filter((e) => e.isDirectory() && !e.name.startsWith("_"))
-    .map((e) => ({ key: e.name, photos: listPhotos(`${dir}/${e.name}`) }))
+    .map((e) => ({ key: e.name, photos: listPhotos(`${dir}/${e.name}`, locale) }))
     .filter((s) => s.photos.length > 0);
 }
 
@@ -121,12 +131,12 @@ export function listSpaces(dir: string): SpacePhotos[] {
  * lieu, montré deux fois, et voir l'autre saison est justement ce qui donne envie de
  * revenir.
  */
-export function gallerySpaces(season: Season): SpacePhotos[] {
+export function gallerySpaces(season: Season, locale: Locale): SpacePhotos[] {
   const other: Season = season === "hiver" ? "ete" : "hiver";
 
   const merged = new Map<string, Photo[]>();
   for (const dir of [season, "commun", other]) {
-    for (const { key, photos } of listSpaces(dir)) {
+    for (const { key, photos } of listSpaces(dir, locale)) {
       merged.set(key, [...(merged.get(key) ?? []), ...photos]);
     }
   }
@@ -147,7 +157,13 @@ function readDimensions(file: string): { width: number; height: number } | null 
   }
 }
 
-/** `02-balcon-vue-aiguilles.jpg` → « Balcon vue aiguilles ». */
+/** Le texte de `PHOTO_ALTS` dans la langue demandée, sinon le repli tiré du nom de fichier. */
+function resolveAlt(dir: string, file: string, locale: Locale | undefined): string {
+  const alt = locale ? photoAlt(`${dir}/${file}`, locale) : undefined;
+  return alt ?? altFromFilename(file);
+}
+
+/** Repli : `02-balcon-vue-aiguilles.jpg` → « Balcon vue aiguilles ». */
 function altFromFilename(file: string): string {
   const base = path
     .basename(file, path.extname(file))

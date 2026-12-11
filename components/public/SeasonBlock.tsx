@@ -31,7 +31,7 @@ export default function SeasonBlock({
 
   // Les photos d'activités illustrent la liste dans l'ordre : la 1re photo du dossier
   // va à la 1re activité, et ainsi de suite. Une activité sans photo reste en texte seul.
-  const activityPhotos = listPhotos(`activites-${season}`);
+  const activityPhotos = listPhotos(`activites-${season}`, locale);
 
   // Bandeau et plan des pistes sont chargés par nom : ils ne sont pas des activités et
   // sont écartés de la liste appariée par position (préfixe `_`).
