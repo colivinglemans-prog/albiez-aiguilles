@@ -67,7 +67,7 @@ const ntfySender: AlertSender = (title, body, priority) =>
 
 /**
  * Contrôle complet : crons en retard (avec le délai de grâce du socle), puis alerte privée une
- * fois par changement d'état. **L'état n'est écrit qu'après un envoi réussi** : si ntfy est en
+ * fois par changement d'état, au **deuxième** appel de suite qui voit le retard. **L'état n'est écrit qu'après un envoi réussi** : si ntfy est en
  * panne, l'appel suivant renverra l'alerte (correctif Barbusse du 16/11/2026).
  *
  * Le magasin est injecté pour les tests. Il ne doit pas expirer ses écritures (`watched-since`).
@@ -86,6 +86,11 @@ export async function checkHeartbeat(
       prev,
       result.names.map((id) => ({ id, status: "fail", severity: "blocking" })),
       now,
+      // Règle des deux relevés (socle v4.2.0) : un cron doit être vu en retard deux appels de
+      // suite. L'attente (`pending`) fait partie de l'état JSON, écrit à chaque appel sous
+      // `albiez:alert:heartbeat` sans expiration (`kvStore().set`) : elle survit d'un appel à
+      // l'autre. Appels : cron-job.org toutes les 15 min et la surveillance GitHub chaque heure.
+      { confirmAfter: 2 },
     );
     if (transition.action === "open" || transition.action === "escalate") {
       await send(

@@ -86,19 +86,16 @@ export function articleJsonLd(params: {
   /** Dernière modification du contenu (`BlogPostMeta.updated`), absente si aucune depuis `date`. */
   updated?: string;
 }) {
-  const node = seo.articleJsonLd({
+  // Socle >= 4.2.0 : `updated` devient `dateModified` (sans lui, `dateModified` reprend `date`).
+  return seo.articleJsonLd({
     locale: params.locale,
     pathFor: blogPostPath(params.slug),
     title: params.title,
     description: params.description,
     imageUrl: params.imageUrl,
     date: params.date,
-    // Socle >= 4.2.0 : décommenter cette ligne, puis supprimer la surcharge du `return`.
-    // dateModified: params.updated,
+    updated: params.updated,
   });
-  // Socle 4.1.0 : `dateModified` y vaut toujours `date`. La surcharge pose la vraie date
-  // de modification en attendant le paramètre du socle, sans casser la compilation.
-  return params.updated ? { ...node, dateModified: params.updated } : node;
 }
 
 /*

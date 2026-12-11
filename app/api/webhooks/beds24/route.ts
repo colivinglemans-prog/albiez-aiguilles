@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { constantTimeEqual } from "@sejour/socle/lib/cron-auth";
 import { sendNtfy } from "@sejour/socle/lib/ntfy";
 import { modes, runCron } from "@/lib/messages/engine";
+import { alertMemory } from "@/lib/alert-memory";
 
 /**
  * Webhook « Booking » de Beds24 (sous-compte Albiez) : appelé à chaque réservation créée,
@@ -19,9 +20,14 @@ import { modes, runCron } from "@/lib/messages/engine";
  * registre et n'envoie que ce qui reste dû. Depuis le socle v3.26.1, toute trace est relue avant
  * l'envoi : une trace qui ne se relit pas (code tronqué à 20 caractères par Beds24, comme
  * `MSG_CONFIRMATION_TEST` le 2026-11-16) **bloque** le message (`ledger-unreadable`) au lieu de
- * le laisser dû — au pire un envoi manqué, jamais une boucle. Sans verrou (Albiez n'a pas de
- * stockage), deux appels simultanés en mode `test` peuvent doubler une copie — à l'hôte
- * seulement ; en `live`, le départage du moteur tient.
+ * le laisser dû — au pire un envoi manqué, jamais une boucle.
+ *
+ * **Verrou de passage commun avec le cron** (`albiez:lock:messages`, Upstash, socle v4.2.0) : un
+ * appel qui le trouve pris répond 200 `{ ok: true, locked: true }` — le passage en cours ou le
+ * cron suivant fait le travail. Sans Upstash, pas de verrou : deux passages simultanés en mode
+ * `test` peuvent doubler une copie (à l'hôte seulement) ; en `live`, le départage du moteur tient.
+ * Le webhook n'alerte pas sur les échecs d'envoi : c'est le cron qui les relève, sous la règle
+ * des deux relevés.
  */
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -47,20 +53,27 @@ function check(request: NextRequest): { result: Result; bracketed: boolean } {
 }
 
 /**
- * Témoin des appels (demandé par l'hôte le 2026-11-08, pour prouver que Beds24 envoie le bon
- * secret) : Albiez n'a pas de stockage, donc une notification ntfy — au plus une par issue et par
- * heure, **par instance** (mémoire du processus, au mieux). Rien du secret n'est envoyé.
+ * Alerte sur un appel **de Beds24** refusé (mauvais secret, secret non configuré) : une par issue
+ * et par 24 h, partagée entre instances par Upstash (`firstTime`, socle v4.2.0) ; sans Upstash,
+ * au plus une par heure et par instance (mémoire du processus). Rien du secret n'est envoyé.
+ *
+ * Le témoin « reçu et accepté » (demandé le 2026-11-08 pour prouver que Beds24 envoyait le bon
+ * secret) est **retiré** le 2026-12-11 : la preuve est faite depuis novembre, une notification
+ * de succès par heure et par instance allait contre la règle des alertes (trop d'alertes ne sont
+ * plus lues), et un webhook muet ne perd aucun message — le cron de 10 min est le filet.
  */
 const lastNotified = new Map<Result, number>();
-async function notify(result: Result, bracketed: boolean): Promise<void> {
-  const now = Date.now();
-  if (now - (lastNotified.get(result) ?? 0) < 3_600_000) return;
-  lastNotified.set(result, now);
-  const text =
-    result === "accepted"
-      ? "Webhook Beds24 reçu et accepté."
-      : `Webhook Beds24 refusé (${result}${bracketed ? ", valeur entre chevrons" : ""}) : vérifier le « Custom Header » dans Beds24.`;
-  await sendNtfy(text, { title: "Albiez — webhook Beds24", priority: result === "accepted" ? 2 : 3, tags: [result === "accepted" ? "white_check_mark" : "warning"] }).catch(() => {});
+async function notifyRefused(result: Exclude<Result, "accepted">, bracketed: boolean): Promise<void> {
+  const memory = alertMemory();
+  if (memory) {
+    if (!(await memory.firstTime(`webhook-beds24:${result}`, 24 * 3600))) return;
+  } else {
+    const now = Date.now();
+    if (now - (lastNotified.get(result) ?? 0) < 3_600_000) return;
+    lastNotified.set(result, now);
+  }
+  const text = `Webhook Beds24 refusé (${result}${bracketed ? ", valeur entre chevrons" : ""}) : vérifier le « Custom Header » dans Beds24.`;
+  await sendNtfy(text, { title: "Albiez — webhook Beds24", priority: 3, tags: ["warning"] }).catch(() => {});
 }
 
 export async function POST(request: NextRequest) {
@@ -69,8 +82,8 @@ export async function POST(request: NextRequest) {
   // les robots, et le contrôle `security.webhooks` du socle, qui envoie exprès un faux secret,
   // donnaient de fausses alertes.
   const fromBeds24 = (request.headers.get("user-agent") ?? "").includes("Booking Notifier");
-  if (result === "accepted" || (result !== "no-header" && fromBeds24)) await notify(result, bracketed);
   if (result !== "accepted") {
+    if (result !== "no-header" && fromBeds24) await notifyRefused(result, bracketed);
     return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
   }
   const { killSwitch, modes: m } = modes();
@@ -79,8 +92,12 @@ export async function POST(request: NextRequest) {
   if (killSwitch || (m.confirmation !== "live" && m.confirmation !== "test")) {
     return NextResponse.json({ ok: true, messages: null });
   }
+  const memory = alertMemory();
   try {
-    const r = await runCron();
+    const pass = memory ? await memory.withPassLock("messages", () => runCron()) : { locked: false as const, value: await runCron() };
+    // Le cron ou un autre webhook tient le verrou : il fait le travail, ce n'est pas une erreur.
+    if (pass.locked) return NextResponse.json({ ok: true, locked: true });
+    const r = pass.value;
     return NextResponse.json({
       ok: true,
       sent: r.results.filter((x) => x.outcome === "sent").length,

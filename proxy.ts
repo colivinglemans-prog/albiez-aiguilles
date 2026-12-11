@@ -59,7 +59,25 @@ export const proxy = createDashboardProxy({
  *
  * Tout le site vitrine est déjà préfixé par sa langue et rendu statiquement : le faire passer
  * ici ne servirait à rien et coûterait une invocation par requête.
+ *
+ * **Chemins encodés (socle v4.2.0)** : le matcher se compare au chemin **brut**. Constaté en
+ * production le 2026-12-11 : `/dashboard%2Fstatistiques`, `/dashboard%5Cstatistiques` ou
+ * `/%64ashboard/statistiques` échappaient aux trois motifs ci-dessus, le proxy ne tournait pas,
+ * et Next servait la page du dashboard sans cookie. Les trois derniers motifs sont
+ * `ENCODED_PATH_MATCHERS` de `@sejour/socle/lib/proxy`, **recopiés littéralement** (Next exige
+ * un littéral analysable au build, pas une constante importée) : tout percent-encoding ou `\`
+ * hors `/_next/static/`, tout segment `.` ou `..`, tout segment vide. Aucune URL que le site
+ * émet n'y entre (ni slug accentué, ni fichier de `public/` à espace) ; le proxy y décide sur le
+ * chemin décodé (`classifyPath`) et répond 400 à un chemin protégé fabriqué. À recopier de
+ * nouveau si le socle change ces motifs.
  */
 export const config = {
-  matcher: ["/", "/dashboard/:path*", "/api/dashboard/:path*"],
+  matcher: [
+    "/",
+    "/dashboard/:path*",
+    "/api/dashboard/:path*",
+    "/((?!_next/static/).*[%\\\\].*)",
+    "/((?:.*/)?\\.\\.?(?:/.*)?)",
+    "/((?:.*/)?/.*)",
+  ],
 };

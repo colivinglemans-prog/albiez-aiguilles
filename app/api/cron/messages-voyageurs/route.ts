@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyCronAuth } from "@sejour/socle/lib/cron-auth";
 import { sendNtfy } from "@sejour/socle/lib/ntfy";
 import { modes, runCron } from "@/lib/messages/engine";
+import { signalerPassage } from "@/lib/messages/alerts";
+import { alertMemory } from "@/lib/alert-memory";
 import { beat } from "@/lib/heartbeat";
 
 /**
@@ -14,12 +16,19 @@ import { beat } from "@/lib/heartbeat";
  *
  * ntfy ne reçoit que des identifiants et des issues : jamais un prénom, un e-mail, un texte ni un
  * code.
+ *
+ * **Avec Upstash** (`lib/alert-memory.ts`, socle v4.2.0) :
+ * - un **verrou de passage** `albiez:lock:messages`, commun avec le webhook Beds24 : un passage
+ *   qui le trouve pris répond 200 `{ ok: true, locked: true }`, sans alerte — l'autre fait le travail ;
+ * - la **règle des deux relevés** pour le plafond dépassé et les échecs rejoués au passage suivant
+ *   (`lib/messages/alerts.ts`) : alerte au 2e passage de suite, jamais répétée, retour en
+ *   priorité 1. Les échecs après la trace (jamais rejoués), les blocages et les orphelins partent
+ *   une fois, puis au plus toutes les 6 h.
+ *
+ * **Sans Upstash** (local, ou KV débranché) : pas de verrou, et l'ancien comportement d'alerte —
+ * plafond et échecs à chaque passage, blocages et orphelins au premier passage de chaque heure.
  */
-/**
- * Le moteur des messages n'a pas d'état d'alerte stocké : un blocage durable (code de la boîte non
- * configuré, e-mail absent) n'est rappelé qu'au premier passage de chaque heure, pas toutes les
- * 10 minutes. Les échecs d'envoi, eux, sont signalés à chaque fois.
- */
+/** Repli sans stockage : rappel d'un blocage durable au premier passage de chaque heure seulement. */
 function firstRunOfHour(now = new Date()): boolean {
   return Number(now.toLocaleString("en-GB", { timeZone: "Europe/Paris", minute: "2-digit" })) < 10;
 }
@@ -44,11 +53,20 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ ok: true, live: 0 });
   }
 
+  const memory = alertMemory();
   try {
-    const result = await runCron();
+    const pass = memory ? await memory.withPassLock("messages", () => runCron()) : { locked: false as const, value: await runCron() };
+    // Un autre passage (cron ou webhook) tient le verrou : rien à faire, ce n'est pas une erreur.
+    if (pass.locked) {
+      await beat("messages-voyageurs", "ok");
+      return NextResponse.json({ ok: true, locked: true });
+    }
+    const result = pass.value;
     const failed = result.results.filter((r) => r.outcome === "failed");
     const blocked = result.results.filter((r) => r.outcome === "blocked");
-    if (result.aborted) {
+    if (memory) {
+      await signalerPassage(memory, result);
+    } else if (result.aborted) {
       await sendNtfy(`${result.aborted.due} messages dus pour un plafond de ${result.aborted.cap} : rien n'est parti. À vérifier dans le dashboard.`, {
         title: "Albiez — messages voyageurs bloqués",
         priority: 4,

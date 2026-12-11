@@ -175,8 +175,9 @@ sautés, **3 KO connus**, tous des textes publiés à reprendre et non des panne
 | `.github/workflows/surveillance.yml` | :45 chaque heure (`vital`), 06:45 Paris (`full`), manuel | Appelle `deploy-checks.yml` du socle. |
 | `.github/workflows/post-deploy.yml` | `deployment_status` réussi | `full` sur le domaine en production, sur l'URL du déploiement en preview ; alerte en production seulement. `BEDS24_MONITOR_TOKEN` transmis **en production seulement** depuis le 2026-12-11 (une preview contrôlée en même temps épuisait le quota Beds24 de 5 min : fausses alertes n° 21 et 22). |
 
-Le workflow du socle est appelé **par SHA** (`a9ed892…` = v3.32.0, dans `surveillance.yml` et
-`post-deploy.yml`), jamais par tag : à changer en même temps que la ligne du socle dans
+Le workflow du socle est appelé **par SHA** (`f5165f9…` = v4.2.0, dans `surveillance.yml` et
+`post-deploy.yml` ; règle des deux relevés `DEPLOY_CONFIRM_AFTER: "2"`, entrée `environment`
+branchée dans `post-deploy.yml` : hors production, `calendar.matchesBeds24` est sauté), jamais par tag : à changer en même temps que la ligne du socle dans
 `package.json`. `permissions: {}` au niveau du
 workflow, `contents: read`, `issues: write`, `actions: read` au niveau du job appelant. Le
 cron GitHub est en UTC : le passage `full` a deux déclenchements candidats (04:45 et 05:45
@@ -212,7 +213,9 @@ Upstash `albiez:heartbeat:<nom>` et `…:ok` (expiration 30 j, `kvStore().setEx`
 tolérés : messages 30 min, grille 90 min, indexation 26 h, keepalive et veille événements 8 jours.
 `GET /api/health/heartbeat`, **publique** (hors `matcher` de `proxy.ts`), répond 200 ou 503 avec
 un compte seulement, jamais un nom ; elle envoie l'alerte ntfy « Albiez — N cron(s) en retard »
-une fois par changement d'état (`albiez:alert:heartbeat`, écrit **après** un envoi réussi), puis
+une fois par changement d'état, au **2e appel de suite** qui voit le retard (`confirmAfter: 2`,
+socle v4.2.0 : l'attente `pending` vit dans l'état `albiez:alert:heartbeat`, sans expiration ;
+l'état confirmé n'est écrit **qu'après** un envoi réussi), puis
 « rétablis » en priorité 1. Délai de grâce au démarrage : `overdueWithGrace` du socle
 (`…:watched-since`, sans expiration). Appelée par la surveillance GitHub (check `heartbeat`,
 `warning`) et par un job cron-job.org toutes les 15 min. Un cron ajouté doit entrer dans
@@ -1529,7 +1532,10 @@ il lit `Accept-Language`, trie les tags par poids `q=`, retient le premier que l
 parle **sur la langue de base** (`de-AT` → `/de`) et retombe sur `DEFAULT_LOCALE`. Le reste
 du site étant déjà préfixé et rendu statiquement (sauf `/devis/[token]` et `/sejour`, rendus
 à la demande), le faire passer par le proxy coûterait
-une invocation par requête pour rien — d'où `matcher: "/"`.
+une invocation par requête pour rien — d'où `"/"` seul pour la langue dans le `matcher`, à côté
+du dashboard et des trois motifs des chemins encodés (socle v4.2.0, `ENCODED_PATH_MATCHERS`
+recopié littéralement, contrôlé par `tests/proxy-matcher.test.ts`) : un chemin comme
+`/dashboard%2Fstatistiques` servait la page sans cookie, il reçoit désormais 400.
 
 Conséquence importante : `app/` **ne contient plus de page à la racine**, seulement
 `[locale]/`, `robots.ts` et `sitemap.ts` (les metadata routes n'ont pas besoin de layout).
@@ -2385,8 +2391,17 @@ paiement) : décision de l'hôte, à rouvrir après une saison.
   Airbnb), puis avant-arrivée, puis code. Au même moment, l'hôte
   **arrête d'envoyer à la main** le code et les consignes de départ, sinon le voyageur les reçoit
   deux fois (les envois manuels sont reconnus dans le fil, mais seulement s'ils partent avant).
-  Alertes : échecs à chaque passage ; blocages et orphelins au premier passage de chaque heure
-  (pas de stockage pour dédoublonner).
+  Alertes (socle v4.2.0, `lib/messages/alerts.ts`, mémoire `albiez:alert:messages` dans Upstash) :
+  plafond dépassé et échecs **rejoués** (`reload`, `ready`, `reserve`, `record`) au **2e passage
+  du cron de suite**, jamais répétés, retour en priorité 1 ; échecs **après la trace** (jamais
+  rejoués : `send`, `confirm`, `recheck`, `ledger-unreadable`, motif inconnu) tout de suite, une
+  fois, avec l'orphelin qu'ils deviennent sous la même clé ; blocages et orphelins une fois, puis
+  au plus toutes les 6 h. Le webhook ne compte pas comme un relevé et n'alerte pas sur un passage.
+  **Verrou** `albiez:lock:messages` commun au cron et au webhook : le second répond 200
+  `{ ok: true, locked: true }`. Sans Upstash : pas de verrou, ancien comportement (échecs à
+  chaque passage, blocages et orphelins au premier passage de chaque heure). Le webhook n'envoie
+  plus de témoin « accepté » (retiré le 2026-12-11) ; un refus venu de Beds24 alerte une fois par
+  24 h. Tests : `tests/messages-alerts.test.ts`.
 - **Avant de passer un modèle en `live`** : SMTP vérifié par un envoi à soi-même, une réservation
   directe test ayant pris le kit linge (branche « kit inclus » jamais prouvée), liens chez
   Booking.com constatés côté voyageur.

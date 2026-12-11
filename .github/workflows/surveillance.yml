@@ -2,8 +2,13 @@
 #
 # Le moteur et le workflow sont ceux du socle (`deploy-checks.yml`), appelés **par SHA** :
 # un tag ou une branche se déplace, et un commit poussé dans le socle s'exécuterait avec les
-# secrets de ce dépôt. SHA = socle v3.9.0. À changer en même temps que la ligne du socle dans
-# `package.json`.
+# secrets de ce dépôt. SHA = socle v4.2.0 (`f5165f9…`). À changer en même temps que la ligne du
+# socle dans `package.json`.
+#
+# Depuis v4.2.0, le workflow du socle applique la règle des deux relevés (`DEPLOY_CONFIRM_AFTER:
+# "2"`) : un contrôle bloquant doit échouer deux passages de suite avant l'issue et ntfy ; l'attente
+# survit d'un run à l'autre dans le cache d'Actions. Pas d'entrée `environment` ici : la
+# surveillance vise toujours la production.
 #
 # Horaires :
 # - `vital` à :45 toutes les heures, décalé du :15 de Barbusse pour ne pas appeler Beds24 en
@@ -84,7 +89,7 @@ jobs:
       contents: read
       issues: write
       actions: read
-    uses: colivinglemans-prog/sejour-socle/.github/workflows/deploy-checks.yml@a9ed8926489e5707e02496413c3db8758af0f9fb # v3.32.0
+    uses: colivinglemans-prog/sejour-socle/.github/workflows/deploy-checks.yml@f5165f9da751b2c38ddd71accc1a3d60e9e01b60 # v4.2.0
     with:
       site_name: Albiez
       level: ${{ needs.plan.outputs.level }}

@@ -16,7 +16,13 @@
 #   5 min, et la prod échouait sur `calendar.matchesBeds24` (fausses alertes n°21 et n°22).
 #   Sans jeton, le contrôle se met en `skip`.
 #
-# Workflow du socle appelé par SHA (v3.32.0), comme surveillance.yml.
+# - `environment` (socle v4.2.0) : `deployment_status.environment`. Hors production, le socle saute
+#   les contrôles qui interrogent Beds24 (`calendar.matchesBeds24`). La transmission du jeton en
+#   production seulement est **gardée** en plus : deux ceintures, une préversion ne touche jamais
+#   le quota Beds24 de la production.
+#
+# Workflow du socle appelé par SHA (v4.2.0, `f5165f9…`), comme surveillance.yml. Règle des deux
+# relevés (`DEPLOY_CONFIRM_AFTER: "2"`) appliquée par le workflow du socle.
 
 name: post-deploy
 
@@ -38,10 +44,11 @@ jobs:
       contents: read
       issues: write
       actions: read
-    uses: colivinglemans-prog/sejour-socle/.github/workflows/deploy-checks.yml@a9ed8926489e5707e02496413c3db8758af0f9fb # v3.32.0
+    uses: colivinglemans-prog/sejour-socle/.github/workflows/deploy-checks.yml@f5165f9da751b2c38ddd71accc1a3d60e9e01b60 # v4.2.0
     with:
       site_name: Albiez
       level: full
+      environment: ${{ github.event.deployment_status.environment }}
       # En production, on teste le vrai domaine : l'URL du déploiement (`…vercel.app`) sauterait
       # les contrôles réservés au domaine (apex → www, robots d'IA). Écrit en toutes lettres :
       # `cond && '' || x` rendrait toujours `x`, la chaîne vide étant fausse.
