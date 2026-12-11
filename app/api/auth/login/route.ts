@@ -11,8 +11,12 @@ import { auth } from "@/lib/auth";
  * La résolution est dans le socle.
  *
  * Tentatives limitées (socle) : 5 échecs en 15 min par adresse, puis 429 jusqu'à ce que le plus
- * ancien sorte de la fenêtre. Albiez n'a pas de Redis : le magasin est la mémoire de l'instance,
- * donc la limite vaut par instance Vercel, pas globalement. Une seule alerte au franchissement.
+ * ancien sorte de la fenêtre. Le magasin est la mémoire de l'instance, donc la limite vaut par
+ * instance Vercel, pas globalement. Albiez a pourtant un Upstash (`lib/kv.ts`) ; mais
+ * `createRedisLoginAttemptStore` du socle attend un client à ensembles triés (`zadd`…, et
+ * `incr`/`pttl` pour le compteur atomique), que le magasin clé → chaîne de `lib/kv.ts` n'offre
+ * pas. Le brancher demande d'étendre `lib/kv.ts`, pas seulement ce fichier. Une seule alerte au
+ * franchissement.
  */
 const limiter = createLoginLimiter({
   store: createMemoryLoginAttemptStore(),

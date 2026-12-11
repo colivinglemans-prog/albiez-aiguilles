@@ -7,6 +7,8 @@ import {
   createBeds24Client,
   expandSpans,
   type Beds24RouteState,
+  type Beds24StoredToken,
+  type Beds24TokenStore,
 } from "@sejour/socle/lib/beds24-client";
 import type {
   Beds24AvailabilityRoom,
@@ -15,6 +17,7 @@ import type {
   Beds24Message,
 } from "@sejour/socle/lib/beds24-types";
 import { ecartDeCollecte, touristTaxFromInvoiceItems } from "@sejour/socle/lib/taxe-sejour";
+import { hasKv, kvStore } from "@/lib/kv";
 
 /**
  * Client Beds24 v2 pour Albiez.
@@ -49,16 +52,50 @@ import { ecartDeCollecte, touristTaxFromInvoiceItems } from "@sejour/socle/lib/t
  * 30 jours sans usage, mais l'échéance glisse à chaque échange — d'où le cron keepalive, qui
  * les entretient tous les trois plutôt que de parier sur le trafic.
  */
+/** Préfixe des access tokens partagés dans Upstash, à côté de `albiez:heartbeat` et des autres. */
+const TOKEN_STORE_PREFIX = "albiez:";
+
+/**
+ * Access tokens Beds24 partagés entre instances serverless, dans Upstash (`lib/kv.ts`) — le
+ * correctif des 429 sur `/authentication/token` (socle v3.31.0), branché chez Barbusse depuis.
+ * Sans lui, chaque démarrage à froid refaisait un échange.
+ *
+ * **Une clé par jeton, pas par voie** : le socle range chaque access token sous
+ * `beds24:access:` + une empreinte SHA-256 tronquée **de son refresh token** (jamais le refresh
+ * token lui-même). Public, lecture, écriture et messagerie ont donc chacun leur entrée ; une
+ * voie ne peut relire que le jeton de son propre refresh token, ou celui de la voie sur laquelle
+ * **sa configuration** la replie (`whenMissing` / `whenRefused` ci-dessous) — le magasin n'ajoute
+ * aucun repli.
+ *
+ * Sans `KV_REST_API_URL` / `KV_REST_API_TOKEN` (`hasKv()` faux : local, tests), pas de magasin :
+ * le client garde ses jetons en mémoire, comme avant. Une panne d'Upstash est avalée par le
+ * socle (délai de 1,5 s), qui retombe sur l'échange direct.
+ */
+const tokenStore: Beds24TokenStore | undefined = hasKv()
+  ? {
+      async get(key) {
+        const raw = await kvStore().get(TOKEN_STORE_PREFIX + key);
+        // Une valeur illisible vaut « rien » : le socle échange alors comme sans magasin.
+        return raw ? (JSON.parse(raw) as Beds24StoredToken) : null;
+      },
+      set: (key, value, ttlSeconds) => kvStore().setEx(TOKEN_STORE_PREFIX + key, JSON.stringify(value), ttlSeconds),
+      delete: (key) => kvStore().del(TOKEN_STORE_PREFIX + key),
+    }
+  : undefined;
+
 const client = createBeds24Client({
   defaultRoute: "lecture",
+  tokenStore,
   routes: {
     /**
      * Lectures servies au **public**. S'il fuite, l'attaquant apprend quelles dates sont
      * libres, information que la page affiche déjà.
      *
      * Ses deux replis désignent la voie de **lecture**, jamais celle d'écriture : le chemin
-     * le plus exposé du site ne doit à aucun moment, même dégradé, tenir un jeton capable
-     * d'écrire.
+     * le plus exposé du site ne doit pas, même dégradé, tenir un jeton capable d'écrire.
+     * ⚠️ Les replis s'enchaînent : si `BEDS24_READ_REFRESH_TOKEN` manque **aussi**, la voie
+     * de lecture se replie à son tour sur l'écriture (`whenMissing` ci-dessous) — cas d'un
+     * `.env.local` incomplet, jamais attendu en production où les quatre sont posés.
      */
     public: {
       env: "BEDS24_PUBLIC_REFRESH_TOKEN",

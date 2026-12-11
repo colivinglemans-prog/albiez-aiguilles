@@ -17,7 +17,8 @@ import { beat } from "@/lib/heartbeat";
  * Après un déploiement qui change la composition, appeler la route une fois à la main.
  */
 export const dynamic = "force-dynamic";
-// Plafond du plan Hobby. Le calcul s'arrête à ~18 s (`timeBudgetMs`, cron-job.org coupe à 30 s) :
+// 60 s, l'ancien plafond du plan Hobby (l'équipe Vercel est en Pro depuis le 02/12/2026 ; rien à
+// gagner à le relever : c'est cron-job.org qui coupe). Le calcul s'arrête à ~18 s (`timeBudgetMs`, cron-job.org coupe à 30 s) :
 // à froid, la grille de travail est rangée à chaque passage (`…:work`) et la grille servie est
 // remplacée par la première grille complète, vers le 3e ou 4e passage (socle v3.37.0).
 export const maxDuration = 60;

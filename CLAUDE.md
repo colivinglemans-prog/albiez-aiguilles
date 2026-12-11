@@ -81,21 +81,21 @@ même nom. Les `MX` et le `SPF` d'OVH Mail sont à laisser intacts.
 
 Projet Vercel **`albiez-aiguilles`** (équipe `colivinglemans-progs-projects`).
 
-**Décision de l'utilisateur (2026-11-07) : le déploiement passera par l'intégration Git de
-Vercel**, comme Barbusse — chaque push sur `main` déploiera la production, chaque branche une
-preview. **Elle n'est pas encore active** : tant qu'elle ne l'est pas, on déploie à la main
-depuis la CLI :
+**Le déploiement passe par l'intégration Git de Vercel, active depuis le 2026-11-08**
+(décision de l'utilisateur du 2026-11-07), comme Barbusse : **un push sur `main` est un
+déploiement de production**, chaque autre branche poussée une preview. Albiez d'abord,
+vérifier, puis Barbusse (ordre du socle). `post-deploy.yml` se déclenche sur chaque
+`deployment_status` réussi. Avant de pousser `main`, vérifier qu'aucun commit en attente ne
+partirait en prod sans le vouloir ; une branche de travail poussée en même temps que `main`
+double les déploiements (preview + prod contrôlées en même temps, quota Beds24 partagé —
+issues 21 et 22, voir « CI et workflows »).
+
+La CLI ne sert plus qu'en secours, ou pour une preview à la demande :
 
 ```bash
-npx vercel deploy --prod --scope colivinglemans-progs-projects
+npx vercel deploy --prod --scope colivinglemans-progs-projects   # secours seulement
+npx vercel --scope colivinglemans-progs-projects                 # preview
 ```
-
-Avant de l'activer (dashboard Vercel → *Settings → Git*, ou la CLI avec l'accord de
-l'utilisateur) : vérifier qu'aucun commit en attente sur `main` ne partirait en prod sans le
-vouloir. Une fois active : un `git push` **est** un déploiement de prod — Albiez d'abord,
-vérifier, puis Barbusse (ordre du socle) — et `post-deploy.yml` se déclenche sur chaque
-`deployment_status` réussi. Mettre alors à jour ce paragraphe et la mémoire
-`feedback_ordre_deploiement`.
 
 ⚠️ **Le `--scope` n'est pas décoratif.** Sans lui, `npx vercel --prod` répond
 `{"status":"error","reason":"deploy_failed","message":"Not authorized"}` (constaté le
@@ -147,7 +147,9 @@ Actions d'un dépôt public sont publics, un résultat ne porte que des compteur
   `llms.txt` (liens, chemins, faits, politique d'annulation), routes de cron en 401, mauvais
   mot de passe, chemins détournés, viewer de surveillance, et les contrôles Albiez.
   **Jamais de cron en `vital`** : un cron ouvert par erreur s'exécuterait à chaque appel. Les
-  deux crons appellent `verifyCronAuth` en première ligne, qui refuse si `CRON_SECRET` manque.
+  cinq crons de `app/api/cron/` (`beds24-keepalive`, `events-watch`, `indexing`,
+  `messages-voyageurs`, `price-grid`) appellent `verifyCronAuth` en première ligne, qui refuse
+  si `CRON_SECRET` manque ; le contrôle les découvre seul en lisant le dossier.
 
 `albiez.keyBoxCode` ne tourne **qu'en local** : le code ne va jamais dans GitHub, donc le
 contrôle donne `skip` en CI. Pour le lancer, exporter `ALBIEZ_CODE_BOITE_A_CLES` le temps de
@@ -171,10 +173,11 @@ sautés, **3 KO connus**, tous des textes publiés à reprendre et non des panne
 |---|---|---|
 | `.github/workflows/ci.yml` | push, PR | lint, types, `npm test`, build. **Aucun secret.** |
 | `.github/workflows/surveillance.yml` | :45 chaque heure (`vital`), 06:45 Paris (`full`), manuel | Appelle `deploy-checks.yml` du socle. |
-| `.github/workflows/post-deploy.yml` | `deployment_status` réussi | `full` sur l'URL du déploiement ; alerte en production seulement. Inerte tant que l'intégration Git de Vercel n'est pas active. |
+| `.github/workflows/post-deploy.yml` | `deployment_status` réussi | `full` sur le domaine en production, sur l'URL du déploiement en preview ; alerte en production seulement. `BEDS24_MONITOR_TOKEN` transmis **en production seulement** depuis le 2026-12-11 (une preview contrôlée en même temps épuisait le quota Beds24 de 5 min : fausses alertes n° 21 et 22). |
 
-Le workflow du socle est appelé **par SHA** (`aca14c7…` = v3.9.0), jamais par tag : à changer
-en même temps que la ligne du socle dans `package.json`. `permissions: {}` au niveau du
+Le workflow du socle est appelé **par SHA** (`a9ed892…` = v3.32.0, dans `surveillance.yml` et
+`post-deploy.yml`), jamais par tag : à changer en même temps que la ligne du socle dans
+`package.json`. `permissions: {}` au niveau du
 workflow, `contents: read`, `issues: write`, `actions: read` au niveau du job appelant. Le
 cron GitHub est en UTC : le passage `full` a deux déclenchements candidats (04:45 et 05:45
 UTC) et ne garde que celui qui tombe à 6 h 45 à Paris. Le `:45` décale les appels Beds24 du
@@ -184,14 +187,18 @@ Les alertes : issue `surveillance-ko` (identifiants des contrôles et lien du ru
 d'autre**) et notification ntfy (détail). Un passage `full` sans aucun run vert depuis 26 h
 alerte aussi.
 
-**Secrets à poser dans GitHub** (*Settings → Secrets and variables → Actions*, secrets de
-dépôt) — aucun n'est posé à ce jour :
+**Secrets GitHub** (*Settings → Secrets and variables → Actions*, secrets de dépôt).
+`BEDS24_MONITOR_TOKEN`, `NTFY_TOPIC` et `VERCEL_AUTOMATION_BYPASS_SECRET` sont posés ;
+`DEPLOY_VIEWER_PASSWORD` est attendu par `surveillance.yml` (absent, le contrôle viewer est en
+`skip`). Les noms se relisent avec `gh secret list` (compte propriétaire du dépôt), jamais les
+valeurs.
 
 | Secret | Valeur |
 |---|---|
 | `BEDS24_MONITOR_TOKEN` | Refresh token `read:inventory` **du sous-compte Albiez** (celui de Barbusse répond 401 sur 346417). Dédié à la surveillance, distinct des trois jetons du site. |
 | `DEPLOY_VIEWER_PASSWORD` | Mot de passe d'un compte viewer réservé à la surveillance (`DASHBOARD_PASSWORD_VIEWER_SURVEILLANCE` sur Vercel), révocable seul. |
 | `NTFY_TOPIC` | URL complète du topic ntfy des alertes. |
+| `VERCEL_AUTOMATION_BYPASS_SECRET` | Jeton de contournement de la protection Vercel des previews (sinon les contrôles lisent la page de connexion, 302). Resynchronisé avec Vercel le 2026-11-20. Transmis par `post-deploy.yml`. |
 
 Pas d'environnement GitHub `surveillance` : un job qui appelle un workflow réutilisable
 n'accepte pas la clé `environment`. Le post-déploiement ne reçoit pas le mot de passe viewer :
@@ -239,10 +246,8 @@ sortir en variable d'environnement au même titre que le property ID. L'endpoint
 remontent bien : la liste des propriétés n'inclut pas les rooms par défaut, ne pas en
 conclure que la propriété est vide.
 
-⚠️ **Rien n'est encore sur Vercel** : le projet n'a aucune variable d'environnement en
-production (`npx vercel env ls production`, vérifié le 2026-08-28). Ni le property ID ni le
-refresh token. Sans conséquence aujourd'hui — le site n'appelle pas encore Beds24 — mais à
-poser avant de brancher le calendrier.
+Sur Vercel, le property ID et les jetons Beds24 sont posés depuis le 2026-09-11 (au
+2026-08-28, le projet n'avait encore aucune variable) : voir « Variables d'environnement ».
 
 Le property ID **n'est jamais écrit en dur** : il vient de `BEDS24_PROPERTY_ID`, pour que le
 site puisse être redéployé pour un autre bien sans toucher au code.
@@ -492,7 +497,7 @@ chevauchaient deux autres séjours. Une **annulation** dont seuls des frais ont 
 les dates ont été relouées. Le montant est conservé, les nuits ne sont plus comptées — sans
 quoi 2026 affichait 8 nuits vendues qui n'existent pas.
 
-## Beds24 — trois tokens, et le piège de l'invite code
+## Beds24 — quatre tokens, et le piège de l'invite code
 
 Un jeton par **chemin**, pas par verbe. Rotation complète le 2026-09-11 : l'ancien jeton
 unique portait dix scopes, dont `write:bookings-personal`, `write:bookings-financial` et
@@ -505,7 +510,7 @@ unique portait dix scopes, dont `write:bookings-personal`, `write:bookings-finan
 | `BEDS24_REFRESH_TOKEN` | `albiez-ecriture-2026-09` | `read:bookings`, `write:bookings` | consignes de ménage, registre de la messagerie (`MSG_*`) |
 | `BEDS24_MESSAGES_REFRESH_TOKEN` | `albiez-aiguilles-messagerie-2026-11` | `read:bookings`, `read:bookings-personal`, `write:bookings-personal` | messages voyageurs (`lib/messages/`) |
 
-Les trois sont des **refresh tokens**, aucun long life. Vérifié contre l'API, pas supposé : le
+Les quatre sont des **refresh tokens**, aucun long life. Vérifié contre l'API, pas supposé : le
 jeton public reçoit `401` sur `/bookings`, celui d'écriture ne voit ni `price`, ni
 `commission`, ni `invoiceItems`.
 
@@ -519,9 +524,35 @@ lit toujours aucun nom ni contact : les champs d'identité du `Booking` restent 
 jour (5 langues).
 
 Les deux scopes d'inventaire sur le jeton de lecture ne sont pas un oubli : ils font vivre le
-repli du chemin public. **Ce repli va vers la lecture, jamais vers l'écriture** — le point
-d'entrée le plus exposé du site ne doit à aucun moment, même dégradé, tenir un jeton capable
-d'écrire.
+repli du chemin public.
+
+**Les replis, exactement comme le code les déclare** (`lib/beds24.ts`, `createBeds24Client`) :
+
+| Voie | Variable | `whenMissing` (variable absente) | `whenRefused` (jeton refusé) |
+|---|---|---|---|
+| `public` | `BEDS24_PUBLIC_REFRESH_TOKEN` | → `lecture` | → `lecture` |
+| `lecture` (voie par défaut) | `BEDS24_READ_REFRESH_TOKEN` | → `ecriture` | aucun |
+| `ecriture` | `BEDS24_REFRESH_TOKEN` | aucun | aucun |
+| `messagerie` | `BEDS24_MESSAGES_REFRESH_TOKEN` | aucun | aucun |
+
+Le repli **déclaré** du chemin public désigne la lecture, jamais l'écriture. Mais les replis
+s'enchaînent : le socle résout la voie de repli avec ses propres `whenMissing`. Si
+`BEDS24_PUBLIC_REFRESH_TOKEN` **et** `BEDS24_READ_REFRESH_TOKEN` sont absents tous les deux, le
+chemin public finit sur le jeton d'**écriture** (avec un avertissement dans les logs à chaque
+étage) ; de même, si le jeton public est refusé alors que la lecture est absente. C'est le cas
+d'un `.env.local` qui n'a que `BEDS24_REFRESH_TOKEN` ; en production les quatre variables sont
+posées, et ce chemin ne doit pas s'y produire — le keepalive échange chaque jeton et dit lequel
+a échoué. La messagerie et l'écriture n'ont aucun repli : sans leur variable, l'appel échoue.
+
+**Cache partagé des access tokens (depuis le 2026-12-11)** : `lib/beds24.ts` passe un
+`tokenStore` construit sur Upstash (`lib/kv.ts`) au client du socle (v3.31.0+), comme Barbusse.
+Un access token vit 24 h ; sans magasin, chaque démarrage à froid refaisait
+`/authentication/token`, d'où des 429 sur cet échange. Une clé **par jeton** :
+`albiez:beds24:access:<empreinte SHA-256 tronquée du refresh token>` — jamais le refresh token
+en clair ; le magasin n'ajoute aucun repli entre voies. Sans `KV_REST_API_URL` /
+`KV_REST_API_TOKEN` (local, tests), pas de magasin : cache en mémoire comme avant. Une panne ou
+une valeur illisible d'Upstash est avalée par le socle (1,5 s au plus), qui échange en direct.
+Tests : `tests/beds24-token-store.test.ts`.
 
 ### Le transport vient du socle
 
@@ -534,9 +565,10 @@ qui n'appartienne encore qu'à ce bien — `surcollecteTaxe()` est parti au socl
 Les replis sont **deux champs distincts et non un drapeau**. `whenMissing` dit quoi faire
 quand la variable n'est pas définie — une configuration incomplète, connue d'avance ;
 `whenRefused` dit quoi faire quand le jeton est refusé. La voie de lecture a le premier
-(repli sur l'écriture en développement local) mais **pas le second** : reprendre un 401 avec
-le jeton d'écriture rendrait les séjours sans leurs montants, et le dashboard afficherait des
-zéros au lieu d'une erreur.
+(repli sur l'écriture quand `BEDS24_READ_REFRESH_TOKEN` manque, en développement local ; il
+vaut aussi pour le chemin public qui s'y replie, voir le tableau ci-dessus) mais **pas le
+second** : reprendre un 401 avec le jeton d'écriture rendrait les séjours sans leurs montants,
+et le dashboard afficherait des zéros au lieu d'une erreur.
 
 Les tranches `[from, to]` de Beds24 se réexpansent par `expandSpans`, en **UTC**. Les quatre
 copies qu'avaient les deux sites n'étaient pas d'accord entre elles : deux d'entre elles
@@ -572,7 +604,8 @@ et non un envoi ignoré : une veille qui se tait ressemble exactement à une vei
 ### Le cron keepalive
 
 `/api/cron/beds24-keepalive`, en-tête `Authorization: Bearer $CRON_SECRET`, planifié
-**hebdomadairement sur cron-job.org**. Il force l'échange des trois refresh tokens hors cache.
+**hebdomadairement sur cron-job.org**. Il force l'échange des quatre refresh tokens hors cache
+(public, lecture, écriture, messagerie — `entretenirTokens()`).
 
 Beds24 invalide un refresh token inutilisé depuis 30 jours, et aucun des trois ne s'entretient
 seul : l'écriture ne sert qu'aux consignes de ménage, le dashboard n'est ouvert que par
@@ -580,10 +613,13 @@ intermittence, le trafic de la vitrine est encore faible. Le site a perdu ses di
 2026-09-11 pendant une rotation — symptôme : un calendrier qui affiche « aucune disponibilité »
 sans que rien d'autre ne paraisse cassé.
 
-Deux des trois morts seraient **silencieuses** : le repli prendrait le relais et le tunnel
-continuerait de fonctionner en ayant reperdu la séparation des privilèges. Pas d'alerte e-mail
-ici — ce site n'a pas de service d'envoi, la route renvoie 500 et c'est la notification d'échec
-de cron-job.org qui prévient.
+Deux morts seraient **silencieuses** (public et lecture) : le repli prendrait le relais et le
+tunnel continuerait de fonctionner en ayant reperdu la séparation des privilèges. Pas d'alerte
+e-mail : le site a bien un envoi SMTP depuis la messagerie voyageur (`SMTP_*`, boîte
+`contact@albiez-aiguilles.fr`), mais il ne sert qu'aux messages voyageurs. Sur un échec, la
+route renvoie 500 et bat `error` ; le battement de cœur (`/api/health/heartbeat`) prévient par
+ntfy quand aucun passage réussi n'a eu lieu depuis 8 jours, en plus de la notification d'échec
+de cron-job.org.
 
 ⚠️ **Un invite code n'est pas un refresh token**, et la confusion coûte cher — elle a brûlé
 trois codes le 2026-08-31. Présenté à `/authentication/token` avec l'en-tête `refreshToken:`,
@@ -605,9 +641,12 @@ de son dernier appel. Un token que le site interroge en continu ne s'éteint don
 ce qui l'emporte sur le long life token, dont les 90 jours sont fermes et imposeraient un
 renouvellement manuel, potentiellement en pleine saison.
 
-**Repli en cas de révocation** : sur 401, les lectures publiques refont l'appel avec le token
-d'écriture, en journalisant quoi régénérer. On perd la séparation des privilèges le temps de
-réagir, ce qui vaut mieux qu'un tunnel de réservation éteint sans prévenir.
+**Repli en cas de révocation** : sur 401 (ou échange refusé), les lectures publiques refont
+l'appel sur la voie de **lecture**, en journalisant quoi régénérer — pas sur l'écriture, sauf si
+`BEDS24_READ_REFRESH_TOKEN` manque lui aussi (tableau plus haut). On perd la séparation des
+privilèges le temps de réagir, ce qui vaut mieux qu'un tunnel de réservation éteint sans
+prévenir. Avec le cache partagé, un 401 sur un access token relu d'Upstash l'efface d'abord et
+retente la même voie, avant tout repli.
 
 ## Réservation directe (vitrine)
 
@@ -643,14 +682,14 @@ respecte — sans quoi il laisserait composer des séjours que le tunnel refuser
 
 ### Un token de lecture seule pour le public
 
-`BEDS24_PUBLIC_TOKEN` — long life token **read-only** (`read:inventory`, `read:properties`),
-créé dans *Beds24 → Settings → Account → API*. `BEDS24_REFRESH_TOKEN` porte `write:bookings` :
-le faire servir une route ouverte à tous donnerait à du trafic anonyme un jeton capable
-d'écrire dans les réservations.
+`BEDS24_PUBLIC_REFRESH_TOKEN` — **refresh token** (`read:inventory`, `read:properties`, device
+`albiez-public-2026-09`), qui a remplacé l'ancien long life `BEDS24_PUBLIC_TOKEN` le 2026-09-11.
+`BEDS24_REFRESH_TOKEN` porte `write:bookings` : le faire servir une route ouverte à tous
+donnerait à du trafic anonyme un jeton capable d'écrire dans les réservations.
 
-Tant que la variable n'existe pas, le code retombe sur le token d'écriture **et le signale
-dans les logs**, pour que le développement local ne soit pas bloqué. La production doit
-l'avoir.
+Tant que la variable n'existe pas, le code retombe sur la voie de **lecture** et le signale
+dans les logs ; il ne retombe sur l'écriture que si `BEDS24_READ_REFRESH_TOKEN` manque aussi
+(développement local). La production doit avoir les quatre.
 
 ### `/api/disponibilites` — publique
 
@@ -664,18 +703,20 @@ hors horizon est absent : le calendrier le lit « non vendable »), et
 `Cache-Control: public, s-maxage=60, stale-while-revalidate=60` sur les 200. Tests :
 `tests/securite/routes.test.ts`.
 
-### Ce qui reste à faire côté Beds24
+### Langues de la booking page Beds24 (réglé)
 
-⚠️ **Le sélecteur de langue de la booking page propose English, Español, Français, Italiano,
-Nederlands.** L'allemand y manque, le néerlandais y est pour rien — le site n'a pas de version
-néerlandaise. `lang=de` retombe donc en anglais, et un visiteur allemand traverse cinq pages
-dans sa langue avant d'atterrir sur un tunnel en anglais.
+Le sélecteur de langue de la booking page proposait English, Español, Français, Italiano,
+Nederlands : l'allemand y manquait, le néerlandais y était pour rien — le site n'a pas de
+version néerlandaise. `lang=de` retombait donc en anglais, et un visiteur allemand traversait
+cinq pages dans sa langue avant d'atterrir sur un tunnel en anglais.
 
 Correctif : *Settings → Properties → Booking Page → Languages*, **remplacer Nederlands par
 Deutsch**. La page de Barbusse le fait déjà — ce n'est pas une limite de la plateforme.
 Vérification : `lang=de` doit rendre « Nächte » et non « Nights ».
 
-**Ne pas déployer avant ce correctif.**
+**Fait** : relevé le 2026-12-11, `booking2.php?propid=346417&lang=de` propose Deutsch, plus
+Nederlands, et rend « Nächte ». (La consigne « ne pas déployer avant ce correctif » est caduque :
+le site est en production.)
 
 ### Fermetures volontaires
 
@@ -1375,15 +1416,25 @@ saison ». Trois décisions qui ont demandé un aller-retour :
 
 | Variable | Rôle |
 |----------|------|
-| `BEDS24_PUBLIC_REFRESH_TOKEN` | Chemin public. Voir la section Beds24. |
-| `BEDS24_READ_REFRESH_TOKEN` | Lectures du dashboard. Voir la section Beds24. |
-| `BEDS24_REFRESH_TOKEN` | Écriture des consignes de ménage. Voir la section Beds24. |
+| `BEDS24_PUBLIC_REFRESH_TOKEN` | Chemin public (repli : lecture). Voir « Beds24 — quatre tokens ». |
+| `BEDS24_READ_REFRESH_TOKEN` | Lectures du dashboard, voie par défaut (repli si absente : écriture). |
+| `BEDS24_REFRESH_TOKEN` | Écriture des consignes de ménage et du registre `MSG_*` de la messagerie. Aucun repli. |
+| `BEDS24_MESSAGES_REFRESH_TOKEN` | Messagerie voyageur (`lib/messages/`), seul jeton à porter `read/write:bookings-personal`. Aucun repli. |
+| `BEDS24_WEBHOOK_SECRET` | Secret du webhook Beds24 (`/api/webhooks/beds24`), en en-tête `x-webhook-secret` ou en paramètre `key`. Absent : tout appel est refusé. |
 | `BEDS24_PROPERTY_ID` | Propriété `346417`, jamais en dur. |
-| `CRON_SECRET` | Porte des deux crons (keepalive, veille des événements). Leur seule protection : les routes ne sont pas couvertes par le matcher de `proxy.ts`. |
-| `NTFY_TOPIC` | URL complète du topic ntfy de la veille des événements (`https://ntfy.sh/<topic>`). Le nom du topic **est** le secret. Absent, le cron de veille rend 500 plutôt que de se taire. |
+| `CRON_SECRET` | Porte des cinq crons de `app/api/cron/` (`beds24-keepalive`, `events-watch`, `indexing`, `messages-voyageurs`, `price-grid`), en `Authorization: Bearer`. Leur seule protection : les routes ne sont pas couvertes par le matcher de `proxy.ts`. |
+| `NTFY_TOPIC` | URL complète du topic ntfy (`https://ntfy.sh/<topic>`), **pour toutes les alertes** du site : veille des événements, battement de cœur des crons, indexation, grille des tarifs, messagerie voyageur, webhook Beds24, devis IA bloqués, tentatives de connexion au dashboard. Topic propre à Albiez depuis le 2026-11-15. Le nom du topic **est** le secret. Absent, le cron de veille rend 500 plutôt que de se taire. |
+| `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Upstash (intégration Vercel), lu par `lib/kv.ts` : état de l'indexation, grille des tarifs, battement de cœur, cache partagé des access tokens Beds24. Absents : indexation et grille répondent 503, jetons en mémoire seulement. |
+| `BING_WEBMASTER_API_KEY` | API Bing Webmaster (`SubmitUrlBatch`) du cron d'indexation. |
+| `PRIX_PUBLICS` | Interrupteur des prix de la page « Tarifs » : `off` (ou `0`, `false`) les coupe. |
+| `MESSAGES_MODES` | Mode de chaque modèle de message voyageur (`avant-arrivee:test,code-boite:shadow,…`) ; **ombre par défaut**. |
+| `MESSAGES_KILL_SWITCH` | `1` coupe tout envoi de la messagerie voyageur. |
+| `MESSAGES_TEST_TO` | Destinataire des copies en mode `test` (à défaut `SMTP_FROM`, puis `SMTP_USER`). |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_FROM_NAME`, `SMTP_BCC` | Envoi des e-mails de la messagerie voyageur (boîte `contact@albiez-aiguilles.fr`) ; `HOST`, `USER` et `PASS` obligatoires, port 465 par défaut. Incomplet : pas de canal e-mail. |
 | `HISTORIQUE_ALBIEZ` | Archive des quatre canaux, forme compacte produite par `build-archive.mjs`. |
 | `DASHBOARD_PASSWORD` | Mot de passe administrateur. |
 | `DASHBOARD_PASSWORD_MENAGE_*` | Un mot de passe par personne, rôle `viewer`. Le suffixe est libre et n'est là que pour savoir à qui appartient la ligne. `DASHBOARD_PASSWORD_VIEWER_*` est accepté aussi : le code a changé de nom, pas les variables. |
+| `DASHBOARD_PASSWORD_VIEWER_SURVEILLANCE` | Compte viewer réservé à la surveillance GitHub (même valeur que le secret `DEPLOY_VIEWER_PASSWORD`), révocable seul. |
 | `DASHBOARD_SECRET` | Secret de signature du JWT (HS256). |
 | `QUOTE_SIGNING_SECRET` | Signe les devis IA (`/devis/<jeton>`), 32 caractères au moins. Rotation : l'ancien passe dans `QUOTE_SIGNING_SECRET_PREVIOUS` pendant 7 jours. Absent : l'API chiffre quand même, sans lien de devis. |
 | `ALBIEZ_CODE_BOITE_A_CLES` | Code de la boîte à clés, servi au seul administrateur par `/api/dashboard/code-acces`. **Jamais dans le code** : le dépôt est public. |
@@ -1795,8 +1846,8 @@ jamais `#reserver` de l'accueil pour un article d'hiver ou d'été. **Le premier
 dans le chapeau** (premier paragraphe), vers l'accueil `/{l}` ; le second dans la première
 section (page de la saison ou son `#reserver`) : un lien vers l'accueil dès le début de
 l'article, et pas seulement à la fin, aide le référencement (conseil de l'IA de Google relayé
-par l'hôte, 2026-12-09 ; même règle à Barbusse). Les 38 articles existants n'ont pas été
-repris. Le lien porte sur un groupe
+par l'hôte, 2026-12-09 ; même règle à Barbusse). Les 38 articles antérieurs à la règle du
+2026-12-06 n'ont pas été repris (le guide en compte 46, `lib/blog/posts.ts`). Le lien porte sur un groupe
 nominal (« l'appartement », « notre appartement », « Loger au Mollard ») ou sur une courte
 phrase de fin, avec des ancres **variées** : pas la même expression mot-clé sur 46 pages.
 `tests/blog-links.test.ts` (`@sejour/socle/testing/blog-links`) l'impose et contrôle aussi
@@ -2050,7 +2101,7 @@ La page affiche le **prix exact des semaines à venir**, en HTML lisible sans Ja
 Origine : lors des tests du 19/11/2026, ChatGPT et Gemini trouvaient bien le site, mais répondaient « tarif non publié ». Ils ne lisent ni le calendrier (JavaScript), ni `llms.txt`, ni l'API de devis. Plan : `curried-mapping-stallman` (plan de la session) (lot 1).
 
 - **Architecture : le calcul ne passe jamais par une page visitée.**
-  - Le cron `app/api/cron/price-grid` tourne **toutes les 6 h via cron-job.org**, avec `Authorization: Bearer $CRON_SECRET` et `maxDuration = 60` (plafond Hobby ; voir la fiche cron-job.org ci-dessous).
+  - Le cron `app/api/cron/price-grid` tourne **toutes les 6 h via cron-job.org**, avec `Authorization: Bearer $CRON_SECRET` et `maxDuration = 60` (ancien plafond Hobby, gardé : équipe Vercel en Pro depuis le 02/12/2026, c'est cron-job.org qui coupe à 30 s ; voir la fiche ci-dessous).
   - Il calcule la grille (`computePriceGrid`, `lib/tarifs.ts`), puis la range dans Upstash sous `albiez:price-grid`, au format `{ grid, generatedAt, composition }`, via `@sejour/socle/lib/price-grid-job`.
   - Si le calcul échoue :
     - **la grille précédente reste** en place ;
@@ -2230,6 +2281,16 @@ photos de couverture. Une photo très claire ou très chargée convient.
 
 ## À faire
 
+- [x] **Audit du 09/12/2026** (corrections du 06 au 11/12/2026) : article du forfait saison au
+      plein tarif après la fin de la prévente à −50 % (5 langues) ; faits publiés corrigés
+      (chiens de traîneau à La Toussuire, Sybelles par La Chal, séjour longue durée sans
+      chiffre non sourcé, guidebook Airbnb) ; SEO (meta description distincte du chapeau
+      pour les 230 entrées du guide, date de modification réelle, textes alternatifs des
+      photos en 5 langues) ; post-deploy (jeton Beds24 transmis en production seulement, fin
+      des fausses alertes de quota) ; puis le 11/12 : cache partagé des jetons Beds24 dans
+      Upstash, taux du devis IA sortis dans `PROPERTY.services`, tests sur réponses Beds24
+      figées (`contraintes()`, `kitLingePris()`, `STAY_QUOTE.breakdown`), et ce fichier remis
+      d'équerre (déploiement, crons, secrets, jetons, variables).
 - [ ] **`ssoProtection`** — à remettre sur `all_except_custom_domains` maintenant que le
       domaine est en service (voir la section « Déploiement »).
 - [x] **Google Search Console** — propriété de type **Domaine** validée le 2026-08-31 par

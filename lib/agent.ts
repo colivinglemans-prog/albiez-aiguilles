@@ -71,15 +71,17 @@ export const STAY_QUOTE: StayQuoteConfig = {
   ],
   refuse,
   // Grille Beds24 relevée le 2026-11-07, au centime : nuits −7 % (direct), taxe de séjour
-  // 5,5 % des nuitées remisées, ménage. Le détail est montré au voyageur, et sa somme sert de
-  // garde-fou : un écart bloque le prix et prévient l'hôte.
+  // 5,5 % des nuitées remisées, ménage — taux dans `PROPERTY.services`. Le détail est montré au
+  // voyageur, et sa somme sert de garde-fou : un écart bloque le prix et prévient l'hôte.
+  // `(100 − 7) / 100` et `5,5 / 100` valent exactement 0,93 et 0,055 en flottant (`1 − 0,07`, non).
   breakdown: ({ nightly, lang }) => {
-    const nights = nightly.reduce((s, n) => s + n, 0) * 0.93;
+    const { directDiscountPct, touristTaxPct, cleaningFee } = PROPERTY.services;
+    const nights = nightly.reduce((s, n) => s + n, 0) * ((100 - directDiscountPct) / 100);
     const t = LINE_LABELS[lang] ?? LINE_LABELS.fr;
     return [
       { id: "nights", label: t.nights(nightly.length), amount: nights },
-      { id: "cleaning", label: t.cleaning, amount: PROPERTY.services.cleaningFee },
-      { id: "tax", label: t.tax, amount: nights * 0.055 },
+      { id: "cleaning", label: t.cleaning, amount: cleaningFee },
+      { id: "tax", label: t.tax, amount: nights * (touristTaxPct / 100) },
     ];
   },
   lastMinute: {

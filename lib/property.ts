@@ -180,6 +180,15 @@ export const PROPERTY = {
     cleaningFee: 60,
     /** Montant du ménage sur Booking, où le linge est en revanche obligatoire. */
     cleaningFeeBooking: 40,
+    /**
+     * Grille du tarif direct relevée dans Beds24 le 2026-11-07, au centime : remise sur les
+     * nuitées par rapport au prix publié, puis taxe de séjour en pourcentage des nuitées
+     * **remisées**. Sert au détail du devis IA (`STAY_QUOTE.breakdown`, `lib/agent.ts`), dont la
+     * somme est comparée au total Beds24 : un écart bloque le prix et prévient l'hôte. Ne
+     * changer ces taux qu'avec la grille Beds24, jamais seuls.
+     */
+    directDiscountPct: 7,
+    touristTaxPct: 5.5,
     /** La cuisine et la vaisselle restent à la charge du voyageur. */
     cleaningExcludes: ["cuisine", "vaisselle"],
     /** À apporter par le voyageur — évite les mauvaises surprises à l'arrivée. */
