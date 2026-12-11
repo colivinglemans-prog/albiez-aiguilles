@@ -449,6 +449,96 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     },
   },
   {
+    // Née d'une question de voyageuse sur Airbnb (2026-12-11). Faits confirmés par l'hôte :
+    // aucune prise à la résidence, la borne du Sherpa est pour les vélos.
+    slug: "recharger-voiture-electrique-albiez",
+    stage: "preparer",
+    date: "2026-12-11",
+    // Bornes rapides de l'Autoport du Fréjus (Freney), en Maurienne — pas celles que
+    // l'article recommande : la légende du crédit suffit, le texte ne la commente pas.
+    image: "blog/bornes-recharge-maurienne-autoport-frejus.jpg",
+    imageCredit: {
+      author: "Sebleouf",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:Autoport_du_Fr%C3%A9jus_-_Bornes_chargement_%C3%A9lectrique_Ionity_(mai_2022).jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    season: null,
+    locales: {
+      fr: {
+        title: "Voiture électrique à Albiez : où recharger avant de monter",
+        description:
+          "Aucune borne à Albiez : rechargez à Saint-Jean-de-Maurienne, au Superchargeur Tesla ou à la borne rapide VW, et faites vos courses pendant la charge.",
+        excerpt:
+          "Pas de borne au village ni à la résidence : la bonne méthode, c'est la recharge rapide à Saint-Jean, pendant les courses, juste avant la montée.",
+        keywords: [
+          "recharge voiture électrique Albiez",
+          "borne recharge Albiez-Montrond",
+          "Superchargeur Saint-Jean-de-Maurienne",
+          "borne rapide Saint-Jean-de-Maurienne",
+          "voiture électrique montagne hiver",
+        ],
+      },
+      en: {
+        title: "Electric car to Albiez: where to charge before the climb",
+        description:
+          "No charger in Albiez: top up in Saint-Jean-de-Maurienne at the Tesla Supercharger or the VW fast charger, and do your food shopping while you charge.",
+        excerpt:
+          "No charging point in the village or at the residence: the smart move is a fast charge in Saint-Jean, during the food shop, just before the climb.",
+        keywords: [
+          "EV charging Albiez",
+          "electric car charging Albiez-Montrond",
+          "Supercharger Saint-Jean-de-Maurienne",
+          "fast charger Saint-Jean-de-Maurienne",
+          "electric car mountains winter",
+        ],
+      },
+      de: {
+        title: "Mit dem E-Auto nach Albiez: wo vor dem Anstieg laden",
+        description:
+          "Keine Ladesäule in Albiez: In Saint-Jean-de-Maurienne am Tesla Supercharger oder an der VW-Schnellladesäule laden und dabei einkaufen.",
+        excerpt:
+          "Keine Ladestation im Dorf und an der Residenz: Am besten lädt man schnell in Saint-Jean, während des Einkaufs, direkt vor dem Anstieg.",
+        keywords: [
+          "Elektroauto laden Albiez",
+          "Ladestation Albiez-Montrond",
+          "Supercharger Saint-Jean-de-Maurienne",
+          "Schnellladesäule Saint-Jean-de-Maurienne",
+          "Elektroauto Berge Winter",
+        ],
+      },
+      es: {
+        title: "Coche eléctrico a Albiez: dónde recargar antes de subir",
+        description:
+          "Sin cargador en Albiez: recargue en Saint-Jean-de-Maurienne, en el Supercargador Tesla o el cargador rápido VW, y haga la compra mientras carga.",
+        excerpt:
+          "Ningún punto de recarga en el pueblo ni en la residencia: lo mejor es una carga rápida en Saint-Jean, durante la compra, justo antes de subir.",
+        keywords: [
+          "recargar coche eléctrico Albiez",
+          "punto de recarga Albiez-Montrond",
+          "Supercargador Saint-Jean-de-Maurienne",
+          "cargador rápido Saint-Jean-de-Maurienne",
+          "coche eléctrico montaña invierno",
+        ],
+      },
+      it: {
+        title: "Auto elettrica ad Albiez: dove ricaricare prima di salire",
+        description:
+          "Nessuna colonnina ad Albiez: ricaricate a Saint-Jean-de-Maurienne, al Supercharger Tesla o alla colonnina rapida VW, e fate la spesa nel frattempo.",
+        excerpt:
+          "Nessuna colonnina in paese né alla residenza: la mossa giusta è una ricarica rapida a Saint-Jean, durante la spesa, subito prima della salita.",
+        keywords: [
+          "ricarica auto elettrica Albiez",
+          "colonnina ricarica Albiez-Montrond",
+          "Supercharger Saint-Jean-de-Maurienne",
+          "ricarica rapida Saint-Jean-de-Maurienne",
+          "auto elettrica montagna inverno",
+        ],
+      },
+    },
+  },
+  {
     slug: "venir-a-albiez-montrond",
     stage: "preparer",
     date: "2026-12-06",

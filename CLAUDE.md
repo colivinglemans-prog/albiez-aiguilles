@@ -1451,11 +1451,11 @@ compilation » plus bas).
 | `/fr/ski`, `/en/ski`, `/de/ski`, `/es/esqui`, `/it/sci` | Page saison hiver |
 | `/fr/ete`, `/en/summer`, `/de/sommer`, `/es/verano`, `/it/estate` | Page saison été |
 | `/{locale}/guide` | Index du guide (blog éditorial) |
-| `/{locale}/guide/<slug>` | Article du guide — 38 slugs, communs aux cinq langues |
+| `/{locale}/guide/<slug>` | Article du guide — 46 slugs, communs aux cinq langues |
 | `/{locale}/mentions-legales` | Mentions légales (`noindex`) |
 | `/{locale}/guide-arrivee` | Guide d'arrivée — **page cachée** (voir plus bas) |
 
-Le build génère **210 pages indexables** (5 × [accueil + 2 saisons + index + 38 articles])
+Le build génère **250 pages indexables** (5 × [accueil + 2 saisons + index + 46 articles])
 plus 10 pages en `noindex`.
 
 Les slugs de saison sont **localisés** : le mot de l'URL pèse dans le référencement et les
@@ -1494,7 +1494,7 @@ Le contrat d'exhaustivité est ce qui rend l'ajout d'une langue tenable. `Dictio
 (`lib/i18n/types.ts`) est une **interface écrite à la main**, et non un `typeof fr` : le
 compilateur signale chaque clé manquante. Les tables sont typées `Record<Locale, …>`, donc
 élargir `Locale` rend rouge tout ce qui doit être complété — `SEASON_SLUGS`,
-`dictionaries`, les 38 entrées de `BLOG_POSTS`, la table `CONTENT` des articles.
+`dictionaries`, les 46 entrées de `BLOG_POSTS`, la table `CONTENT` des articles.
 `npx tsc --noEmit` sert de liste de tâches ; l'objectif est zéro erreur.
 
 Quatre maps du dictionnaire étaient typées `Record<string, …>`, où une clé manquante ne
@@ -1783,10 +1783,10 @@ Il vit dans `property.ts` et le dictionnaire ne fournit que son libellé.
 
 ## Le guide (blog)
 
-`/{locale}/guide` — 38 articles dans les cinq langues sur Albiez-Montrond et ses environs :
+`/{locale}/guide` — 46 articles dans les cinq langues sur Albiez-Montrond et ses environs :
 randonnées balisées, domaine skiable, loueurs, ESF, commerces, fromagerie coopérative, lac,
 col du Mollard, refuge, activités d'été, plus les **articles d'événement** (Celti'Cimes, la
-Marmotte, les grands cols) et une excursion à Turin. Soit 190 pages d'article.
+Marmotte, les grands cols) et une excursion à Turin. Soit 230 pages d'article.
 
 **Liens vers les pages qui vendent** (2026-12-06, socle v4.1.0) : chaque article renvoie **au
 moins une fois, au plus deux** dans son corps vers l'accueil (`/{l}`), la page de sa saison
@@ -1798,7 +1798,7 @@ l'article, et pas seulement à la fin, aide le référencement (conseil de l'IA 
 par l'hôte, 2026-12-09 ; même règle à Barbusse). Les 38 articles existants n'ont pas été
 repris. Le lien porte sur un groupe
 nominal (« l'appartement », « notre appartement », « Loger au Mollard ») ou sur une courte
-phrase de fin, avec des ancres **variées** : pas la même expression mot-clé sur 38 pages.
+phrase de fin, avec des ancres **variées** : pas la même expression mot-clé sur 46 pages.
 `tests/blog-links.test.ts` (`@sejour/socle/testing/blog-links`) l'impose et contrôle aussi
 chaque `href` interne : article publié, page et ancre connues, préfixe de la langue du
 fichier, jamais `/tarifs`, `/guide-arrivee`, `/sejour-longue-duree` ni `/residence`. Un nouvel article qui
@@ -2237,7 +2237,7 @@ photos de couverture. Une photo très claire ou très chargée convient.
       fait. **Ne pas ajouter de balise `google-site-verification`** dans le layout : la
       validation par DNS la rend inutile, contrairement à Barbusse qui en porte deux. Reste à
       soumettre `sitemap.xml` dans Indexation → Sitemaps (105 URLs, HTTP 200 vérifié).
-- [ ] **Guide** — 38 articles en ligne dans les cinq langues. Restent à vérifier avant la
+- [ ] **Guide** — 46 articles en ligne dans les cinq langues. Restent à vérifier avant la
       haute saison : les horaires des commerces et du centre équestre, les horaires d'hiver
       de la navette S33 (non publiés au 06/12/2026, article « Venir à Albiez-Montrond »), et l'horaire exact de
       l'Albiez C'Show, qui changent chaque année — **et dans les cinq langues à la fois**.

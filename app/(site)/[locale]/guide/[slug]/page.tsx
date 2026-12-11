@@ -42,6 +42,13 @@ import {
 type ContentLoader = () => Promise<{ default: React.ComponentType }>;
 
 const CONTENT: Record<string, Record<Locale, ContentLoader>> = {
+  "recharger-voiture-electrique-albiez": {
+    fr: () => import("@/lib/blog/content/fr/recharger-voiture-electrique-albiez"),
+    en: () => import("@/lib/blog/content/en/recharger-voiture-electrique-albiez"),
+    de: () => import("@/lib/blog/content/de/recharger-voiture-electrique-albiez"),
+    es: () => import("@/lib/blog/content/es/recharger-voiture-electrique-albiez"),
+    it: () => import("@/lib/blog/content/it/recharger-voiture-electrique-albiez"),
+  },
   "saint-sylvestre-albiez": {
     fr: () => import("@/lib/blog/content/fr/saint-sylvestre-albiez"),
     en: () => import("@/lib/blog/content/en/saint-sylvestre-albiez"),
