@@ -41,6 +41,8 @@ export const EXPECTED_CRONS = [
   { name: "beds24-keepalive", maxAgeMinutes: WEEK_PLUS_A_DAY },
   // Lundi 12 h.
   { name: "events-watch", maxAgeMinutes: WEEK_PLUS_A_DAY },
+  // Dimanche 3 h 35 UTC (cron Vercel, `vercel.json`).
+  { name: "beds24-backup", maxAgeMinutes: WEEK_PLUS_A_DAY },
 ] as const satisfies readonly ExpectedCron[];
 
 export type MonitoredCron = (typeof EXPECTED_CRONS)[number]["name"];

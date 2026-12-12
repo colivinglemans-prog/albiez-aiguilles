@@ -147,7 +147,7 @@ Actions d'un dépôt public sont publics, un résultat ne porte que des compteur
   `llms.txt` (liens, chemins, faits, politique d'annulation), routes de cron en 401, mauvais
   mot de passe, chemins détournés, viewer de surveillance, et les contrôles Albiez.
   **Jamais de cron en `vital`** : un cron ouvert par erreur s'exécuterait à chaque appel. Les
-  cinq crons de `app/api/cron/` (`beds24-keepalive`, `events-watch`, `indexing`,
+  six crons de `app/api/cron/` (`beds24-backup`, `beds24-keepalive`, `events-watch`, `indexing`,
   `messages-voyageurs`, `price-grid`) appellent `verifyCronAuth` en première ligne, qui refuse
   si `CRON_SECRET` manque ; le contrôle les découvre seul en lisant le dossier.
 
@@ -175,7 +175,7 @@ sautés, **3 KO connus**, tous des textes publiés à reprendre et non des panne
 | `.github/workflows/surveillance.yml` | :45 chaque heure (`vital`), 06:45 Paris (`full`), manuel | Appelle `deploy-checks.yml` du socle. |
 | `.github/workflows/post-deploy.yml` | `deployment_status` réussi | `full` sur le domaine en production, sur l'URL du déploiement en preview ; alerte en production seulement. `BEDS24_MONITOR_TOKEN` transmis **en production seulement** depuis le 2026-12-11 (une preview contrôlée en même temps épuisait le quota Beds24 de 5 min : fausses alertes n° 21 et 22). |
 
-Le workflow du socle est appelé **par SHA** (`f5165f9…` = v4.2.0, dans `surveillance.yml` et
+Le workflow du socle est appelé **par SHA** (`f5165f9…` = v4.2.0, inchangé jusqu'à v4.4.0 que le paquet épingle depuis le 2026-12-12, dans `surveillance.yml` et
 `post-deploy.yml` ; règle des deux relevés `DEPLOY_CONFIRM_AFTER: "2"`, entrée `environment`
 branchée dans `post-deploy.yml` : hors production, `calendar.matchesBeds24` est sauté), jamais par tag : à changer en même temps que la ligne du socle dans
 `package.json`. `permissions: {}` au niveau du
@@ -206,8 +206,8 @@ n'accepte pas la clé `environment`. Le post-déploiement ne reçoit pas le mot 
 l'URL d'un déploiement (`*.vercel.app`) est hors de `allowedHosts`, et le moteur refuserait de
 l'y envoyer.
 
-**Battement de cœur des crons (depuis le 21/11/2026, socle v3.38.0)** : les 5 crons
-(`beds24-keepalive`, `events-watch`, `indexing`, `messages-voyageurs`, `price-grid`) appellent
+**Battement de cœur des crons (depuis le 21/11/2026, socle v3.38.0)** : les 6 crons
+(`beds24-backup`, `beds24-keepalive`, `events-watch`, `indexing`, `messages-voyageurs`, `price-grid`) appellent
 `beat(nom, "ok" | "error")` (`lib/heartbeat.ts`) en fin de passage réel, jamais en `?dry=1`. Clés
 Upstash `albiez:heartbeat:<nom>` et `…:ok` (expiration 30 j, `kvStore().setEx`). Retards
 tolérés : messages 30 min, grille 90 min, indexation 26 h, keepalive et veille événements 8 jours.
@@ -499,6 +499,27 @@ résolution de 30 € sans ligne « Réservation », dont les dates de repli (13
 chevauchaient deux autres séjours. Une **annulation** dont seuls des frais ont été encaissés :
 les dates ont été relouées. Le montant est conservé, les nuits ne sont plus comptées — sans
 quoi 2026 affichait 8 nuits vendues qui n'existent pas.
+
+## Sauvegarde Beds24 (depuis le 2026-12-12, socle v4.4.0)
+
+Audit du 09/12/2026 (constat N1) : Barbusse sauvegardait son compte Beds24 chaque semaine depuis
+le 2026-11-07, Albiez jamais. `/api/cron/beds24-backup` appelle `runBeds24Backup` du socle
+(`lib/beds24-backup.ts`) :
+
+- **Lecture** : `toutesLesReservations()` (`lib/beds24.ts`), voie `lecture`, toutes dates
+  d'arrivée, lignes de facture et infoItems, tout le sous-compte (sans `propertyId` : une
+  propriété inattendue se verrait dans la notification). **Sans l'identité des voyageurs** : la
+  voie `lecture` n'a pas `read:bookings-personal`. Si `BEDS24_READ_REFRESH_TOKEN` manquait, le
+  repli sur l'écriture donnerait une sauvegarde **sans montants**, sans erreur.
+- **Stockage** : Vercel Blob `albiez-sauvegardes` (privé, cdg1, créé le 2026-12-12 par l'API
+  Vercel, relié en **Production seulement**), `beds24-backup/AAAA-MM-JJ_N.json.gz` (N =
+  réservations). Une par jour, 8 gardées. Une sauvegarde vide ou sous la moitié de la précédente
+  n'est pas écrite et n'efface rien.
+- **Planification** : **premier cron Vercel du projet** (`vercel.json`, dimanche 03:35 UTC, hors
+  du passage de la messagerie à :30 ; Vercel envoie `Authorization: Bearer $CRON_SECRET`, les
+  previews n'exécutent pas les crons). Battement `beds24-backup` (8 jours tolérés).
+- **Notification** : succès en priorité 1 (des comptes seulement), échec en priorité 4.
+  `?dry=1` lit Beds24 et le store et rend les comptes sans rien écrire.
 
 ## Beds24 — quatre tokens, et le piège de l'invite code
 
@@ -1425,8 +1446,9 @@ saison ». Trois décisions qui ont demandé un aller-retour :
 | `BEDS24_MESSAGES_REFRESH_TOKEN` | Messagerie voyageur (`lib/messages/`), seul jeton à porter `read/write:bookings-personal`. Aucun repli. |
 | `BEDS24_WEBHOOK_SECRET` | Secret du webhook Beds24 (`/api/webhooks/beds24`), en en-tête `x-webhook-secret` ou en paramètre `key`. Absent : tout appel est refusé. |
 | `BEDS24_PROPERTY_ID` | Propriété `346417`, jamais en dur. |
-| `CRON_SECRET` | Porte des cinq crons de `app/api/cron/` (`beds24-keepalive`, `events-watch`, `indexing`, `messages-voyageurs`, `price-grid`), en `Authorization: Bearer`. Leur seule protection : les routes ne sont pas couvertes par le matcher de `proxy.ts`. |
+| `CRON_SECRET` | Porte des six crons de `app/api/cron/` (`beds24-backup`, `beds24-keepalive`, `events-watch`, `indexing`, `messages-voyageurs`, `price-grid`), en `Authorization: Bearer`. Leur seule protection : les routes ne sont pas couvertes par le matcher de `proxy.ts`. |
 | `NTFY_TOPIC` | URL complète du topic ntfy (`https://ntfy.sh/<topic>`), **pour toutes les alertes** du site : veille des événements, battement de cœur des crons, indexation, grille des tarifs, messagerie voyageur, webhook Beds24, devis IA bloqués, tentatives de connexion au dashboard. Topic propre à Albiez depuis le 2026-11-15. Le nom du topic **est** le secret. Absent, le cron de veille rend 500 plutôt que de se taire. |
+| `BLOB_READ_WRITE_TOKEN` | Store Vercel Blob **privé** `albiez-sauvegardes` (sauvegarde Beds24), posé par Vercel à la liaison du store, **Production seulement**. Absent (preview, local) : la sauvegarde répond 500. |
 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Upstash (intégration Vercel), lu par `lib/kv.ts` : état de l'indexation, grille des tarifs, battement de cœur, cache partagé des access tokens Beds24. Absents : indexation et grille répondent 503, jetons en mémoire seulement. |
 | `BING_WEBMASTER_API_KEY` | API Bing Webmaster (`SubmitUrlBatch`) du cron d'indexation. |
 | `PRIX_PUBLICS` | Interrupteur des prix de la page « Tarifs » : `off` (ou `0`, `false`) les coupe. |

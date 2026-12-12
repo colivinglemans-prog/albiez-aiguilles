@@ -338,6 +338,36 @@ export function ecrireNotes(id: number, notes: string): Promise<void> {
   return client.updateNotes(id, notes, "ecriture");
 }
 
+/**
+ * Tout le compte, pour la sauvegarde hebdomadaire (`/api/cron/beds24-backup`, socle v4.4.0) :
+ * lignes de facture et infoItems compris, toutes dates d'arrivée, pages suivies jusqu'au bout.
+ * Voie `lecture` (`read:bookings`, `read:bookings-financial`) : **sans** `read:bookings-personal`,
+ * la sauvegarde ne porte pas l'identité des voyageurs (décision de l'hôte, ci-dessus : l'identité
+ * ne se lit que sur la voie `messagerie`, pour les messages). Lecture fraîche, jamais le cache.
+ */
+export async function toutesLesReservations(): Promise<Beds24Booking[]> {
+  // Sans `propertyId`, à dessein : tout ce que le sous-compte voit (346417 seule aujourd'hui) ;
+  // la notification compte par propriété, une propriété inattendue s'y verrait.
+  const params = {
+    arrivalFrom: "2020-01-01",
+    arrivalTo: `${new Date().getFullYear() + 2}-12-31`,
+    includeInvoiceItems: "true",
+    includeInfoItems: "true",
+  };
+  const all: Beds24Booking[] = [];
+  for (let page = 1; page <= 100; page++) {
+    const res = await client.get<{ data?: Beds24Booking[]; pages?: { nextPageExists?: boolean } }>("/bookings", {
+      params: { ...params, page: String(page) },
+      route: "lecture",
+      fresh: true,
+    });
+    const data = res.data ?? [];
+    all.push(...data);
+    if (!res.pages?.nextPageExists || data.length === 0) return all;
+  }
+  throw new Error("Beds24 : plus de 100 pages de réservations, pagination suspecte");
+}
+
 /*
  * ——— Messagerie voyageur (`lib/messages/engine.ts`) ———
  *
