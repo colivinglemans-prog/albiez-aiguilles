@@ -738,6 +738,9 @@ export const fr: Dictionary = {
       "Paiement par carte bancaire ou par virement.",
       "Logement non-fumeur.",
     ],
+    laundryText:
+      "Pas de lave-linge dans l'appartement : on lance une machine en rentrant du chantier ou du travail dans la vallée, et on la combine avec les courses.",
+    laundryLink: "Les laveries près d'Albiez",
     limitsTitle: "Ce que nous ne proposons pas",
     limitsText:
       "Ni les vacances scolaires d'hiver, ni juillet-août : elles vont aux vacanciers, c'est notre métier et nous n'y dérogeons pas. Nous ne proposons pas non plus de chambre seule ni de colocation — c'est l'appartement entier, pour une personne ou pour une équipe qui s'entend.",

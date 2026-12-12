@@ -283,6 +283,18 @@ export const PROPERTY = {
      */
     sherpa: "https://www.sherpa.net/magasins/albiez-montrond",
     /**
+     * Maurienne Laveries, qui exploite les deux laveries de Saint-Jean-de-Maurienne (Carrefour
+     * Market 24 h/24, centre-ville place du Marché). Sa page « Localisations » donne les
+     * horaires et la disponibilité des machines en temps réel (relevé le 2026-12-12).
+     * L'appartement n'a pas de lave-linge : article `laverie-albiez`.
+     */
+    laundry: "https://www.maurienne-laveries.com/localisations/",
+    /**
+     * Laverie de Saint-Sorlin-d'Arves, au pied de la résidence L'Orée des Pistes (toute
+     * l'année, 7 h-22 h, espèces uniquement) : fiche de la station, relevée le 2026-12-12.
+     */
+    laundrySaintSorlin: "https://www.saintsorlindarves.com/en/self-service-laundry",
+    /**
      * Webcam du haut des Échaux (webcam-hd). L'image se rafraîchit seule : c'est le
      * moyen le plus sûr de voir l'enneigement du jour, plutôt qu'un chiffre recopié.
      */

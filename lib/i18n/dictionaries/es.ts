@@ -742,6 +742,9 @@ export const es: Dictionary = {
       "Pago con tarjeta o por transferencia.",
       "Alojamiento para no fumadores.",
     ],
+    laundryText:
+      "No hay lavadora en el apartamento: se pone una colada al volver de la obra o del trabajo en el valle, y se combina con la compra.",
+    laundryLink: "Lavanderías cerca de Albiez",
     limitsTitle: "Lo que no ofrecemos",
     limitsText:
       "Ni las vacaciones escolares de invierno ni julio y agosto: son para los veraneantes, es nuestro oficio y no lo cambiamos. Tampoco ofrecemos habitación suelta ni piso compartido: es el apartamento entero, para una persona o para un equipo que se lleve bien.",

@@ -1509,7 +1509,7 @@ compilation » plus bas).
 | `/{locale}/mentions-legales` | Mentions légales (`noindex`) |
 | `/{locale}/guide-arrivee` | Guide d'arrivée — **page cachée** (voir plus bas) |
 
-Le build génère **250 pages indexables** (5 × [accueil + 2 saisons + index + 46 articles])
+Le build génère **255 pages indexables** (5 × [accueil + 2 saisons + index + 47 articles])
 plus 10 pages en `noindex`.
 
 Les slugs de saison sont **localisés** : le mot de l'URL pèse dans le référencement et les
@@ -1840,10 +1840,10 @@ Il vit dans `property.ts` et le dictionnaire ne fournit que son libellé.
 
 ## Le guide (blog)
 
-`/{locale}/guide` — 46 articles dans les cinq langues sur Albiez-Montrond et ses environs :
+`/{locale}/guide` — 47 articles dans les cinq langues sur Albiez-Montrond et ses environs :
 randonnées balisées, domaine skiable, loueurs, ESF, commerces, fromagerie coopérative, lac,
 col du Mollard, refuge, activités d'été, plus les **articles d'événement** (Celti'Cimes, la
-Marmotte, les grands cols) et une excursion à Turin. Soit 230 pages d'article.
+Marmotte, les grands cols) et une excursion à Turin. Soit 235 pages d'article.
 
 **Liens vers les pages qui vendent** (2026-12-06, socle v4.1.0) : chaque article renvoie **au
 moins une fois, au plus deux** dans son corps vers l'accueil (`/{l}`), la page de sa saison
@@ -2033,6 +2033,12 @@ d'où l'abandon de l'article de guide compagnon qui figurait dans le plan initia
 serait apparu en vignette dans la grille du guide, exactement devant le lecteur qu'on ne
 veut pas refroidir. Le chantier est nommé dans le corps et la meta description parce que
 c'est la requête, nulle part ailleurs.
+
+**Liens à sens unique (décision de l'hôte, 12/12).** La page peut renvoyer vers des
+articles du guide (`laundryText`/`laundryLink` → `laverie-albiez`), jamais l'inverse, et
+aucun article ne reprend son public (ouvriers, chantier, « travail dans la vallée ») : la
+phrase « on lance une machine en rentrant du chantier » vit dans le dictionnaire `longStay`,
+pas dans l'article laverie, écrit pour les vacanciers été comme hiver.
 
 Le slug est **commun aux cinq langues**, comme `/guide` : la requête visée est française,
 le chantier et la plateforme de mise en relation le sont aussi, et traduire l'adresse ne
@@ -2291,7 +2297,7 @@ photos de couverture. Une photo très claire ou très chargée convient.
       plein tarif après la fin de la prévente à −50 % (5 langues) ; faits publiés corrigés
       (chiens de traîneau à La Toussuire, Sybelles par La Chal, séjour longue durée sans
       chiffre non sourcé, guidebook Airbnb) ; SEO (meta description distincte du chapeau
-      pour les 230 entrées du guide, date de modification réelle, textes alternatifs des
+      pour les 235 entrées du guide, date de modification réelle, textes alternatifs des
       photos en 5 langues) ; post-deploy (jeton Beds24 transmis en production seulement, fin
       des fausses alertes de quota) ; puis le 11/12 : cache partagé des jetons Beds24 dans
       Upstash, taux du devis IA sortis dans `PROPERTY.services`, tests sur réponses Beds24
@@ -2305,7 +2311,7 @@ photos de couverture. Une photo très claire ou très chargée convient.
       fait. **Ne pas ajouter de balise `google-site-verification`** dans le layout : la
       validation par DNS la rend inutile, contrairement à Barbusse qui en porte deux. Reste à
       soumettre `sitemap.xml` dans Indexation → Sitemaps (105 URLs, HTTP 200 vérifié).
-- [ ] **Guide** — 46 articles en ligne dans les cinq langues. Restent à vérifier avant la
+- [ ] **Guide** — 47 articles en ligne dans les cinq langues. Restent à vérifier avant la
       haute saison : les horaires des commerces et du centre équestre, les horaires d'hiver
       de la navette S33 (non publiés au 06/12/2026, article « Venir à Albiez-Montrond »), et l'horaire exact de
       l'Albiez C'Show, qui changent chaque année — **et dans les cinq langues à la fois**.

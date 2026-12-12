@@ -148,6 +148,14 @@ export interface LongStayContent {
    */
   servicesTitle: string;
   servicesItems: string[];
+  /**
+   * L'appartement n'a pas de lave-linge : une phrase propre à ce public, puis le lien vers
+   * l'article `laverie-albiez`. **Le lien ne va que dans ce sens** (décision de l'hôte,
+   * 2026-12-12) : l'article ne parle ni de chantier ni de travail et ne renvoie jamais ici,
+   * pour ne pas montrer aux vacanciers que l'appartement accueille aussi des salariés.
+   */
+  laundryText: string;
+  laundryLink: string;
   /** Ce que nous ne proposons pas — dit avant qu'on le demande. */
   limitsTitle: string;
   limitsText: string;

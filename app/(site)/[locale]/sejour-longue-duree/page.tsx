@@ -113,6 +113,11 @@ export default async function LongStayPage({
             <li key={item}>{item}</li>
           ))}
         </ul>
+        {/* Lien à sens unique vers le guide : voir `LongStayContent.laundryText`. */}
+        <p>
+          {t.laundryText}{" "}
+          <Link href={`/${locale}/guide/laverie-albiez`}>{t.laundryLink}</Link>
+        </p>
 
         <h2>{t.limitsTitle}</h2>
         <p>{t.limitsText}</p>

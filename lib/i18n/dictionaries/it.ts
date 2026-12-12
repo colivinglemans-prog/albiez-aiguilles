@@ -742,6 +742,9 @@ export const it: Dictionary = {
       "Pagamento con carta o bonifico.",
       "Alloggio per non fumatori.",
     ],
+    laundryText:
+      "Nell'appartamento non c'è lavatrice: si avvia un lavaggio rientrando dal cantiere o dal lavoro a valle, e lo si abbina alla spesa.",
+    laundryLink: "Lavanderie vicino ad Albiez",
     limitsTitle: "Che cosa non offriamo",
     limitsText:
       "Né le vacanze scolastiche invernali né luglio e agosto: quelle vanno ai villeggianti, è il nostro mestiere e non facciamo eccezioni. Non offriamo nemmeno la singola camera o la coabitazione: è l'appartamento intero, per una persona o per una squadra che va d'accordo.",

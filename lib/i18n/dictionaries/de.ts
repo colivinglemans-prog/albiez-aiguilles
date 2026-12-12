@@ -743,6 +743,9 @@ export const de: Dictionary = {
       "Zahlung per Karte oder Überweisung.",
       "Nichtraucherwohnung.",
     ],
+    laundryText:
+      "In der Wohnung gibt es keine Waschmaschine: Man startet eine Maschine auf dem Rückweg von der Baustelle oder der Arbeit im Tal und verbindet das mit dem Einkauf.",
+    laundryLink: "Waschsalons in der Nähe von Albiez",
     limitsTitle: "Was wir nicht anbieten",
     limitsText:
       "Weder die Winterschulferien noch Juli und August: die gehören den Urlaubsgästen, das ist unser Geschäft und davon weichen wir nicht ab. Einzelzimmer oder Wohngemeinschaft bieten wir ebenfalls nicht an — es ist die ganze Wohnung, für eine Person oder für ein Team, das sich versteht.",

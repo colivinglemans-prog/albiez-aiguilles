@@ -499,6 +499,104 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     },
   },
   {
+    // Née d'une demande de l'hôte (2026-12-12) : pas de lave-linge dans l'appartement.
+    // Écrite pour l'été et l'hors-saison autant que pour l'hiver. Aucune mention du public
+    // pro : seule la page /sejour-longue-duree renvoie ici (lien à sens unique).
+    slug: "laverie-albiez",
+    stage: "sur-place",
+    date: "2026-12-12",
+    image: "blog/laverie-libre-service-24h.jpg",
+    imageCredit: {
+      author: "Cjp24",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Laverie_en_plein_air,_France.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    season: null,
+    locales: {
+      fr: {
+        title: "Laverie près d'Albiez : où laver son linge pendant le séjour",
+        description:
+          "Pas de lave-linge dans l'appartement : les laveries de Saint-Jean-de-Maurienne, dont une ouverte 24 h/24, et celle de Saint-Sorlin-d'Arves, à combiner avec les courses ou une demi-journée au village.",
+        metaDescription:
+          "Pas de lave-linge dans l'appartement : les laveries de Saint-Jean-de-Maurienne (24 h/24) et de Saint-Sorlin-d'Arves, avec les courses ou une sortie.",
+        excerpt:
+          "Deux semaines l'été, une lessive au milieu du séjour : trois laveries à portée, et la sortie qui va avec.",
+        keywords: [
+          "laverie Albiez-Montrond",
+          "laverie Saint-Jean-de-Maurienne",
+          "laverie Saint-Sorlin-d'Arves",
+          "laverie automatique Maurienne",
+          "lessive vacances montagne",
+        ],
+      },
+      en: {
+        title: "Laundrette near Albiez: where to wash clothes during your stay",
+        description:
+          "No washing machine in the apartment: the laundrettes of Saint-Jean-de-Maurienne, one of them open 24/7, and the one in Saint-Sorlin-d'Arves, to combine with the shopping or half a day in the village.",
+        metaDescription:
+          "No washing machine in the apartment: laundrettes in Saint-Jean-de-Maurienne (open 24/7) and Saint-Sorlin-d'Arves, with the shopping or an outing.",
+        excerpt:
+          "Two weeks in summer, one wash halfway through: three laundrettes within reach, and the outing that goes with each.",
+        keywords: [
+          "laundrette Albiez-Montrond",
+          "laundromat Saint-Jean-de-Maurienne",
+          "laundrette Saint-Sorlin-d'Arves",
+          "self-service laundry Maurienne",
+          "laundry mountain holiday",
+        ],
+      },
+      de: {
+        title: "Waschsalon bei Albiez: Wäsche waschen während des Urlaubs",
+        description:
+          "Keine Waschmaschine in der Wohnung: die Waschsalons in Saint-Jean-de-Maurienne, einer davon rund um die Uhr geöffnet, und der in Saint-Sorlin-d'Arves, kombiniert mit dem Einkauf oder einem halben Tag im Dorf.",
+        metaDescription:
+          "Keine Waschmaschine in der Wohnung: Waschsalons in Saint-Jean-de-Maurienne (rund um die Uhr) und Saint-Sorlin-d'Arves, mit Einkauf oder Ausflug.",
+        excerpt:
+          "Zwei Wochen im Sommer, eine Wäsche zur Halbzeit: drei Waschsalons in Reichweite und der passende Ausflug dazu.",
+        keywords: [
+          "Waschsalon Albiez-Montrond",
+          "Waschsalon Saint-Jean-de-Maurienne",
+          "Waschsalon Saint-Sorlin-d'Arves",
+          "Waschsalon Maurienne",
+          "Wäsche waschen Bergurlaub",
+        ],
+      },
+      es: {
+        title: "Lavandería cerca de Albiez: dónde lavar la ropa en su estancia",
+        description:
+          "Sin lavadora en el apartamento: las lavanderías de Saint-Jean-de-Maurienne, una abierta 24 h, y la de Saint-Sorlin-d'Arves, para combinar con la compra o media jornada en el pueblo.",
+        metaDescription:
+          "Sin lavadora en el apartamento: lavanderías en Saint-Jean-de-Maurienne (abierta 24 h) y Saint-Sorlin-d'Arves, junto con la compra o una salida.",
+        excerpt:
+          "Dos semanas en verano, una colada a mitad de estancia: tres lavanderías a su alcance y la salida que va con cada una.",
+        keywords: [
+          "lavandería Albiez-Montrond",
+          "lavandería Saint-Jean-de-Maurienne",
+          "lavandería Saint-Sorlin-d'Arves",
+          "lavandería autoservicio Maurienne",
+          "colada vacaciones montaña",
+        ],
+      },
+      it: {
+        title: "Lavanderia vicino ad Albiez: dove fare il bucato in vacanza",
+        description:
+          "Niente lavatrice nell'appartamento: le lavanderie di Saint-Jean-de-Maurienne, una aperta 24 ore su 24, e quella di Saint-Sorlin-d'Arves, da abbinare alla spesa o a mezza giornata in paese.",
+        metaDescription:
+          "Niente lavatrice nell'appartamento: lavanderie a Saint-Jean-de-Maurienne (aperta 24 ore su 24) e Saint-Sorlin-d'Arves, con la spesa o un'uscita.",
+        excerpt:
+          "Due settimane d'estate, un bucato a metà soggiorno: tre lavanderie a portata di mano e l'uscita che va con ciascuna.",
+        keywords: [
+          "lavanderia Albiez-Montrond",
+          "lavanderia Saint-Jean-de-Maurienne",
+          "lavanderia Saint-Sorlin-d'Arves",
+          "lavanderia self-service Maurienne",
+          "bucato vacanze montagna",
+        ],
+      },
+    },
+  },
+  {
     // Née d'une question de voyageuse sur Airbnb (2026-12-11). Faits confirmés par l'hôte :
     // aucune prise à la résidence, la borne du Sherpa est pour les vélos.
     slug: "recharger-voiture-electrique-albiez",

@@ -720,6 +720,9 @@ export const en: Dictionary = {
       "Payment by card or bank transfer.",
       "Non-smoking flat.",
     ],
+    laundryText:
+      "There is no washing machine in the apartment: you start a load on your way back from the site or from work in the valley, and combine it with the food shopping.",
+    laundryLink: "Laundrettes near Albiez",
     limitsTitle: "What we do not offer",
     limitsText:
       "Neither the winter school holidays nor July and August: those go to holidaymakers, that is our trade and we do not bend it. We do not let single rooms or shares either — it is the whole flat, for one person or for a team that gets on.",
