@@ -456,11 +456,6 @@ export function ecrireRegistre(id: number, code: string, texte: string): Promise
 }
 
 /**
- * Le voyageur a-t-il pris le kit linge ? Seulement pour une réservation directe, où le kit est
- * une option du tunnel Beds24. Lu dans les lignes de facture **par leur libellé**, jamais par le
- * rang de l'upsell (le-dahu : il dépend de l'ordre dans l'interface).
- */
-/**
  * Lignes de facture d'une réservation (voie `lecture`, la seule qui voie la facture), fraîches :
  * récapitulatif des montants de la confirmation d'une réservation directe (2026-12-13).
  */
@@ -473,6 +468,11 @@ export async function factureReservation(id: number): Promise<NonNullable<Beds24
   return data[0]?.invoiceItems ?? [];
 }
 
+/**
+ * Le voyageur a-t-il pris le kit linge ? Seulement pour une réservation directe, où le kit est
+ * une option du tunnel Beds24. Lu dans les lignes de facture **par leur libellé**, jamais par le
+ * rang de l'upsell (le-dahu : il dépend de l'ordre dans l'interface).
+ */
 export async function kitLingePris(id: number): Promise<boolean> {
   const { data = [] } = await client.get<{ data: Beds24Booking[] }>("/bookings", {
     params: { id: String(id), includeInvoiceItems: "true" },

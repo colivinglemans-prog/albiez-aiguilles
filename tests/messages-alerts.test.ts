@@ -174,6 +174,30 @@ describe("alertes du cron : deux relevés, jamais répétées, retour en priorit
     expect(h.sendNtfy).toHaveBeenCalledTimes(1);
   });
 
+  it("manqué : jamais avant le passage en live (liveSince dans Upstash), une seule fois après", async () => {
+    const manque = (dueAt: string) => passage({ plan: [{ bookingId: 3, templateId: "avant-arrivee", state: { kind: "missed", dueAt } }] });
+    // Échéance antérieure au passage en live : la bascule n'alerte pas.
+    h.runCron.mockResolvedValue(manque("2020-01-01T09:00:00Z"));
+    await cron(cronRequest());
+    expect(h.sendNtfy).not.toHaveBeenCalled();
+    expect(Object.keys(JSON.parse(h.store.data.get("albiez:messages:live-since") ?? "{}")).sort()).toEqual(["avant-arrivee", "code-boite", "confirmation"]);
+    // Échéance postérieure : une alerte, puis plus rien.
+    h.runCron.mockResolvedValue(manque("2099-01-09T09:00:00Z"));
+    await cron(cronRequest());
+    await cron(cronRequest());
+    expect(h.sendNtfy).toHaveBeenCalledTimes(1);
+    expect(String((h.sendNtfy.mock.calls[0] as unknown as [string])[0])).toContain("#3");
+  });
+
+  it("confirmation d'une directe en attente du paiement : aucune alerte", async () => {
+    h.runCron.mockResolvedValue(passage({ results: [{ bookingId: 7, templateId: "confirmation", outcome: "blocked", reason: "awaiting-payment" }] }));
+    await cron(cronRequest());
+    await cron(cronRequest());
+    h.kv.on = false;
+    await cron(cronRequest());
+    expect(h.sendNtfy).not.toHaveBeenCalled();
+  });
+
   it("le webhook ne compte pas comme un relevé : il n'alerte jamais sur un passage", async () => {
     h.runCron.mockResolvedValue(passage({ aborted: plafond }));
     await webhook(webhookRequest());

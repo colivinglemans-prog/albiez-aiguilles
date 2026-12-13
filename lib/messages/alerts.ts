@@ -30,7 +30,13 @@ export interface PassContext {
 /** Instant du passage en `live` de chaque modèle (`nextLiveSince` du socle), dans Upstash. */
 const LIVE_SINCE_KEY = "albiez:messages:live-since";
 
-async function liveSince(modes: PassContext["modes"], now: Date): Promise<Record<string, string>> {
+/**
+ * Tient `liveSince` dans Upstash et le rend. À appeler aussi, avec des modes vides, quand le cron
+ * s'arrête avant le passage (coupure générale, rien en réel ni en test) : sinon l'ancienne date
+ * survivrait à la période coupée, et la remise en `live` alerterait sur tout ce qui n'est pas
+ * parti pendant ce temps.
+ */
+export async function tenirLiveSince(modes: PassContext["modes"], now: Date): Promise<Record<string, string>> {
   if (!hasKv()) return {};
   const kv = kvStore();
   let prev: Record<string, string> = {};
@@ -97,8 +103,6 @@ export function constatsSuivis(pass: CronPass): TrackedAlert[] {
   return pass.results.filter(estRejoue).map((r) => ({ id: `failed:${r.bookingId}:${r.templateId}:${r.reason}`, priority: 4, line: ligne(r) }));
 }
 
-
-
 /**
  * À appeler à **chaque** passage réel du cron (jamais au webhook, dont les passages s'intercalent
  * et casseraient la règle des deux relevés ; le cron revoit tout ce qu'il a vu dix minutes plus
@@ -121,7 +125,7 @@ export async function signalerPassage(memory: AlertMemory, pass: CronPass, ctx: 
     .catch((e) => console.error(`[messages-voyageurs] alerte : ${e instanceof Error ? e.name : "erreur"}`));
 
   const lines: string[] = [];
-  const since = await liveSince(ctx.modes, ctx.now).catch(() => ({}) as Record<string, string>);
+  const since = await tenirLiveSince(ctx.modes, ctx.now).catch(() => ({}) as Record<string, string>);
   // Mémoire jusqu'à la fin du séjour : une alerte n'est jamais répétée (règle de l'hôte).
   for (const i of incidents(pass, ctx, since)) if (await memory.firstTime(i.key, i.ttlSeconds)) lines.push(i.line);
   if (lines.length) {

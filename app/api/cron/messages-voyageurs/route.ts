@@ -3,7 +3,7 @@ import { verifyCronAuth } from "@sejour/socle/lib/cron-auth";
 import { sendNtfy } from "@sejour/socle/lib/ntfy";
 import { modes, runCron } from "@/lib/messages/engine";
 import { TEMPLATES } from "@/lib/messages/templates";
-import { signalerPassage } from "@/lib/messages/alerts";
+import { signalerPassage, tenirLiveSince } from "@/lib/messages/alerts";
 import { alertMemory } from "@/lib/alert-memory";
 import { beat } from "@/lib/heartbeat";
 
@@ -23,8 +23,10 @@ import { beat } from "@/lib/heartbeat";
  *   qui le trouve pris répond 200 `{ ok: true, locked: true }`, sans alerte — l'autre fait le travail ;
  * - la **règle des deux relevés** pour le plafond dépassé et les échecs rejoués au passage suivant
  *   (`lib/messages/alerts.ts`) : alerte au 2e passage de suite, jamais répétée, retour en
- *   priorité 1. Les échecs après la trace (jamais rejoués), les blocages et les orphelins partent
- *   une fois, puis au plus toutes les 6 h.
+ *   priorité 1 ;
+ * - l'alerte « message non envoyé » (`undeliveredFindings`, socle v4.5.0) : manqué, jamais
+ *   livrable, bloqué, code pas prêt le jour de l'arrivée, échec après la trace, orphelin — une
+ *   seule fois jusqu'à la fin du séjour, en un seul ntfy par passage ; `liveSince` dans Upstash.
  *
  * **Sans Upstash** (local, ou KV débranché) : pas de verrou, et l'ancien comportement d'alerte —
  * plafond et échecs à chaque passage, blocages et orphelins au premier passage de chaque heure.
@@ -45,11 +47,14 @@ export async function GET(request: NextRequest) {
   }
   const { killSwitch, modes: m } = modes();
   if (killSwitch) {
+    // Rien n'est en réel pendant la coupure : `liveSince` repart à la remise en route.
+    await tenirLiveSince({}, new Date()).catch(() => undefined);
     await beat("messages-voyageurs", "ok");
     return NextResponse.json({ ok: true, disabled: true });
   }
   if (!Object.values(m).some((x) => x === "live" || x === "test")) {
     // Rien en réel ni en test : inutile de dépenser des crédits Beds24, l'écran de suivi calcule le plan lui-même.
+    await tenirLiveSince({}, new Date()).catch(() => undefined);
     await beat("messages-voyageurs", "ok");
     return NextResponse.json({ ok: true, live: 0 });
   }
@@ -64,7 +69,8 @@ export async function GET(request: NextRequest) {
     }
     const result = pass.value;
     const failed = result.results.filter((r) => r.outcome === "failed");
-    const blocked = result.results.filter((r) => r.outcome === "blocked");
+    // `awaiting-payment` : confirmation d'une directe qui attend le paiement (2 h au plus), état prévu.
+    const blocked = result.results.filter((r) => r.outcome === "blocked" && r.reason !== "awaiting-payment");
     if (memory) {
       await signalerPassage(memory, result, { templates: TEMPLATES, modes: m, now: new Date() });
     } else if (result.aborted) {
