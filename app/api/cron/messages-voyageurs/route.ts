@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyCronAuth } from "@sejour/socle/lib/cron-auth";
 import { sendNtfy } from "@sejour/socle/lib/ntfy";
 import { modes, runCron } from "@/lib/messages/engine";
+import { TEMPLATES } from "@/lib/messages/templates";
 import { signalerPassage } from "@/lib/messages/alerts";
 import { alertMemory } from "@/lib/alert-memory";
 import { beat } from "@/lib/heartbeat";
@@ -65,7 +66,7 @@ export async function GET(request: NextRequest) {
     const failed = result.results.filter((r) => r.outcome === "failed");
     const blocked = result.results.filter((r) => r.outcome === "blocked");
     if (memory) {
-      await signalerPassage(memory, result);
+      await signalerPassage(memory, result, { templates: TEMPLATES, modes: m, now: new Date() });
     } else if (result.aborted) {
       await sendNtfy(`${result.aborted.due} messages dus pour un plafond de ${result.aborted.cap} : rien n'est parti. À vérifier dans le dashboard.`, {
         title: "Albiez — messages voyageurs bloqués",

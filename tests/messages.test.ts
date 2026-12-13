@@ -132,3 +132,25 @@ describe("réservations lointaines (2026-11-21)", () => {
     expect(mergeBookings([{ id: 1, v: "a" }], [{ id: 1, v: "b" }, { id: 2, v: "b" }])).toEqual([{ id: 1, v: "a" }, { id: 2, v: "b" }]);
   });
 });
+
+describe("tout en réel (2026-12-13)", () => {
+  it("le « Avant l'arrivée » programmé sur Airbnb est reconnu comme envoyé (texte du fil, chiffres masqués)", async () => {
+    const { ledgerFromThread } = await import("@sejour/socle/lib/guest-messaging/ledger");
+    const message = "Bonjour Test,\n\nNous sommes ravis de vous accueillir le 19 déc. 2026 dans notre appartement !\nMalgrès que nous soyons Superhôte, n'hésitez pas à nous faire des retours positif ou négatif";
+    expect(ledgerFromThread([{ source: "host", time: "2026-12-12T09:03:33Z", message }], TEMPLATES).map((e) => e.templateId)).toEqual(["avant-arrivee"]);
+    // Un simple mot de bienvenue ne compte pas.
+    expect(ledgerFromThread([{ source: "host", time: "2026-12-12T09:03:33Z", message: "Nous sommes ravis de vous accueillir !" }], TEMPLATES)).toEqual([]);
+  });
+
+  it("la confirmation d'une directe montre les montants, et « reste » seulement après un paiement", () => {
+    const conf = TEMPLATES.find((t) => t.id === "confirmation")!;
+    const base = { arrivee: "samedi 19 décembre", depart: "samedi 26 décembre", nuits: "7", adultes: "2", adresse: "Rue Exemple", guide: "https://exemple.fr/g", telephone: "+33 0", whatsapp: "https://wa.me/0", kitAbsent: "1", prixKit: "15 €" };
+    const sansPaiement = renderMessage(conf, { channel: "Direct", locale: "fr" }, { ...base, montantTotal: "980,00 €" }).text;
+    expect(sansPaiement).toContain("Montant total : 980,00 €");
+    expect(sansPaiement).not.toContain("Reste à régler");
+    const paye = renderMessage(conf, { channel: "Direct", locale: "fr" }, { ...base, montantTotal: "980,00 €", montantPaye: "294,00 €", montantReste: "686,00 €" }).text;
+    expect(paye).toContain("Déjà réglé : 294,00 €");
+    expect(paye).toContain("Reste à régler : 686,00 €");
+    expect(renderMessage(conf, { channel: "Airbnb", locale: "fr" }, base).text).not.toContain("Montant total");
+  });
+});

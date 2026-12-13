@@ -18,10 +18,11 @@ import {
   type GuestMessagesReport,
   type TemplateMode,
 } from "@sejour/socle/lib/guest-messaging/overview";
+import { paymentSummary } from "@sejour/socle/lib/guest-messaging/alerts";
 import type { Vars } from "@sejour/socle/lib/guest-messaging/render";
 import { addDays, isLateBooking, nightsOf, planByMode } from "@sejour/socle/lib/guest-messaging/schedule";
 import { createSmtpTransport, smtpConfigFrom, testRecipientFrom } from "@sejour/socle/lib/guest-messaging/smtp";
-import type { MessageTemplate, MessagingBooking } from "@sejour/socle/lib/guest-messaging/types";
+import type { MessageTemplate, MessagingBooking, PlannedMessage } from "@sejour/socle/lib/guest-messaging/types";
 import { todayParis } from "@sejour/socle/lib/time";
 import {
   creditsBeds24,
@@ -33,6 +34,7 @@ import {
   reservationMessagerie,
   reservationsCreeesDepuis,
   reservationsMessagerie,
+  factureReservation,
 } from "@/lib/beds24";
 import { urlGuideArrivee } from "@/lib/partage-voyageur";
 import { PROPERTY, SITE_URL } from "@/lib/property";
@@ -157,6 +159,7 @@ async function reload(id: number): Promise<Row | null> {
 /** Valeurs des variables, en clair. Ne sortent que vers Beds24, le SMTP, ou `buildPreview` (masquées). */
 async function variables(b: Row, t: MessageTemplate): Promise<Vars> {
   const vars: Record<string, string | undefined> = {
+    ...(t.id === "confirmation" && b.channel === "Direct" ? await montants(b) : {}),
     prenom: b.firstName,
     guideArrivee: urlGuideArrivee(b.locale),
     // Ancres stables du guide (#reserver, #preparer, #sur-place) : la confirmation pointe vers
@@ -238,14 +241,47 @@ function formatPhone(e164: string): string {
   return m ? `+33 ${m.slice(1).join(" ")}` : e164;
 }
 
+/** Délai maximal d'attente du paiement avant d'envoyer la confirmation d'une directe sans « déjà réglé ». */
+const PAYMENT_WAIT_MS = 2 * 3_600_000;
+
+/** Récapitulatif de facture d'une directe, dans la langue du voyageur ; vide si la facture ne se lit pas. */
+async function montants(b: Row): Promise<Record<string, string | undefined>> {
+  try {
+    const sum = paymentSummary(await factureReservation(b.id));
+    if (sum.total <= 0) return {};
+    const eur = (n: number) => new Intl.NumberFormat(b.locale === "en" ? "en-GB" : b.locale, { style: "currency", currency: "EUR" }).format(n);
+    return {
+      montantTotal: eur(sum.total),
+      ...(sum.hasPayment ? { montantPaye: eur(sum.paid), montantReste: eur(sum.due) } : {}),
+    };
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Confirmation d'une directe : on attend que le paiement Stripe soit inscrit (décision de l'hôte du
+ * 2026-12-13), au plus 2 h après la création ; sans date de création lisible, on n'attend pas.
+ */
+async function awaitingPayment(b: MessagingBooking): Promise<boolean> {
+  const created = b.bookingTime && /(Z|[+-]\d{2}:?\d{2})$/.test(b.bookingTime) ? Date.parse(b.bookingTime) : NaN;
+  if (Number.isNaN(created) || Date.now() - created > PAYMENT_WAIT_MS) return false;
+  try {
+    return !paymentSummary(await factureReservation(b.id)).hasPayment;
+  } catch {
+    return false;
+  }
+}
+
 function deps(): DispatchDeps {
   const smtp = smtpConfigFrom(process.env);
   const testTo = testRecipientFrom(process.env);
   return {
     reload,
     variables: (b, t) => variables(b as Row, t),
-    async ready(_b, t) {
+    async ready(b, t) {
       if (t.variables.includes("code") && !process.env.ALBIEZ_CODE_BOITE_A_CLES?.trim()) return { ok: false, reason: "no-access-code" };
+      if (t.id === "confirmation" && b.channel === "Direct" && (await awaitingPayment(b))) return { ok: false, reason: "awaiting-payment" };
       return { ok: true };
     },
     reserve: (b, t, e) => ecrireRegistre(b.id, ledgerCode(t.id, "pending"), ledgerText({ ...e, version: t.version })),
@@ -283,7 +319,9 @@ export async function preview(bookingId: number, templateId: string): Promise<Gu
 }
 
 /** Passage du cron. */
-export async function runCron(now = new Date()): Promise<DispatchResult & { planned: number; orphans: { bookingId: number; templateId: string }[] }> {
+export async function runCron(
+  now = new Date(),
+): Promise<DispatchResult & { planned: number; orphans: { bookingId: number; templateId: string }[]; plan: PlannedMessage[]; bookings: MessagingBooking[] }> {
   const rows = await loadRows();
   const { modes: m } = modes();
   const plan = planByMode(rows, TEMPLATES, now, m);
@@ -293,6 +331,9 @@ export async function runCron(now = new Date()): Promise<DispatchResult & { plan
     planned: plan.filter((p) => p.state.kind === "due").length,
     // Envois commencés jamais confirmés : jamais renvoyés, signalés à l'hôte.
     orphans: plan.filter((p) => p.state.kind === "orphan" && m[p.templateId] === "live").map(({ bookingId, templateId }) => ({ bookingId, templateId })),
+    // Pour l'alerte « message non envoyé » (`undeliveredFindings`), calculée par la route du cron.
+    plan,
+    bookings: rows,
   };
 }
 

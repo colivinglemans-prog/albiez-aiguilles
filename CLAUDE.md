@@ -2382,6 +2382,16 @@ paiement) : décision de l'hôte, à rouvrir après une saison.
   l'historique des envois faits à la main. ⚠️ Une empreinte trop large fait passer un message
   pour envoyé : « code de la boite a clef » seul reconnaissait « je vous transmettrai le code…
   plus tard ».
+- **Tout en réel (décision du 2026-12-13, plan relu par Fable)** : tous les modèles d'Albiez passent en
+  `live` ; les 4 messages programmés Airbnb et les confirmations Beds24 617008 / 625162 sont coupés.
+  La confirmation d'une **directe** attend que le paiement soit inscrit (`awaiting-payment`, 2 h
+  au plus) et porte un récapitulatif `montantTotal` / `montantPaye` / `montantReste` lu dans la
+  facture (`factureReservation`, voie `lecture`). Le « Avant l'arrivée » Airbnb est reconnu dans le fil
+  (empreinte « malgres que nous soyons superhote »).
+- **Alerte « message non envoyé »** (`undeliveredFindings`, socle v4.5.0) : manqué (après le passage en
+  live, `albiez:messages:live-since` dans Upstash), jamais livrable, bloqué, code pas prêt le jour
+  de l'arrivée, échec définitif, orphelin — une seule fois jusqu'à la fin du séjour, un seul ntfy
+  par passage, cron seulement. Les échecs rejoués gardent la règle des deux relevés.
 - **Modes** : `MESSAGES_MODES=avant-arrivee:test,code-boite:test,bien-installe:test,depart:test`
   — **ombre par défaut** (l'écran montre ce qui partirait, rien ne part) ; `MESSAGES_KILL_SWITCH=1`
   coupe tout. **`test`** (étape voulue par l'hôte avant de remplacer quoi que ce soit) : au moment

@@ -36,7 +36,7 @@ vi.mock("@/lib/kv", () => ({ hasKv: () => h.kv.on, kvStore: () => h.store }));
 vi.mock("@/lib/heartbeat", () => ({ beat: h.beat }));
 vi.mock("@sejour/socle/lib/ntfy", () => ({ sendNtfy: h.sendNtfy }));
 vi.mock("@/lib/messages/engine", () => ({
-  modes: () => ({ killSwitch: false, modes: { confirmation: "live", "avant-arrivee": "live" }, display: {} }),
+  modes: () => ({ killSwitch: false, modes: { confirmation: "live", "avant-arrivee": "live", "code-boite": "live" }, display: {} }),
   runCron: h.runCron,
 }));
 
@@ -47,9 +47,13 @@ const cronRequest = () => new NextRequest("https://exemple.invalid/api/cron/mess
 const webhookRequest = (secret = "webhook-factice", ua = "Booking Notifier") =>
   new NextRequest("https://exemple.invalid/api/webhooks/beds24", { method: "POST", headers: { "x-webhook-secret": secret, "user-agent": ua } });
 
-const passage = (over: Partial<{ aborted: { reason: "cap"; due: number; cap: number }; results: unknown[]; orphans: unknown[] }> = {}) => ({
+// Séjours fictifs à venir : l'alerte « message non envoyé » ne regarde que les séjours à venir ou en cours.
+const sejour = (id: number) => ({ id, status: "confirmed", channel: "Airbnb", arrival: "2099-01-10", departure: "2099-01-17", locale: "fr", localeSource: "beds24", infoCodes: [], ledger: [] });
+const passage = (over: Partial<{ aborted: { reason: "cap"; due: number; cap: number }; results: unknown[]; orphans: unknown[]; plan: unknown[] }> = {}) => ({
   results: [],
   orphans: [],
+  plan: [],
+  bookings: [sejour(3), sejour(7), sejour(42)],
   planned: 0,
   ...over,
 });
@@ -156,7 +160,7 @@ describe("alertes du cron : deux relevés, jamais répétées, retour en priorit
     h.runCron
       .mockResolvedValueOnce(passage({ results: [{ bookingId: 7, templateId: "confirmation", outcome: "failed", reason: "send" }] }))
       // Au passage suivant, le même message est devenu orphelin : même incident, pas de second message.
-      .mockResolvedValue(passage({ orphans: [{ bookingId: 7, templateId: "confirmation" }] }));
+      .mockResolvedValue(passage({ orphans: [{ bookingId: 7, templateId: "confirmation" }], plan: [{ bookingId: 7, templateId: "confirmation", state: { kind: "orphan", at: "2099-01-01T10:00:00Z" } }] }));
     await cron(cronRequest());
     expect(h.sendNtfy).toHaveBeenCalledTimes(1);
     await cron(cronRequest());

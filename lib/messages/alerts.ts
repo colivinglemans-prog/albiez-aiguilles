@@ -1,5 +1,8 @@
 import type { AlertMemory, TrackedAlert } from "@sejour/socle/lib/alert-memory";
+import { nextLiveSince, undeliveredFindings } from "@sejour/socle/lib/guest-messaging/alerts";
 import type { DispatchItemResult, DispatchResult } from "@sejour/socle/lib/guest-messaging/dispatch";
+import type { MessageTemplate, MessagingBooking, PlannedMessage, TemplateMode } from "@sejour/socle/lib/guest-messaging/types";
+import { hasKv, kvStore } from "@/lib/kv";
 import { sendNtfy } from "@sejour/socle/lib/ntfy";
 
 /**
@@ -11,7 +14,52 @@ import { sendNtfy } from "@sejour/socle/lib/ntfy";
  */
 
 /** Passage du cron tel que le rend `runCron()`. */
-export type CronPass = DispatchResult & { orphans: { bookingId: number; templateId: string }[] };
+export type CronPass = DispatchResult & {
+  orphans: { bookingId: number; templateId: string }[];
+  plan: PlannedMessage[];
+  bookings: MessagingBooking[];
+};
+
+/** Contexte du passage pour l'alerte « message non envoyé » : modèles et modes effectifs. */
+export interface PassContext {
+  templates: readonly MessageTemplate[];
+  modes: Readonly<Record<string, TemplateMode>>;
+  now: Date;
+}
+
+/** Instant du passage en `live` de chaque modèle (`nextLiveSince` du socle), dans Upstash. */
+const LIVE_SINCE_KEY = "albiez:messages:live-since";
+
+async function liveSince(modes: PassContext["modes"], now: Date): Promise<Record<string, string>> {
+  if (!hasKv()) return {};
+  const kv = kvStore();
+  let prev: Record<string, string> = {};
+  try {
+    prev = JSON.parse((await kv.get(LIVE_SINCE_KEY)) ?? "{}") as Record<string, string>;
+  } catch {
+    prev = {};
+  }
+  const next = nextLiveSince(prev, modes, now);
+  if (JSON.stringify(next) !== JSON.stringify(prev)) await kv.set(LIVE_SINCE_KEY, JSON.stringify(next));
+  return next;
+}
+
+/**
+ * Constats « message non envoyé » du passage (`undeliveredFindings`, socle v4.5.0, 2026-12-13) :
+ * manqué, jamais livrable, bloqué, code pas prêt le jour de l'arrivée, échec définitif, orphelin.
+ * Les échecs rejoués restent à la règle des deux relevés (`constatsSuivis`). Un échec après la
+ * trace et l'orphelin qu'il devient partagent la même clé : un seul message pour un seul incident.
+ */
+export function incidents(pass: CronPass, ctx: PassContext, since: Record<string, string>): { key: string; line: string; ttlSeconds: number }[] {
+  if (pass.aborted) return [];
+  return undeliveredFindings({ bookings: pass.bookings, templates: ctx.templates, plan: pass.plan, results: pass.results, modes: ctx.modes, liveSince: since, now: ctx.now })
+    .filter((f) => !(f.kind === "failed" && REJOUES.has(f.key.split(":")[3] ?? "")))
+    .map((f) => ({
+      key: f.kind === "failed" || f.kind === "orphan" ? `messages:${f.bookingId}:${f.templateId}:incident` : `messages:${f.key}`,
+      line: f.line,
+      ttlSeconds: f.ttlSeconds,
+    }));
+}
 
 /** Scope de l'état d'alerte (`albiez:alert:messages`). */
 export const MESSAGES_ALERT_SCOPE = "messages";
@@ -49,33 +97,14 @@ export function constatsSuivis(pass: CronPass): TrackedAlert[] {
   return pass.results.filter(estRejoue).map((r) => ({ id: `failed:${r.bookingId}:${r.templateId}:${r.reason}`, priority: 4, line: ligne(r) }));
 }
 
-/** Incidents ponctuels : échec après la trace, blocage, orphelin. Clé d'anti-doublon et ligne. */
-export function incidents(pass: CronPass): { key: string; line: string }[] {
-  if (pass.aborted) return [];
-  const definitifs = pass.results.filter((r) => r.outcome === "failed" && !estRejoue(r));
-  const bloques = pass.results.filter((r) => r.outcome === "blocked");
-  return [
-    // Même clé pour l'échec après la trace et l'orphelin qu'il devient au passage suivant : un
-    // seul message pour un seul incident.
-    ...definitifs.map((r) => ({ key: `messages:${r.bookingId}:${r.templateId}:incident`, line: ligne(r) })),
-    ...bloques.map((r) => ({ key: `messages:${r.bookingId}:${r.templateId}:${r.reason ?? "?"}`, line: ligne(r) })),
-    // Un envoi commencé et jamais confirmé : à vérifier dans le fil, il ne sera pas renvoyé.
-    ...pass.orphans.map((o) => ({
-      key: `messages:${o.bookingId}:${o.templateId}:incident`,
-      line: `#${o.bookingId} ${o.templateId} : envoi à vérifier (jamais confirmé)`,
-    })),
-  ];
-}
 
-/** Rappel d'un même incident au plus toutes les 6 h (blocage durable : code de boîte non posé…). */
-export const INCIDENT_TTL_SECONDS = 6 * 3600;
 
 /**
  * À appeler à **chaque** passage réel du cron (jamais au webhook, dont les passages s'intercalent
  * et casseraient la règle des deux relevés ; le cron revoit tout ce qu'il a vu dix minutes plus
  * tard). Ne lève pas : une alerte ratée est journalisée, le passage reste un succès.
  */
-export async function signalerPassage(memory: AlertMemory, pass: CronPass): Promise<void> {
+export async function signalerPassage(memory: AlertMemory, pass: CronPass, ctx: PassContext): Promise<void> {
   await memory
     .report(
       MESSAGES_ALERT_SCOPE,
@@ -92,7 +121,9 @@ export async function signalerPassage(memory: AlertMemory, pass: CronPass): Prom
     .catch((e) => console.error(`[messages-voyageurs] alerte : ${e instanceof Error ? e.name : "erreur"}`));
 
   const lines: string[] = [];
-  for (const i of incidents(pass)) if (await memory.firstTime(i.key, INCIDENT_TTL_SECONDS)) lines.push(i.line);
+  const since = await liveSince(ctx.modes, ctx.now).catch(() => ({}) as Record<string, string>);
+  // Mémoire jusqu'à la fin du séjour : une alerte n'est jamais répétée (règle de l'hôte).
+  for (const i of incidents(pass, ctx, since)) if (await memory.firstTime(i.key, i.ttlSeconds)) lines.push(i.line);
   if (lines.length) {
     await sendNtfy(lines.join("\n"), { title: "Albiez — message voyageur non envoyé", priority: 4, tags: ["warning"] }).catch((e) =>
       console.error(`[messages-voyageurs] alerte : ${e instanceof Error ? e.name : "erreur"}`),

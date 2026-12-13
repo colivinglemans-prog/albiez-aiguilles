@@ -50,13 +50,13 @@ export const LATE_BOOKING_HOURS = 48;
 const confirmation: MessageTemplate = {
   id: "confirmation",
   label: "Confirmation de réservation",
-  version: 1,
+  version: 2,
   trigger: { anchor: "booked", delayMinutes: 0 },
   late: { mode: "skip", graceHours: 24 },
   onAnchorChange: "ignore",
   variables: ["arrivee", "depart", "nuits", "adultes", "adresse", "guide", "telephone", "whatsapp"],
-  optionalVariables: ["prenom", "enfants", "kitInclus", "kitAbsent", "prixKit", "viaAirbnb", "ski"],
-  previewVisible: ["prenom", "arrivee", "depart", "nuits", "adultes", "enfants", "adresse", "guide", "telephone", "whatsapp", "kitInclus", "kitAbsent", "prixKit", "viaAirbnb", "ski"],
+  optionalVariables: ["prenom", "enfants", "kitInclus", "kitAbsent", "prixKit", "viaAirbnb", "ski", "montantTotal", "montantPaye", "montantReste"],
+  previewVisible: ["prenom", "arrivee", "depart", "nuits", "adultes", "enfants", "adresse", "guide", "telephone", "whatsapp", "kitInclus", "kitAbsent", "prixKit", "viaAirbnb", "ski", "montantTotal", "montantPaye", "montantReste"],
   subject: {
     fr: "Votre séjour à Albiez est confirmé",
     en: "Your stay in Albiez is confirmed",
@@ -73,7 +73,10 @@ Arrivée : {{arrivee}}, à partir de 16h
 Départ : {{depart}}, avant 10h
 Nuits : {{nuits}}
 Adultes : {{adultes}}{{#enfants}}
-Enfants : {{enfants}}{{/enfants}}
+Enfants : {{enfants}}{{/enfants}}{{#montantTotal}}
+Montant total : {{montantTotal}}{{#montantPaye}}
+Déjà réglé : {{montantPaye}}{{#montantReste}}
+Reste à régler : {{montantReste}}{{/montantReste}}{{/montantPaye}}{{/montantTotal}}
 
 CE QUI EST INCLUS
 Le ménage de fin de séjour (hors cuisine et vaisselle, qui restent à votre charge), les couettes et les oreillers.
@@ -107,7 +110,10 @@ Arrival: {{arrivee}}, from 4 pm
 Departure: {{depart}}, before 10 am
 Nights: {{nuits}}
 Adults: {{adultes}}{{#enfants}}
-Children: {{enfants}}{{/enfants}}
+Children: {{enfants}}{{/enfants}}{{#montantTotal}}
+Total amount: {{montantTotal}}{{#montantPaye}}
+Already paid: {{montantPaye}}{{#montantReste}}
+Balance due: {{montantReste}}{{/montantReste}}{{/montantPaye}}{{/montantTotal}}
 
 WHAT IS INCLUDED
 End-of-stay cleaning (excluding the kitchen and washing-up, which are left to you), duvets and pillows.
@@ -141,7 +147,10 @@ Ankunft: {{arrivee}}, ab 16 Uhr
 Abreise: {{depart}}, bis 10 Uhr
 Nächte: {{nuits}}
 Erwachsene: {{adultes}}{{#enfants}}
-Kinder: {{enfants}}{{/enfants}}
+Kinder: {{enfants}}{{/enfants}}{{#montantTotal}}
+Gesamtbetrag: {{montantTotal}}{{#montantPaye}}
+Bereits bezahlt: {{montantPaye}}{{#montantReste}}
+Noch zu zahlen: {{montantReste}}{{/montantReste}}{{/montantPaye}}{{/montantTotal}}
 
 WAS ENTHALTEN IST
 Die Endreinigung (ausgenommen Küche und Geschirr, die Ihnen obliegen), Bettdecken und Kopfkissen.
@@ -175,7 +184,10 @@ Llegada: {{arrivee}}, a partir de las 16:00
 Salida: {{depart}}, antes de las 10:00
 Noches: {{nuits}}
 Adultos: {{adultes}}{{#enfants}}
-Niños: {{enfants}}{{/enfants}}
+Niños: {{enfants}}{{/enfants}}{{#montantTotal}}
+Importe total: {{montantTotal}}{{#montantPaye}}
+Ya pagado: {{montantPaye}}{{#montantReste}}
+Pendiente de pago: {{montantReste}}{{/montantReste}}{{/montantPaye}}{{/montantTotal}}
 
 LO QUE ESTÁ INCLUIDO
 La limpieza final (excepto la cocina y la vajilla, que quedan a su cargo), los edredones y las almohadas.
@@ -209,7 +221,10 @@ Arrivo: {{arrivee}}, dalle 16:00
 Partenza: {{depart}}, entro le 10:00
 Notti: {{nuits}}
 Adulti: {{adultes}}{{#enfants}}
-Bambini: {{enfants}}{{/enfants}}
+Bambini: {{enfants}}{{/enfants}}{{#montantTotal}}
+Importo totale: {{montantTotal}}{{#montantPaye}}
+Già pagato: {{montantPaye}}{{#montantReste}}
+Da pagare: {{montantReste}}{{/montantReste}}{{/montantPaye}}{{/montantTotal}}
 
 COSA È INCLUSO
 Le pulizie finali (escluse cucina e stoviglie, che restano a vostro carico), piumoni e cuscini.
@@ -430,7 +445,9 @@ Una domanda? Rispondete a questo messaggio o scriveteci su WhatsApp: {{telephone
 A presto,
 Alexandre`,
   },
-  fingerprints: ["le code de la boite a cles vous sera envoye le matin", "the key box code will be sent to you on the morning"],
+  // Le message programmé sur Airbnb (« Nous sommes ravis de vous accueillir… Malgrès que nous
+  // soyons Superhôte… ») arrive dans le fil Beds24 : relevé le 13/12 sur la réservation d'Audrey.
+  fingerprints: ["malgres que nous soyons superhote", "le code de la boite a cles vous sera envoye le matin", "the key box code will be sent to you on the morning"],
 };
 
 const codeBoite: MessageTemplate = {
