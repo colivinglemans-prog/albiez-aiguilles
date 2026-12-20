@@ -34,6 +34,12 @@ export const EVENTS: LocalEvent[] = [
     commune: "Albiez-Montrond",
     confirmed: true,
     url: "http://www.maurienne-tourisme.com/fetes_et_manifestations/le-before-du-reveillon-spectacle-de-feu-soiree-musicale-et-feu-d-artifice-6920828/",
+    // « Tarifs Gratuit. » sur la même fiche (relevé le 2026-12-20, Search Console). Pas d'`organizer` :
+    // la fiche ne dit pas qui organise ; pas de `performer` : aucune compagnie ni aucun groupe nommé.
+    tickets: {
+      url: "http://www.maurienne-tourisme.com/fetes_et_manifestations/le-before-du-reveillon-spectacle-de-feu-soiree-musicale-et-feu-d-artifice-6920828/",
+      price: { amount: 0, currency: "EUR" },
+    },
   },
   {
     key: "charoc",

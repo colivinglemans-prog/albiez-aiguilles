@@ -175,8 +175,10 @@ sautés, **3 KO connus**, tous des textes publiés à reprendre et non des panne
 | `.github/workflows/surveillance.yml` | :45 chaque heure (`vital`), 06:45 Paris (`full`), manuel | Appelle `deploy-checks.yml` du socle. |
 | `.github/workflows/post-deploy.yml` | `deployment_status` réussi | `full` sur le domaine en production, sur l'URL du déploiement en preview ; alerte en production seulement. `BEDS24_MONITOR_TOKEN` transmis **en production seulement** depuis le 2026-12-11 (une preview contrôlée en même temps épuisait le quota Beds24 de 5 min : fausses alertes n° 21 et 22). |
 
-Le workflow du socle est appelé **par SHA** (`f5165f9…` = v4.2.0, inchangé jusqu'à v4.4.0 que le paquet épingle depuis le 2026-12-12, dans `surveillance.yml` et
-`post-deploy.yml` ; règle des deux relevés `DEPLOY_CONFIRM_AFTER: "2"`, entrée `environment`
+Le workflow du socle est appelé **par SHA** : `634e913…` = v4.6.0 dans `surveillance.yml` depuis le 2026-12-20, avec
+`confirm_run_status: true` (un premier échec non confirmé laisse le run vert, plus d'e-mail GitHub ; ntfy et issue
+inchangés) ; `f5165f9…` = v4.2.0 dans `post-deploy.yml`, qui reste rouge dès le premier échec
+(règle des deux relevés `DEPLOY_CONFIRM_AFTER: "2"`, entrée `environment`
 branchée dans `post-deploy.yml` : hors production, `calendar.matchesBeds24` est sauté), jamais par tag : à changer en même temps que la ligne du socle dans
 `package.json`. `permissions: {}` au niveau du
 workflow, `contents: read`, `issues: write`, `actions: read` au niveau du job appelant. Le

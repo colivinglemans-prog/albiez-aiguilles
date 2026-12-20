@@ -2,7 +2,7 @@
 #
 # Le moteur et le workflow sont ceux du socle (`deploy-checks.yml`), appelés **par SHA** :
 # un tag ou une branche se déplace, et un commit poussé dans le socle s'exécuterait avec les
-# secrets de ce dépôt. SHA = socle v4.2.0 (`f5165f9…`). À changer en même temps que la ligne du
+# secrets de ce dépôt. SHA = socle v4.6.0 (`634e913…`). À changer en même temps que la ligne du
 # socle dans `package.json`.
 #
 # Depuis v4.2.0, le workflow du socle applique la règle des deux relevés (`DEPLOY_CONFIRM_AFTER:
@@ -89,13 +89,16 @@ jobs:
       contents: read
       issues: write
       actions: read
-    uses: colivinglemans-prog/sejour-socle/.github/workflows/deploy-checks.yml@f5165f9da751b2c38ddd71accc1a3d60e9e01b60 # v4.2.0
+    uses: colivinglemans-prog/sejour-socle/.github/workflows/deploy-checks.yml@634e913ebf8737753a953c9f4cb9279b4f4d6bf7 # v4.6.0
     with:
       site_name: Albiez
       level: ${{ needs.plan.outputs.level }}
       base_url: ${{ inputs.base_url || '' }}
       # « La surveillance a sauté » : vérifié par le passage quotidien seulement.
       max_green_age_hours: ${{ needs.plan.outputs.level == 'full' && 26 || 0 }}
+      # Run vert sur un premier échec non confirmé (socle v4.6.0) : GitHub n'envoie plus d'e-mail
+      # pour un contrôle qui repasse au vert au passage suivant. Jamais dans post-deploy.yml.
+      confirm_run_status: true
     secrets:
       BEDS24_MONITOR_TOKEN: ${{ secrets.BEDS24_MONITOR_TOKEN }}
       DEPLOY_VIEWER_PASSWORD: ${{ secrets.DEPLOY_VIEWER_PASSWORD }}
