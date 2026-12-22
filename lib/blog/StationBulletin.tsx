@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { LOCALE_META, type Locale } from "@/lib/i18n/locales";
 import {
   isBulletinStale,
+  isSnowPointStale,
   type OpenCount,
   type StationBulletin as Bulletin,
 } from "@/lib/station-bulletin";
@@ -29,6 +30,13 @@ export interface StationBulletinLabels {
   closed: string;
   /** Bulletin resté sur l'hiver passé (`isBulletinStale`) : aucun chiffre n'est affiché. */
   stale: string;
+  /**
+   * Domaine ouvert, mais relevés de neige restés sur l'hiver passé (`isSnowPointStale`) :
+   * dit pourquoi aucune hauteur n'est affichée. Absent : rien n'est dit.
+   */
+  snowPending?: string;
+  /** Introduit la dernière nouvelle du domaine publiée par la mairie. Absent : pas de nouvelle. */
+  news?: string;
   loading: string;
   error: string;
   source: string;
@@ -83,6 +91,12 @@ export default function StationBulletin({
     const [d, t] = iso.split("T");
     return `${day(d)}, ${t.replace(":", " h ")}`;
   };
+  const today = todayParis();
+  const points = data ? data.points.filter((p) => !isSnowPointStale(p, today)) : [];
+  const names = (list: string[] | undefined) =>
+    list && list.length > 0 ? (
+      <p className="m-0 mt-2 text-sm text-secondary">{list.join(", ")}</p>
+    ) : null;
   const count = (c: OpenCount) => (
     <>
       <strong className="text-2xl text-primary">{c.open}</strong>
@@ -97,12 +111,15 @@ export default function StationBulletin({
           <p className="m-0 text-sm text-secondary">{labels.error}</p>
         ) : !data ? (
           <p className="m-0 text-sm text-secondary">{labels.loading}</p>
-        ) : isBulletinStale(data, todayParis()) ? (
+        ) : isBulletinStale(data, today) ? (
           <p className="m-0 text-sm text-secondary">{labels.stale}</p>
         ) : (
           <>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {data.points.map((p) => (
+            {points.length === 0 && labels.snowPending && (
+              <p className="m-0 mb-4 text-sm text-secondary">{labels.snowPending}</p>
+            )}
+            <div className={points.length > 0 ? "mb-4 grid gap-4 sm:grid-cols-2" : "hidden"}>
+              {points.map((p) => (
                 <div key={p.name} className="rounded-lg bg-white p-4">
                   <p className="m-0 font-semibold text-primary">
                     {p.name}
@@ -146,11 +163,12 @@ export default function StationBulletin({
             </div>
 
             {data.lifts || data.slopes ? (
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 {data.lifts && (
                   <div className="rounded-lg bg-white p-4">
                     <p className="m-0 text-sm text-secondary">{labels.lifts}</p>
                     <p className="m-0 mt-1">{count(data.lifts)}</p>
+                    {names(data.openLifts)}
                   </div>
                 )}
                 {data.slopes && (
@@ -169,11 +187,22 @@ export default function StationBulletin({
                         ) : null;
                       })}
                     </ul>
+                    {names(data.openSlopes)}
                   </div>
                 )}
               </div>
             ) : (
-              <p className="m-0 mt-4 text-sm text-secondary">{labels.closed}</p>
+              <p className="m-0 text-sm text-secondary">{labels.closed}</p>
+            )}
+
+            {data.news && labels.news && (
+              <p className="m-0 mt-4 text-sm">
+                <span className="text-secondary">{labels.news} </span>
+                <a href={data.news.url} target="_blank" rel="noopener noreferrer">
+                  {data.news.title}
+                </a>
+                <span className="text-secondary"> · {day(data.news.date)}</span>
+              </p>
             )}
 
             {data.updatedAt && (

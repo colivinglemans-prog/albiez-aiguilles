@@ -315,6 +315,11 @@ export const PROPERTY = {
      */
     snowBulletin: "https://bulletinv3.lumiplan.pro/bulletin.php?station=albiez-montrond",
     /**
+     * Actualités de la mairie d'Albiez-Montrond sur illiwap : c'est là qu'elle annonce les
+     * ouvertures de pistes et de remontées, souvent avant le bulletin (`lib/station-news.ts`).
+     */
+    stationNews: "https://station.illiwap.com/fr/public/73013/actu/",
+    /**
      * Prévisions de neige détaillées (snow-forecast.com), l'outil qu'utilise l'hôte. Seulement
      * en lien : son widget dépose des cookies dès le chargement, l'article affiche donc ses
      * propres prévisions (Open-Meteo, `lib/snow-forecast.ts`) et renvoie ici pour le détail.

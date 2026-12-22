@@ -32,6 +32,21 @@ export interface OpenCount {
   total: number;
 }
 
+/** Une remontée ou une piste de ski alpin, telle que le bulletin la liste. */
+export interface DomainItem {
+  /** Nom propre, tel que la station l'écrit (« TS Les Echaux », « Alouette »). */
+  name: string;
+  open: boolean;
+}
+
+/** La dernière nouvelle du domaine publiée par la mairie (`lib/station-news.ts`). */
+export interface StationNews {
+  title: string;
+  /** Jour de publication, `YYYY-MM-DD`. */
+  date: string;
+  url: string;
+}
+
 export interface StationBulletin {
   /** Heure de mise à jour, heure de Paris, `YYYY-MM-DDTHH:MM`. */
   updatedAt: string | null;
@@ -42,6 +57,11 @@ export interface StationBulletin {
   slopes: OpenCount | null;
   /** Pistes par couleur, quand le bulletin les détaille. */
   slopesByColor: Partial<Record<"green" | "blue" | "red" | "black", OpenCount>>;
+  /** Noms des remontées et des pistes **ouvertes**, dans l'ordre du bulletin. */
+  openLifts: string[];
+  openSlopes: string[];
+  /** Ajoutée par la route, jamais par le découpage du bulletin. */
+  news?: StationNews | null;
 }
 
 const num = (s: string | undefined): number | null => {
@@ -91,25 +111,81 @@ function parseTotals(html: string): Record<string, OpenCount> {
   return totals;
 }
 
+const COLORS = [
+  ["green", "DOWNHILL_SKIING_GREEN"],
+  ["blue", "DOWNHILL_SKIING_BLUE"],
+  ["red", "DOWNHILL_SKIING_RED"],
+  ["black", "DOWNHILL_SKIING_BLACK"],
+] as const;
+
+type SlopeColor = (typeof COLORS)[number][0];
+
+/**
+ * La liste détaillée du bulletin : chaque remontée et chaque piste, avec son état.
+ *
+ * Elle sert à recompter. Les totaux de Lumiplan **ignorent les lignes « hors période »** :
+ * le 22 décembre 2026, trois jours après l'ouverture, le bulletin annonçait « 3 / 3 pistes »
+ * et « 4 / 4 remontées » alors qu'il listait 31 pistes et 9 remontées. Lu tel quel, le
+ * domaine avait l'air entièrement ouvert. On compte donc les lignes « ouvert » sur toutes
+ * les lignes listées.
+ *
+ * Une remontée se reconnaît à sa rubrique (« Remontées Mécaniques », comparée sans accent
+ * pour ne pas dépendre de l'encodage), une piste à son type `DOWNHILL_SKIING_<couleur>`.
+ * Liaisons, luge, zones ludiques et caisses ne sont ni l'une ni l'autre.
+ */
+function parseItems(html: string) {
+  const lifts: DomainItem[] = [];
+  const slopes: (DomainItem & { color: SlopeColor })[] = [];
+  for (const section of html.split('<div class="POI_title">').slice(1)) {
+    const isLifts = /^\s*<div class="title">\s*Remont/.test(section);
+    for (const item of section.split('<div class="POI_info">').slice(1)) {
+      const name = item.match(/class="nom">([^<]*)</)?.[1];
+      const type = item.match(/image\/type\/([A-Z_]+)\.svg"\s+class="img_type"/)?.[1];
+      const state = item.match(/image\/etats\/lp_runway_trail_([a-z_]+)\.svg/)?.[1];
+      if (!name || !type || !state) continue;
+      const entry = { name: clean(name), open: state === "opened" };
+      const color = COLORS.find(([, key]) => key === type)?.[0];
+      if (isLifts) lifts.push(entry);
+      else if (color) slopes.push({ ...entry, color });
+    }
+  }
+  return { lifts, slopes };
+}
+
+const countOpen = (items: DomainItem[]): OpenCount => ({
+  open: items.filter((i) => i.open).length,
+  total: items.length,
+});
+
 export function parseStationBulletin(html: string): StationBulletin | null {
   const updated = html.match(/(\d{2})\/(\d{2})\/(\d{4}) à (\d{2}):(\d{2})/);
-  // `meteo_card"` exact : écarte « meteo_card prevision » et « meteo_card terms_… ».
+  // `meteo_card"` exact : écarte « meteo_card prevision » et « meteo_card terms_… ». Les
+  // secteurs du domaine (« Alpin - Mollard »…) ont la même classe : on ne garde que les
+  // cartes qui portent un relevé de neige.
   const points = html
     .split('<div class="meteo_card">')
     .slice(1)
     .map(parsePoint)
-    .filter((p): p is SnowPoint => p !== null);
+    .filter(
+      (p): p is SnowPoint => p !== null && (p.depthCm !== null || p.lastSnowfallCm !== null),
+    );
   const totals = parseTotals(html);
   if (points.length === 0 && Object.keys(totals).length === 0) return null;
 
+  // Hors saison, Lumiplan ne publie aucun total : le domaine est fermé, on ne compte rien.
+  const items = parseItems(html);
+  const lifts =
+    totals.LIFTS && items.lifts.length > 0 ? countOpen(items.lifts) : (totals.LIFTS ?? null);
+  const slopes =
+    totals.DOWNHILL_SKIING && items.slopes.length > 0
+      ? countOpen(items.slopes)
+      : (totals.DOWNHILL_SKIING ?? null);
+
   const slopesByColor: StationBulletin["slopesByColor"] = {};
-  for (const [color, key] of [
-    ["green", "DOWNHILL_SKIING_GREEN"],
-    ["blue", "DOWNHILL_SKIING_BLUE"],
-    ["red", "DOWNHILL_SKIING_RED"],
-    ["black", "DOWNHILL_SKIING_BLACK"],
-  ] as const) {
-    if (totals[key]) slopesByColor[color] = totals[key];
+  for (const [color, key] of COLORS) {
+    const ofColor = items.slopes.filter((s) => s.color === color);
+    if (slopes && ofColor.length > 0) slopesByColor[color] = countOpen(ofColor);
+    else if (totals[key]) slopesByColor[color] = totals[key];
   }
 
   return {
@@ -117,9 +193,11 @@ export function parseStationBulletin(html: string): StationBulletin | null {
       ? `${updated[3]}-${updated[2]}-${updated[1]}T${updated[4]}:${updated[5]}`
       : null,
     points,
-    lifts: totals.LIFTS ?? null,
-    slopes: totals.DOWNHILL_SKIING ?? null,
+    lifts,
+    slopes,
     slopesByColor,
+    openLifts: lifts ? items.lifts.filter((i) => i.open).map((i) => i.name) : [],
+    openSlopes: slopes ? items.slopes.filter((i) => i.open).map((i) => i.name) : [],
   };
 }
 
@@ -141,10 +219,28 @@ export const STALE_AFTER_DAYS = 30;
  */
 export function isBulletinStale(b: StationBulletin, todayIso: string): boolean {
   if (b.lifts || b.slopes) return false;
+  const limit = staleLimit(todayIso);
+  return !b.points.some((p) => p.lastSnowfallDate !== null && p.lastSnowfallDate >= limit);
+}
+
+const staleLimit = (todayIso: string): string => {
   const cutoff = new Date(`${todayIso}T00:00:00Z`);
   cutoff.setUTCDate(cutoff.getUTCDate() - STALE_AFTER_DAYS);
-  const limit = cutoff.toISOString().slice(0, 10);
-  return !b.points.some((p) => p.lastSnowfallDate !== null && p.lastSnowfallDate >= limit);
+  return cutoff.toISOString().slice(0, 10);
+};
+
+/**
+ * Ce relevé de neige est-il resté sur l'hiver passé ?
+ *
+ * Le domaine peut ouvrir sans que la station ait repris ses relevés : le 22 décembre 2026,
+ * pistes ouvertes, le bulletin donnait toujours « 0 cm au sol, dernière chute le 19 février ».
+ * Un point est tenu pour périmé quand il n'a **pas de neige au sol** et pas de chute de moins
+ * de `STALE_AFTER_DAYS` jours. Avec de la neige au sol, une dernière chute ancienne est
+ * simplement un mois sec : on l'affiche.
+ */
+export function isSnowPointStale(p: SnowPoint, todayIso: string): boolean {
+  if (p.depthCm !== null && p.depthCm > 0) return false;
+  return p.lastSnowfallDate === null || p.lastSnowfallDate < staleLimit(todayIso);
 }
 
 /** Quinze minutes : la station met son bulletin à jour une ou deux fois par jour. */

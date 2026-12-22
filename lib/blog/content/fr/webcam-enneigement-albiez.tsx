@@ -14,6 +14,8 @@ import { formatPeriode, WINTER_OPENING } from "@/lib/seasons";
  *   /api/station/enneigement) : relevés au Chef-Lieu et
  *   aux Aplanes, pistes et remontées, damage, risque d'avalanche, routes. Hors saison, il
  *   garde les relevés de l'hiver passé ;
+ * - actualités de la mairie sur illiwap (PROPERTY.links.stationNews), relevées le
+ *   22 décembre 2026 : les ouvertures de pistes y sont annoncées avant le bulletin ;
  * - prévisions : Open-Meteo, lu par le serveur (lib/snow-forecast.ts), sans cookie tiers ;
  *   snow-forecast.com, l'outil de l'hôte, en lien seulement (son widget dépose des cookies) ;
  * - l'hôte : les Échaux sont le sommet du télésiège le plus proche de l'appartement ;
@@ -37,6 +39,8 @@ const BULLETIN: StationBulletinLabels = {
   colors: { green: "vertes", blue: "bleues", red: "rouges", black: "noires" },
   closed: "Le domaine est fermé : les pistes et remontées ouvertes s'afficheront ici dès l'ouverture.",
   stale: "Le bulletin de la station n'est pas encore à jour pour cet hiver : la hauteur de neige et les pistes ouvertes s'afficheront ici dès sa mise à jour. En attendant, les webcams ci-dessus montrent la neige telle qu'elle est.",
+  snowPending: "La station n'a pas encore saisi ses hauteurs de neige pour cet hiver : nous ne les affichons pas, ce seraient celles de l'hiver passé. Les webcams ci-dessus montrent la neige telle qu'elle est.",
+  news: "Dernière annonce de la mairie :",
   loading: "Lecture du bulletin de la station…",
   error: "Le bulletin de la station n'a pas pu être lu pour l'instant : il reste consultable sur son site, par le lien ci-dessous.",
   source: "Voir le bulletin complet de la station",
@@ -112,10 +116,12 @@ export default function Article() {
         labels={BULLETIN}
       />
       <p>
-        Le domaine ouvre <strong>du {du} au {au}</strong>. Tant que la station n&apos;a pas
-        mis son bulletin à jour pour l&apos;hiver, nous n&apos;affichons pas ses chiffres :
-        ce seraient encore ceux de l&apos;hiver passé. Pour le domaine
-        lui-même, voir{" "}
+        Le domaine ouvre <strong>du {du} au {au}</strong>. Le bulletin suit parfois les
+        ouvertures avec un jour ou deux de retard : la mairie les annonce d&apos;abord dans{" "}
+        <a href={PROPERTY.links.stationNews} target="_blank" rel="noopener noreferrer">
+          ses actualités
+        </a>
+        . Pour le domaine lui-même, voir{" "}
         <Link href="/fr/guide/domaine-skiable-albiez-secteur-mollard">
           le domaine skiable d&apos;Albiez
         </Link>
